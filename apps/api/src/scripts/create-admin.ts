@@ -15,7 +15,10 @@ if (!email) {
   process.exit(1);
 }
 
-const app = await NestFactory.createApplicationContext(AppModule, { logger: ['error', 'warn'] });
+const app = await NestFactory.createApplicationContext(AppModule, {
+  // Only real errors — hides the normal "Disconnected" notice when the script closes the DB.
+  logger: ['error'],
+});
 
 try {
   const firebase = app.get(FirebaseService);

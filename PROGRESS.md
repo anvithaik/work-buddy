@@ -24,8 +24,11 @@ Legend: [x] done · [~] in progress · [ ] not started
 - [x] `POST /auth/sync`, `GET /auth/me`, `GET /categories`, `GET /health`
 - [x] Scripts: `create-admin`, `seed:categories` (8 categories, EN + ML)
 - [x] Build ✅ · Tests 10/10 ✅ · Lint 0 errors ✅
-- [ ] YOU: add Cloudinary + Gemini keys to `apps/api/.env`
-- [ ] Live test: start server, seed categories, `/health`, `/categories`, `/auth/me` (401), create admin
+- [x] All 12 keys in `apps/api/.env`
+- [x] Live test: server starts, MongoDB connected (`workbuddy`), 8 categories seeded, `/health` ok, `/categories` returns 8, `/auth/me` without/fake token → 401, unknown route → 404 (same JSON error shape)
+  - Fix: Atlas blocked new IP (SSL alert 80) → added current IP in Network Access
+- [ ] YOU: create admin with `npm run create-admin -- <email>`
+- [ ] Logged-in flow (`/auth/sync` with a real token) — tested in Phase 2 with the login page
 
 ## Phase 2 — Frontend foundation
 ## Phase 3 — Workers & admin approval

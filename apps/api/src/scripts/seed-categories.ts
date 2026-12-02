@@ -24,7 +24,10 @@ const CATEGORIES: Category[] = [
   },
 ];
 
-const app = await NestFactory.createApplicationContext(AppModule, { logger: ['error', 'warn'] });
+const app = await NestFactory.createApplicationContext(AppModule, {
+  // Only real errors — hides the normal "Disconnected" notice when the script closes the DB.
+  logger: ['error'],
+});
 
 try {
   const changed = await app.get(CategoriesService).upsertMany(CATEGORIES);
