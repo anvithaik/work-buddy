@@ -1,5 +1,5 @@
 {
-  "name": "panikoottu",
+  "name": "workbuddy",
   "version": "1.0.0",
   "private": true,
   "description": "AI-Powered Kerala-Based Local Skilled Worker Discovery and Management Platform",
@@ -8,7 +8,7 @@
     "packages/*"
   ],
   "scripts": {
-    "build:shared": "npm run build --workspace=@panikoottu/shared",
+    "build:shared": "npm run build --workspace=@workbuddy/shared",
     "test:db": "node --env-file=.env scripts/test-db.mjs"
   },
   "engines": {

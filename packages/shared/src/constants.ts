@@ -1,4 +1,4 @@
-// User roles in PaniKoottu.
+// User roles in Work Buddy.
 export const ROLES = ['customer', 'worker', 'admin'] as const;
 export type Role = (typeof ROLES)[number];
 

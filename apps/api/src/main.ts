@@ -1,0 +1,32 @@
+import { Logger, StandardSchemaValidationPipe } from '@nestjs/common';
+import { ConfigService } from '@nestjs/config';
+import { NestFactory } from '@nestjs/core';
+import { AppModule } from './app.module.js';
+import { AllExceptionsFilter } from './common/filters/all-exceptions.filter.js';
+import type { Env } from './config/env.schema.js';
+
+// Entry point: this is the first code that runs when the backend starts.
+async function bootstrap() {
+  const app = await NestFactory.create(AppModule);
+  const config = app.get<ConfigService<Env, true>>(ConfigService);
+
+  // CORS: allow our Next.js frontend (a different address) to call this API.
+  app.enableCors({
+    origin: config.get('CORS_ORIGIN', { infer: true }).split(',').map((o) => o.trim()),
+  });
+
+  // Validate every @Body({ schema }) / @Query({ schema }) with its Zod schema.
+  app.useGlobalPipes(new StandardSchemaValidationPipe());
+
+  // Turn every error into the same JSON shape + a log line (no silent errors).
+  app.useGlobalFilters(new AllExceptionsFilter());
+
+  // Close the MongoDB connection cleanly when the server stops.
+  app.enableShutdownHooks();
+
+  const port = config.get('PORT', { infer: true });
+  await app.listen(port);
+  Logger.log(`🚀 Work Buddy API running on http://localhost:${port}`, 'Bootstrap');
+}
+
+await bootstrap();

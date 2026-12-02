@@ -33,7 +33,7 @@ try {
   console.log(`   Host:     ${mongoose.connection.host}`);
   console.log(`   Database: ${mongoose.connection.name}`);
   if (mongoose.connection.name === 'test') {
-    console.log("⚠️  Database name is 'test'. Add /panikoottu after .net/ in your link.");
+    console.log("⚠️  Database name is 'test'. Add /workbuddy after .net/ in your link.");
   }
 } catch (err) {
   console.error('❌ MongoDB connection failed:', err.message);
