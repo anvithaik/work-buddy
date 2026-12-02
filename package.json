@@ -1,0 +1,20 @@
+{
+  "name": "panikoottu",
+  "version": "1.0.0",
+  "private": true,
+  "description": "AI-Powered Kerala-Based Local Skilled Worker Discovery and Management Platform",
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
+  "scripts": {
+    "build:shared": "npm run build --workspace=@panikoottu/shared",
+    "test:db": "node --env-file=.env scripts/test-db.mjs"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "devDependencies": {
+    "mongoose": "^9.13.1"
+  }
+}

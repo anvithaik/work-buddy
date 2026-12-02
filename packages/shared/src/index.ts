@@ -1,0 +1,5 @@
+// Shared code used by BOTH the frontend (apps/web) and backend (apps/api).
+// Anything defined here is the single source of truth — change it once,
+// both sides get the update.
+
+export * from './constants';
