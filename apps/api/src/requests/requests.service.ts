@@ -1,6 +1,7 @@
 import { BadRequestException, ConflictException, Injectable, Logger, NotFoundException } from '@nestjs/common';
 import { InjectModel } from '@nestjs/mongoose';
 import {
+  ACCOUNT_SUSPENDED_REASON,
   addDays,
   canDoRequestAction,
   istMoment,
@@ -271,6 +272,43 @@ export class RequestsService {
       const target = actor === 'customer' ? toWorker : toCustomer;
       await this.notifications.create({ ...target, type: 'request_cancelled', data: { ...data, by: actor } }, session);
     }
+  }
+
+  // ---------------- Account suspended (Phase 7) ----------------
+
+  // An admin suspended this account → every open request it is part of (as customer OR
+  // worker) is cancelled automatically, booked slots open again, and the OTHER person is told.
+  // Runs inside the admin's transaction (session), so it all happens together with the suspension.
+  async cancelAllFor(user: UserDocument, session: ClientSession): Promise<number> {
+    const open = await this.requestModel
+      .find({
+        $or: [{ customerId: user._id }, { workerUserId: user._id }],
+        status: { $in: OPEN_STATUSES },
+      })
+      .session(session)
+      .exec();
+    const now = new Date();
+    for (const request of open) {
+      if (request.status === 'accepted' && request.slotId) await this.freeSlot(request, session);
+      request.status = 'cancelled';
+      request.reason = ACCOUNT_SUSPENDED_REASON;
+      request.history.push({ status: 'cancelled', at: now, actor: 'system', reason: ACCOUNT_SUSPENDED_REASON });
+      await request.save({ session });
+
+      const suspendedIsCustomer = request.customerId.equals(user._id);
+      await this.notifications.create(
+        {
+          userId: suspendedIsCustomer ? request.workerUserId : request.customerId,
+          type: 'request_cancelled',
+          data: { name: user.name, reason: ACCOUNT_SUSPENDED_REASON, by: 'system' },
+          link: suspendedIsCustomer
+            ? `/worker/requests/${request.id as string}`
+            : `/dashboard/requests/${request.id as string}`,
+        },
+        session,
+      );
+    }
+    return open.length;
   }
 
   // ---------------- Expiry ----------------

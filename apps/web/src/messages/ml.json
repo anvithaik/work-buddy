@@ -219,7 +219,7 @@
     "role": "അക്കൗണ്ട് തരം",
     "notProvided": "നൽകിയിട്ടില്ല",
     "workerIntro": "നിങ്ങളുടെ തൊഴിലാളി പ്രൊഫൈൽ, ലഭ്യത, ജോലി അഭ്യർത്ഥനകൾ എന്നിവ ഇവിടെ നിയന്ത്രിക്കാം. അഡ്മിൻ അംഗീകരിച്ചതിന് ശേഷം മാത്രമേ ഉപഭോക്താക്കൾക്ക് പ്രൊഫൈൽ കാണാൻ കഴിയൂ.",
-    "adminIntro": "പ്ലാറ്റ്ഫോം കണക്കുകൾ, തൊഴിലാളി അംഗീകാരങ്ങൾ, അക്കൗണ്ട് മാനേജ്മെന്റ് എന്നിവ ഇവിടെ വരും.",
+    "adminIntro": "വർക്കർ അപേക്ഷകൾ, users, reports, categories, requests എന്നിവ ഇവിടെ നിന്ന് കൈകാര്യം ചെയ്യാം.",
     "switchToWorker": "തൊഴിലാളിയായി മാറുക",
     "switchToCustomer": "ഉപഭോക്താവായി മാറുക",
     "becomeWorkerTitle": "നിങ്ങളുടെ സേവനം നൽകണോ?",
@@ -249,6 +249,26 @@
       "availability": {
         "title": "ലഭ്യത",
         "desc": "നിങ്ങളുടെ സ്റ്റാറ്റസും ഒഴിവുസമയങ്ങളും ക്രമീകരിക്കുക."
+      },
+      "adminWorkers": {
+        "title": "വർക്കർ അപേക്ഷകൾ",
+        "desc": "പുതിയ വർക്കർമാരെ അംഗീകരിക്കുക / നിരസിക്കുക."
+      },
+      "adminUsers": {
+        "title": "Users",
+        "desc": "Accounts തിരയുക, suspend / activate ചെയ്യുക."
+      },
+      "adminReports": {
+        "title": "Reports",
+        "desc": "ഉപഭോക്താക്കളുടെയും വർക്കർമാരുടെയും പരാതികൾ."
+      },
+      "adminCategories": {
+        "title": "Categories",
+        "desc": "സേവനങ്ങൾ ചേർക്കുക, മാറ്റുക, മറയ്ക്കുക."
+      },
+      "adminRequests": {
+        "title": "എല്ലാ requests-ഉം",
+        "desc": "എല്ലാ സേവന അഭ്യർത്ഥനകളും (കാണാൻ മാത്രം)."
       }
     }
   },
@@ -532,7 +552,9 @@
     "confirm": {
       "reject": "അഭ്യർത്ഥന നിരസിക്കുക",
       "cancel": "അഭ്യർത്ഥന റദ്ദാക്കുക"
-    }
+    },
+    "accountSuspended": "സ്വയം റദ്ദാക്കി: ഈ request-ലെ ഒരു account admin suspend ചെയ്തു.",
+    "reportCustomer": "ഈ ഉപഭോക്താവിനെ report ചെയ്യുക"
   },
   "availability": {
     "title": "ലഭ്യത",
@@ -579,8 +601,10 @@
       "request_accepted": "{name} നിങ്ങളുടെ അഭ്യർത്ഥന സ്വീകരിച്ചു.",
       "request_rejected": "{name} നിങ്ങളുടെ അഭ്യർത്ഥന നിരസിച്ചു.",
       "request_cancelled": "{name} അഭ്യർത്ഥന റദ്ദാക്കി.",
-      "request_completed": "{name} നിങ്ങളുടെ ജോലി പൂർത്തിയായതായി അടയാളപ്പെടുത്തി."
-    }
+      "request_completed": "{name} നിങ്ങളുടെ ജോലി പൂർത്തിയായതായി അടയാളപ്പെടുത്തി.",
+      "review_new": "{name} പൂർത്തിയായ ജോലിക്ക് നിങ്ങൾക്ക് {rating} ★ നൽകി."
+    },
+    "accountSuspended": "{name}-ന്റെ account suspend ചെയ്തതിനാൽ അവരുമായുള്ള നിങ്ങളുടെ request സ്വയം റദ്ദാക്കി."
   },
   "chat": {
     "messages": "സന്ദേശങ്ങൾ",
@@ -607,5 +631,161 @@
     "removePhoto": "ഫോട്ടോ നീക്കം ചെയ്യുക",
     "seen": "കണ്ടു",
     "sent": "അയച്ചു"
+  },
+  "reviews": {
+    "title": "റിവ്യൂകൾ",
+    "starsLabel": "5-ൽ {rating} നക്ഷത്രം",
+    "chooseStars": "1 മുതൽ 5 വരെ നക്ഷത്രം തിരഞ്ഞെടുക്കുക",
+    "starWords": {
+      "1": "വളരെ മോശം",
+      "2": "മോശം",
+      "3": "കുഴപ്പമില്ല",
+      "4": "നല്ലത്",
+      "5": "മികച്ചത്"
+    },
+    "ask": "ജോലി എങ്ങനെയുണ്ടായിരുന്നു? നിങ്ങളുടെ റിവ്യൂ മറ്റ് ഉപഭോക്താക്കളെ സഹായിക്കും.",
+    "comment": "നിങ്ങളുടെ അഭിപ്രായം",
+    "commentPlaceholder": "ജോലിയെക്കുറിച്ച് കുറച്ച് വാക്കുകൾ (ഓപ്ഷണൽ)",
+    "finalNote": "അയച്ചശേഷം റിവ്യൂ മാറ്റാൻ കഴിയില്ല.",
+    "send": "റിവ്യൂ അയക്കുക",
+    "sending": "അയക്കുന്നു…",
+    "thanks": "നന്ദി! നിങ്ങളുടെ റിവ്യൂ ചേർത്തു.",
+    "error": "റിവ്യൂ അയക്കാൻ കഴിഞ്ഞില്ല. വീണ്ടും ശ്രമിക്കുക.",
+    "loadError": "റിവ്യൂകൾ ലോഡ് ചെയ്യാൻ കഴിഞ്ഞില്ല.",
+    "notYet": "ഉപഭോക്താവ് ഇതുവരെ റിവ്യൂ എഴുതിയിട്ടില്ല.",
+    "hiddenNote": "ഈ റിവ്യൂ admin മറച്ചു.",
+    "reportReview": "ഈ റിവ്യൂ report ചെയ്യുക",
+    "none": "ഇതുവരെ റിവ്യൂകളൊന്നുമില്ല.",
+    "loadMore": "കൂടുതൽ റിവ്യൂകൾ കാണിക്കുക"
+  },
+  "reports": {
+    "report": "Report ചെയ്യുക",
+    "reportWorker": "ഈ വർക്കറെ report ചെയ്യുക",
+    "reason": "കാരണം",
+    "chooseReason": "കാരണം തിരഞ്ഞെടുക്കുക",
+    "reasons": {
+      "bad_behaviour": "മോശം പെരുമാറ്റം",
+      "fraud": "തട്ടിപ്പ് / വഞ്ചന",
+      "fake_info": "വ്യാജ വിവരം",
+      "no_show": "വന്നില്ല",
+      "other": "മറ്റുള്ളവ"
+    },
+    "details": "വിശദീകരണം",
+    "detailsPlaceholder": "എന്താണ് സംഭവിച്ചതെന്ന് admin-നോട് പറയുക",
+    "detailsMin": "കുറഞ്ഞത് {min} അക്ഷരമെങ്കിലും എഴുതുക.",
+    "send": "Report അയക്കുക",
+    "sending": "അയക്കുന്നു…",
+    "cancel": "റദ്ദാക്കുക",
+    "sent": "Report admin-ന് അയച്ചു.",
+    "thanks": "നന്ദി — admin നിങ്ങളുടെ report പരിശോധിക്കും.",
+    "error": "Report അയക്കാൻ കഴിഞ്ഞില്ല. വീണ്ടും ശ്രമിക്കുക."
+  },
+  "adminCommon": {
+    "loadError": "ഈ ലിസ്റ്റ് ലോഡ് ചെയ്യാൻ കഴിഞ്ഞില്ല. വീണ്ടും ശ്രമിക്കുക.",
+    "empty": "ഇവിടെ ഒന്നുമില്ല.",
+    "total": "ആകെ {total}",
+    "previous": "മുമ്പത്തെ",
+    "next": "അടുത്തത്",
+    "pageOf": "പേജ് {page} · ആകെ {total}"
+  },
+  "adminStats": {
+    "title": "പ്ലാറ്റ്‌ഫോം ഒറ്റനോട്ടത്തിൽ",
+    "users": "Users",
+    "approvedWorkers": "അംഗീകരിച്ച വർക്കർമാർ",
+    "pendingWorkers": "കാത്തിരിക്കുന്ന അപേക്ഷകൾ",
+    "openReports": "തുറന്ന reports",
+    "suspended": "Suspend ചെയ്ത accounts",
+    "requestsByStatus": "Status അനുസരിച്ച് സേവന അഭ്യർത്ഥനകൾ",
+    "loadError": "കണക്കുകൾ ലോഡ് ചെയ്യാൻ കഴിഞ്ഞില്ല."
+  },
+  "adminUsers": {
+    "title": "Users",
+    "searchPlaceholder": "പേര്, email അല്ലെങ്കിൽ ഫോൺ",
+    "search": "തിരയുക",
+    "kind": {
+      "all": "എല്ലാവരും",
+      "customer": "ഉപഭോക്താക്കൾ",
+      "worker": "വർക്കർമാർ"
+    },
+    "status": {
+      "all": "ഏത് status-ഉം",
+      "active": "Active",
+      "suspended": "Suspended"
+    },
+    "joined": "ചേർന്നത് {date}",
+    "viewProfile": "വർക്കർ പ്രൊഫൈൽ കാണുക",
+    "reason": "കാരണം",
+    "suspend": "Suspend ചെയ്യുക",
+    "activate": "Activate ചെയ്യുക",
+    "suspendReason": "എന്തുകൊണ്ടാണ് ഈ account suspend ചെയ്യുന്നത്? (നിർബന്ധം)",
+    "suspendNote": "ഇനി ഇവർക്ക് login ചെയ്യാൻ കഴിയില്ല. ഇവരുടെ തുറന്ന requests സ്വയം cancel ആകും, മറ്റേയാളെ അറിയിക്കും.",
+    "confirmSuspend": "Account suspend ചെയ്യുക",
+    "working": "കാത്തിരിക്കുക…",
+    "suspendedToast": "{name} suspend ചെയ്തു.",
+    "activatedToast": "{name} വീണ്ടും active ആയി."
+  },
+  "adminReports": {
+    "title": "Reports",
+    "tabs": {
+      "open": "തുറന്നവ",
+      "resolved": "തീർപ്പാക്കിയവ"
+    },
+    "target": {
+      "worker": "വർക്കറെ report ചെയ്തു",
+      "customer": "ഉപഭോക്താവിനെ report ചെയ്തു",
+      "review": "റിവ്യൂ report ചെയ്തു"
+    },
+    "about": "ആരെക്കുറിച്ച്",
+    "from": "Report ചെയ്തത്",
+    "details": "വിശദീകരണം",
+    "alreadySuspended": "Suspended",
+    "viewProfile": "പ്രൊഫൈൽ കാണുക",
+    "reportedReview": "Report ചെയ്ത റിവ്യൂ:",
+    "reviewHidden": "മറച്ചു",
+    "decide": "എന്ത് ചെയ്യണം?",
+    "actions": {
+      "hide_review": "റിവ്യൂ മറയ്ക്കുക",
+      "suspend_user": "Account suspend ചെയ്യുക",
+      "dismiss": "നടപടിയില്ലാതെ close ചെയ്യുക"
+    },
+    "suspendWarning": "Suspend ചെയ്താൽ ഇവരുടെ തുറന്ന requests-ഉം cancel ആകും.",
+    "note": "കുറിപ്പ്",
+    "notePlaceholder": "നിങ്ങളുടെ കുറിപ്പ് (നിർബന്ധം) — എന്തുകൊണ്ട് ഈ തീരുമാനം?",
+    "resolve": "Report close ചെയ്യുക",
+    "working": "കാത്തിരിക്കുക…",
+    "resolvedToast": "Report close ചെയ്തു."
+  },
+  "adminCategories": {
+    "title": "Categories",
+    "add": "Category ചേർക്കുക",
+    "addTitle": "പുതിയ category",
+    "editTitle": "Category മാറ്റുക",
+    "noDeleteNote": "Categories ഒരിക്കലും delete ചെയ്യില്ല. മറച്ച category പുതുതായി തിരഞ്ഞെടുക്കാൻ പറ്റില്ല, പക്ഷേ അത് ഇപ്പോൾ ഉപയോഗിക്കുന്ന workers-ഉം requests-ഉം സാധാരണപോലെ തുടരും.",
+    "slugNote": "Link-ലെ പേര് ഇംഗ്ലീഷ് പേരിൽ നിന്ന് ഉണ്ടാക്കും, പിന്നീട് മാറ്റാൻ കഴിയില്ല.",
+    "fields": {
+      "nameEn": "പേര് (ഇംഗ്ലീഷ്)",
+      "nameMl": "പേര് (മലയാളം)",
+      "icon": "Icon",
+      "order": "ക്രമം"
+    },
+    "orderHelp": "ചെറിയ നമ്പർ ആദ്യം കാണിക്കും.",
+    "orderValue": "ക്രമം {order}",
+    "hiddenBadge": "മറച്ചു",
+    "edit": "മാറ്റുക",
+    "hide": "മറയ്ക്കുക",
+    "show": "കാണിക്കുക",
+    "save": "സേവ് ചെയ്യുക",
+    "saving": "സേവ് ചെയ്യുന്നു…",
+    "addedToast": "Category ചേർത്തു.",
+    "savedToast": "Category സേവ് ചെയ്തു.",
+    "hiddenToast": "Category മറച്ചു.",
+    "shownToast": "Category വീണ്ടും കാണിക്കുന്നു."
+  },
+  "adminRequests": {
+    "title": "എല്ലാ സേവന അഭ്യർത്ഥനകളും",
+    "filter": "Status അനുസരിച്ച് filter ചെയ്യുക",
+    "all": "എല്ലാ status-ഉം",
+    "viewOnly": "കാണാൻ മാത്രം — requests കൈകാര്യം ചെയ്യുന്നത് ഉപഭോക്താവും വർക്കറുമാണ്.",
+    "created": "അയച്ചത് {date}"
   }
 }

@@ -103,5 +103,6 @@ export const NOTIFICATION_TYPES = [
   'request_rejected', // → customer
   'request_cancelled', // → the other side
   'request_completed', // → customer
+  'review_new', // → worker: a customer reviewed a finished job (Phase 7)
 ] as const;
 export type NotificationType = (typeof NOTIFICATION_TYPES)[number];

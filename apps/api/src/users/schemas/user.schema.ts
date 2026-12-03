@@ -41,6 +41,13 @@ export class User {
   @Prop({ type: String, enum: ACCOUNT_STATUSES, default: 'active' })
   status: AccountStatus;
 
+  // Filled when an admin suspends the account (Phase 7); removed again on "Activate".
+  @Prop({ type: String })
+  suspendedReason?: string;
+
+  @Prop({ type: Date })
+  suspendedAt?: Date;
+
   // UI language preference for the EN/ML toggle.
   @Prop({ type: String, enum: ['en', 'ml'], default: 'en' })
   locale: 'en' | 'ml';

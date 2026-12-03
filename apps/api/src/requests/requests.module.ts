@@ -23,5 +23,6 @@ import { ServiceRequest, ServiceRequestSchema } from './schemas/service-request.
   ],
   controllers: [RequestsController, AvailabilityController, PublicSlotsController],
   providers: [RequestsService, AvailabilityService],
+  exports: [RequestsService], // AdminModule: cancel requests of a suspended account
 })
 export class RequestsModule {}
