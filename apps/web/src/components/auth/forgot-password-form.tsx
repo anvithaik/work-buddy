@@ -45,14 +45,14 @@ export function ForgotPasswordForm() {
       title={t("forgot.title")}
       description={t("forgot.subtitle")}
       footer={
-        <Link href="/login" className="font-medium text-brand-cyan-dark hover:underline">
+        <Link href="/login" className="font-medium text-brand-indigo hover:underline">
           {t("forgot.backToLogin")}
         </Link>
       }
     >
       {sent ? (
         <Alert>
-          <CheckCircle2 className="text-brand-cyan-dark" />
+          <CheckCircle2 className="text-brand-indigo" />
           <AlertDescription>{t("forgot.sent")}</AlertDescription>
         </Alert>
       ) : (

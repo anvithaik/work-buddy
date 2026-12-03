@@ -32,10 +32,10 @@ export function WorkerApplicationsCard() {
   }, []);
 
   return (
-    <Card className="border-brand-cyan/60">
+    <Card className="border-brand-coral/60">
       <CardHeader>
         <CardTitle className="flex items-center gap-2">
-          <ClipboardCheck className="text-brand-cyan-dark" />
+          <ClipboardCheck className="text-brand-indigo" />
           {t("cardTitle")}
         </CardTitle>
         <CardDescription>
@@ -51,7 +51,7 @@ export function WorkerApplicationsCard() {
       <CardContent>
         <Button
           asChild
-          className="bg-brand-cyan text-brand-navy hover:bg-brand-cyan/85"
+          className="bg-brand-coral text-brand-ink hover:bg-brand-coral/85"
         >
           <Link href="/admin/workers">{t("open")}</Link>
         </Button>

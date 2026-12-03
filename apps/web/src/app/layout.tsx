@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Geist, Noto_Sans_Malayalam } from "next/font/google";
+import { Noto_Sans_Malayalam, Plus_Jakarta_Sans } from "next/font/google";
 import { NextIntlClientProvider } from "next-intl";
 import { getLocale, getTranslations } from "next-intl/server";
 import { Toaster } from "@/components/ui/sonner";
@@ -8,8 +8,8 @@ import { FavoritesProvider } from "@/providers/favorites-provider";
 import { RealtimeProvider } from "@/providers/realtime-provider";
 import "./globals.css";
 
-// English text uses Geist; Malayalam letters use Noto Sans Malayalam.
-const geistSans = Geist({ variable: "--font-geist-sans", subsets: ["latin"] });
+// English text uses Plus Jakarta Sans; Malayalam letters use Noto Sans Malayalam.
+const jakarta = Plus_Jakarta_Sans({ variable: "--font-jakarta", subsets: ["latin"] });
 const notoMalayalam = Noto_Sans_Malayalam({
   variable: "--font-malayalam",
   subsets: ["malayalam"],
@@ -41,7 +41,7 @@ export default async function RootLayout({
   return (
     <html
       lang={locale}
-      className={`${geistSans.variable} ${notoMalayalam.variable} h-full antialiased`}
+      className={`${jakarta.variable} ${notoMalayalam.variable} h-full antialiased`}
     >
       <body className="flex min-h-full flex-col">
         <NextIntlClientProvider>

@@ -15,7 +15,7 @@ export function HeroActions() {
 
   if (status === "ready" && user) {
     return (
-      <Button asChild size="lg" className="h-11 w-fit bg-brand-cyan px-6 text-brand-navy hover:bg-brand-cyan/85">
+      <Button asChild size="lg" className="h-11 w-fit bg-brand-coral px-6 text-brand-ink hover:bg-brand-coral/85">
         <Link href={homePath(user)}>
           {t("goDashboard")}
           <ArrowRight />
@@ -26,7 +26,7 @@ export function HeroActions() {
 
   return (
     <div className="flex flex-col gap-3 sm:flex-row">
-      <Button asChild size="lg" className="h-11 bg-brand-cyan px-6 text-brand-navy hover:bg-brand-cyan/85">
+      <Button asChild size="lg" className="h-11 bg-brand-coral px-6 text-brand-ink hover:bg-brand-coral/85">
         <Link href="/register">
           {t("getStarted")}
           <ArrowRight />

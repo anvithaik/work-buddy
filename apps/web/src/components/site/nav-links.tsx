@@ -24,7 +24,7 @@ export function NavLinks() {
   const links = showAi ? [AI_LINK, ...LINKS] : LINKS;
 
   return (
-    <nav className="flex items-center gap-1">
+    <nav className="flex items-center gap-1 rounded-full sm:border sm:bg-card sm:p-1 sm:shadow-xs">
       {links.map(({ href, key, icon: Icon }) => {
         const active = pathname === href || pathname.startsWith(`${href}/`);
         return (
@@ -33,8 +33,8 @@ export function NavLinks() {
             href={href}
             aria-current={active ? "page" : undefined}
             className={cn(
-              "flex items-center gap-1.5 rounded-md px-2 py-1.5 text-sm font-medium text-muted-foreground transition-colors hover:bg-muted hover:text-foreground sm:px-3",
-              active && "text-brand-cyan-dark dark:text-brand-cyan",
+              "flex items-center gap-1.5 rounded-full px-2 py-1.5 text-sm font-medium text-muted-foreground transition-colors hover:bg-accent hover:text-accent-foreground sm:px-4",
+              active && "bg-brand-indigo text-white hover:bg-brand-indigo hover:text-white",
             )}
           >
             <Icon className="size-4" />

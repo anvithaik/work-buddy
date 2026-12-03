@@ -201,7 +201,7 @@ export function ChatThread({ id }: { id: string }) {
           {chat.other.workerId ? (
             <Link
               href={`/workers/${chat.other.workerId}`}
-              className="text-sm text-brand-cyan-dark underline"
+              className="text-sm text-brand-indigo underline"
             >
               {t("viewProfile")}
             </Link>
@@ -269,7 +269,7 @@ function MessageBubble({
       className={cn(
         "flex max-w-[80%] flex-col gap-1 rounded-2xl px-3 py-2 text-sm shadow-sm",
         mine
-          ? "self-end rounded-br-sm bg-brand-navy text-white"
+          ? "self-end rounded-br-sm bg-brand-indigo text-white"
           : "self-start rounded-bl-sm bg-background",
       )}
     >
@@ -297,7 +297,7 @@ function MessageBubble({
         {mine &&
           (message.readAt ? (
             <CheckCheck
-              className="size-3.5 text-brand-cyan"
+              className="size-3.5 text-brand-coral"
               aria-label={t("seen")}
             />
           ) : (
@@ -396,7 +396,7 @@ function Composer({
             </>
           ) : (
             <span className="flex size-24 items-center justify-center rounded-lg bg-muted">
-              <Loader2 className="size-5 animate-spin text-brand-cyan-dark" />
+              <Loader2 className="size-5 animate-spin text-brand-indigo" />
             </span>
           )}
         </div>
@@ -437,7 +437,7 @@ function Composer({
           onClick={() => void send()}
           aria-label={t("send")}
           title={t("send")}
-          className="bg-brand-navy text-white hover:bg-brand-navy/90"
+          className="bg-brand-indigo text-white shadow-sm shadow-brand-indigo/25 hover:bg-brand-indigo/90"
         >
           {sending ? <Loader2 className="animate-spin" /> : <Send />}
         </Button>

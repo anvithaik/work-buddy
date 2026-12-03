@@ -59,7 +59,7 @@ export function RequestList({ actor }: { actor: RequestActor }) {
     <div className="mx-auto flex w-full max-w-3xl flex-col gap-6 px-4 py-10">
       <div className="flex flex-col gap-1">
         <h1 className="flex items-center gap-2 text-2xl font-semibold">
-          <ClipboardList className="text-brand-cyan-dark" />
+          <ClipboardList className="text-brand-indigo" />
           {actor === "customer" ? t("myTitle") : t("incomingTitle")}
         </h1>
         <p className="text-sm text-muted-foreground">
@@ -102,7 +102,7 @@ export function RequestList({ actor }: { actor: RequestActor }) {
           {actor === "customer" && (
             <Button
               asChild
-              className="bg-brand-navy text-white hover:bg-brand-navy/90"
+              className="bg-brand-indigo text-white shadow-sm shadow-brand-indigo/25 hover:bg-brand-indigo/90"
             >
               <Link href="/workers">
                 <Search />
@@ -120,7 +120,7 @@ export function RequestList({ actor }: { actor: RequestActor }) {
               <li key={r._id}>
                 <Link
                   href={`${requestBasePath(actor)}/${r._id}`}
-                  className="flex items-center gap-4 rounded-xl border bg-card p-4 shadow-xs transition-colors hover:border-brand-cyan"
+                  className="flex items-center gap-4 rounded-xl border bg-card p-4 shadow-xs transition-all hover:-translate-y-0.5 hover:border-brand-indigo/40 hover:shadow-md"
                 >
                   {actor === "customer" && r.worker.profilePhoto ? (
                     <Image
@@ -131,7 +131,7 @@ export function RequestList({ actor }: { actor: RequestActor }) {
                       className="size-12 shrink-0 rounded-full object-cover"
                     />
                   ) : (
-                    <span className="flex size-12 shrink-0 items-center justify-center rounded-full bg-brand-navy text-lg font-semibold text-brand-cyan">
+                    <span className="flex size-12 shrink-0 items-center justify-center rounded-full bg-brand-indigo/10 text-lg font-semibold text-brand-indigo">
                       {other.name.slice(0, 1).toUpperCase()}
                     </span>
                   )}

@@ -62,7 +62,7 @@ export function ProfilePhotoUpload({
   return (
     <div className="flex items-center gap-4">
       <div
-        className={`relative flex size-24 shrink-0 items-center justify-center overflow-hidden rounded-full border-2 bg-muted ${invalid ? "border-destructive" : "border-brand-cyan/50"}`}
+        className={`relative flex size-24 shrink-0 items-center justify-center overflow-hidden rounded-full border-2 bg-muted ${invalid ? "border-destructive" : "border-brand-coral/50"}`}
       >
         {value ? (
           <Image

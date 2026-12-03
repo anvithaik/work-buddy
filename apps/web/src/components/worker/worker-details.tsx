@@ -46,7 +46,7 @@ export function WorkerDetails({
   return (
     <div className="flex flex-col gap-5">
       <div className="flex items-center gap-4">
-        <div className="relative size-20 shrink-0 overflow-hidden rounded-full border-2 border-brand-cyan/50">
+        <div className="relative size-20 shrink-0 overflow-hidden rounded-full border-2 border-brand-coral/50">
           <Image
             src={thumbnail(a.profilePhoto.url, 200)}
             alt=""
@@ -61,7 +61,7 @@ export function WorkerDetails({
           </span>
           <div className="flex flex-wrap gap-1.5">
             {a.categories.map((c) => (
-              <Badge key={c._id} className="bg-brand-navy text-brand-cyan">
+              <Badge key={c._id} className="bg-brand-indigo/10 text-brand-indigo">
                 {categoryLabel(c, locale, a.otherService)}
               </Badge>
             ))}

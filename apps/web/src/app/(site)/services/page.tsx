@@ -23,7 +23,7 @@ export default async function ServicesPage() {
   return (
     <div className="mx-auto flex w-full max-w-6xl flex-col gap-8 px-4 py-10">
       <div className="flex flex-col gap-1">
-        <h1 className="text-3xl font-semibold text-brand-navy dark:text-white">
+        <h1 className="text-3xl font-semibold text-brand-ink dark:text-white">
           {t("title")}
         </h1>
         <p className="text-muted-foreground">{t("subtitle")}</p>
@@ -35,13 +35,13 @@ export default async function ServicesPage() {
             <li key={c._id}>
               <Link
                 href={`/workers?category=${c.slug}`}
-                className="group flex items-center gap-4 rounded-xl border bg-card p-5 shadow-xs transition-colors hover:border-brand-cyan"
+                className="group flex items-center gap-4 rounded-xl border bg-card p-5 shadow-xs transition-all hover:-translate-y-0.5 hover:border-brand-indigo/40 hover:shadow-md"
               >
-                <span className="flex size-12 shrink-0 items-center justify-center rounded-full bg-brand-cyan/15 text-brand-cyan-dark">
+                <span className="flex size-12 shrink-0 items-center justify-center rounded-full bg-brand-indigo/10 text-brand-indigo">
                   <CategoryIcon name={c.icon} className="size-6" />
                 </span>
                 <span className="flex flex-1 flex-col">
-                  <span className="font-medium group-hover:text-brand-cyan-dark">
+                  <span className="font-medium group-hover:text-brand-indigo">
                     {locale === "ml" ? c.name.ml : c.name.en}
                   </span>
                   <span className="text-sm text-muted-foreground">

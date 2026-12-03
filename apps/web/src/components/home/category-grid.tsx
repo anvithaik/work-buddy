@@ -39,12 +39,12 @@ export async function CategoryGrid() {
         <li key={category._id}>
           <Link
             href={`/workers?category=${category.slug}`}
-            className="group flex h-full flex-col items-center gap-3 rounded-xl border bg-card p-5 text-center shadow-xs transition-colors hover:border-brand-cyan"
+            className="group flex h-full flex-col items-center gap-3 rounded-xl border bg-card p-5 text-center shadow-xs transition-all hover:-translate-y-0.5 hover:border-brand-indigo/40 hover:shadow-md"
           >
-            <span className="flex size-12 items-center justify-center rounded-full bg-brand-cyan/15 text-brand-cyan-dark">
+            <span className="flex size-12 items-center justify-center rounded-full bg-brand-indigo/10 text-brand-indigo">
               <CategoryIcon name={category.icon} className="size-6" />
             </span>
-            <span className="font-medium group-hover:text-brand-cyan-dark">
+            <span className="font-medium group-hover:text-brand-indigo">
               {locale === "ml" ? category.name.ml : category.name.en}
             </span>
           </Link>

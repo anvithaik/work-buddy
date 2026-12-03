@@ -56,7 +56,7 @@ export function LoginForm() {
       footer={
         <span>
           {t("login.noAccount")}{" "}
-          <Link href="/register" className="font-medium text-brand-cyan-dark hover:underline">
+          <Link href="/register" className="font-medium text-brand-indigo hover:underline">
             {t("login.registerLink")}
           </Link>
         </span>
@@ -75,7 +75,7 @@ export function LoginForm() {
             autoComplete="current-password"
           />
           <div className="-mt-2 text-right text-sm">
-            <Link href="/forgot-password" className="text-brand-cyan-dark hover:underline">
+            <Link href="/forgot-password" className="text-brand-indigo hover:underline">
               {t("login.forgot")}
             </Link>
           </div>

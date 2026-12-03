@@ -139,4 +139,10 @@ Your decisions: a separate AI Assistant page, logged-in users only · ChatGPT-st
 - [x] Live test (you): Call button (logged out → login, logged in → dialer), AI chat follow-ups, recommendations, mic + voice, Contact worker pre-fill, history / New chat / delete
 - [x] Fix (branch `phase-8-gemini-fix`): "AI busy" error — the models' default "thinking" took over 40 s. Now `thinkingLevel: low` (~2–6 s), main model busy (503) → one retry after 1.5 s; quota used up (429), still busy or slower than 10 s → the fallback (25 s) · 6 new tests (API tests 96/96)
 
-## Phase 9 — Polish & deploy
+## Phase 9 — UI redesign, polish & deploy (branch `phase-9-redesign-deploy`, started from `phase-8-gemini-fix`)
+Your decisions: finish the UI redesign in this phase (Gemini fix push later)
+
+- [x] Step 1: redesign (Indigo + Coral, sidebar for logged-in pages, `(app)` route group) brought onto Phase 8; conflicts solved; `/assistant` moved into the sidebar layout + "AI Assistant" in the customer/worker menu; assistant colours updated · Lint ✅ · Typecheck ✅ · EN/ML keys 669 = 669 ✅ · Production build ✅ (30 routes)
+- [ ] Live test (you): every page in the new design (desktop + phone)
+- [ ] Step 2: finish the redesign + polish (phone sizes, loading/error/empty states, 404 page)
+- [ ] Step 3: deploy (hosting choice still to decide)

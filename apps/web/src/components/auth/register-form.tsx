@@ -88,7 +88,7 @@ export function RegisterForm() {
       footer={
         <span>
           {t("register.haveAccount")}{" "}
-          <Link href="/login" className="font-medium text-brand-cyan-dark hover:underline">
+          <Link href="/login" className="font-medium text-brand-indigo hover:underline">
             {t("register.loginLink")}
           </Link>
         </span>

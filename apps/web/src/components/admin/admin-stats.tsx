@@ -46,7 +46,7 @@ export function AdminStatsCard() {
     <Card>
       <CardHeader>
         <CardTitle className="flex items-center gap-2">
-          <BarChart3 className="text-brand-cyan-dark" />
+          <BarChart3 className="text-brand-indigo" />
           {t("title")}
         </CardTitle>
       </CardHeader>
@@ -54,7 +54,7 @@ export function AdminStatsCard() {
         {failed ? (
           <p className="text-sm text-destructive">{t("loadError")}</p>
         ) : !stats || !boxes ? (
-          <Loader2 className="size-5 animate-spin text-brand-cyan-dark" />
+          <Loader2 className="size-5 animate-spin text-brand-indigo" />
         ) : (
           <>
             <dl className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-5">
@@ -67,7 +67,7 @@ export function AdminStatsCard() {
                   )}
                 >
                   <dt className="text-xs text-muted-foreground">{b.label}</dt>
-                  <dd className="text-2xl font-semibold text-brand-navy">
+                  <dd className="text-2xl font-semibold text-brand-ink">
                     {b.value}
                   </dd>
                 </div>

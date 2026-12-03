@@ -195,7 +195,7 @@ export function Assistant() {
   return (
     <div className="mx-auto flex h-[calc(100dvh-4rem)] w-full max-w-6xl gap-4 px-2 py-3 sm:px-4">
       {/* History: a sidebar on large screens */}
-      <aside className="hidden w-64 shrink-0 flex-col rounded-xl border bg-card lg:flex">
+      <aside className="hidden w-64 shrink-0 flex-col rounded-xl border bg-card xl:flex">
         {history}
       </aside>
 
@@ -207,7 +207,7 @@ export function Assistant() {
               <Button
                 variant="ghost"
                 size="icon"
-                className="lg:hidden"
+                className="xl:hidden"
                 aria-label={t("history")}
               >
                 <History />
@@ -220,7 +220,7 @@ export function Assistant() {
               {history}
             </SheetContent>
           </Sheet>
-          <Bot className="size-5 text-brand-cyan-dark" />
+          <Bot className="size-5 text-brand-indigo" />
           <h1 className="min-w-0 flex-1 truncate font-semibold">
             {chat?.title ?? t("title")}
           </h1>
@@ -242,7 +242,7 @@ export function Assistant() {
             variant="outline"
             size="sm"
             onClick={newChat}
-            className="lg:hidden"
+            className="xl:hidden"
           >
             <Plus />
             {t("newChat")}
@@ -269,7 +269,7 @@ export function Assistant() {
               ))}
               {pending && (
                 <>
-                  <li className="ml-auto max-w-[85%] rounded-2xl rounded-br-sm bg-brand-navy px-4 py-2 whitespace-pre-line text-white">
+                  <li className="ml-auto max-w-[85%] rounded-2xl rounded-br-sm bg-brand-indigo px-4 py-2 whitespace-pre-line text-white">
                     {pending}
                   </li>
                   <li className="flex items-center gap-2 text-sm text-muted-foreground">
@@ -335,7 +335,7 @@ function ChatHistory({
     <div className="flex h-full flex-col gap-2 p-3">
       <Button
         onClick={onNew}
-        className="bg-brand-navy text-white hover:bg-brand-navy/90"
+        className="bg-brand-indigo text-white shadow-sm shadow-brand-indigo/25 hover:bg-brand-indigo/90"
       >
         <Plus />
         {t("newChat")}
@@ -412,7 +412,7 @@ function MessageBubble({
   const t = useTranslations("assistant");
   if (m.role === "user")
     return (
-      <li className="ml-auto max-w-[85%] rounded-2xl rounded-br-sm bg-brand-navy px-4 py-2 whitespace-pre-line text-white">
+      <li className="ml-auto max-w-[85%] rounded-2xl rounded-br-sm bg-brand-indigo px-4 py-2 whitespace-pre-line text-white">
         {m.text}
       </li>
     );
@@ -420,7 +420,7 @@ function MessageBubble({
   return (
     <li className="flex flex-col gap-3">
       <div className="flex max-w-[90%] items-start gap-2">
-        <span className="mt-1 flex size-7 shrink-0 items-center justify-center rounded-full bg-brand-navy text-brand-cyan">
+        <span className="mt-1 flex size-7 shrink-0 items-center justify-center rounded-full bg-brand-indigo/10 text-brand-indigo">
           <Bot className="size-4" />
         </span>
         <div className="rounded-2xl rounded-tl-sm bg-muted px-4 py-2 whitespace-pre-line">
@@ -465,7 +465,7 @@ function Welcome({ onPick }: { onPick: (text: string) => void }) {
   const examples = [t("example1"), t("example2"), t("example3")];
   return (
     <div className="mx-auto flex max-w-lg flex-col items-center gap-4 py-8 text-center">
-      <span className="flex size-14 items-center justify-center rounded-2xl bg-brand-navy text-brand-cyan">
+      <span className="flex size-14 items-center justify-center rounded-2xl bg-brand-indigo/10 text-brand-indigo">
         <Bot className="size-7" />
       </span>
       <h2 className="text-xl font-semibold">{t("welcomeTitle")}</h2>
@@ -476,7 +476,7 @@ function Welcome({ onPick }: { onPick: (text: string) => void }) {
             key={e}
             type="button"
             onClick={() => onPick(e)}
-            className="rounded-lg border px-4 py-2 text-left text-sm transition-colors hover:border-brand-cyan hover:bg-muted"
+            className="rounded-lg border px-4 py-2 text-left text-sm transition-colors hover:border-brand-indigo/40 hover:bg-muted"
           >
             {e}
           </button>
@@ -545,7 +545,7 @@ function Composer({
       }}
     >
       {voice.listening && (
-        <p className="flex items-center gap-2 text-sm text-brand-cyan-dark">
+        <p className="flex items-center gap-2 text-sm text-brand-indigo">
           <span className="size-2 animate-pulse rounded-full bg-red-500" />
           {t("listening", { lang: micLang === "ml" ? "മലയാളം" : "English" })}
         </p>
@@ -592,7 +592,7 @@ function Composer({
           size="icon"
           disabled={busy || !text.trim()}
           aria-label={t("send")}
-          className="bg-brand-navy text-white hover:bg-brand-navy/90"
+          className="bg-brand-indigo text-white shadow-sm shadow-brand-indigo/25 hover:bg-brand-indigo/90"
         >
           {busy ? <Loader2 className="animate-spin" /> : <Send />}
         </Button>
@@ -611,7 +611,7 @@ function Composer({
                 className={cn(
                   "rounded-full border px-2 py-0.5",
                   micLang === l &&
-                    "border-brand-cyan bg-brand-cyan/15 font-medium text-foreground",
+                    "border-brand-indigo bg-brand-indigo/10 font-medium text-foreground",
                 )}
               >
                 {l === "ml" ? "മലയാളം" : "English"}

@@ -192,7 +192,7 @@ function UserRow({
           {user.workerId && (
             <Link
               href={`/workers/${user.workerId}`}
-              className="text-sm text-brand-cyan-dark underline"
+              className="text-sm text-brand-indigo underline"
             >
               {t("viewProfile")}
             </Link>

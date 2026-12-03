@@ -51,8 +51,8 @@ export function ConversationList() {
 
   return (
     <div className="mx-auto flex w-full max-w-3xl flex-col gap-6 px-4 py-10">
-      <h1 className="flex items-center gap-2 text-2xl font-semibold text-brand-navy">
-        <MessageCircle className="text-brand-cyan-dark" />
+      <h1 className="flex items-center gap-2 text-2xl font-semibold text-brand-ink">
+        <MessageCircle className="text-brand-indigo" />
         {t("messages")}
       </h1>
 
@@ -119,7 +119,7 @@ export function ConversationList() {
                       </span>
                     )}
                     {c.unread > 0 && (
-                      <span className="flex h-5 min-w-5 items-center justify-center rounded-full bg-brand-cyan px-1.5 text-xs font-semibold text-brand-navy">
+                      <span className="flex h-5 min-w-5 items-center justify-center rounded-full bg-brand-coral px-1.5 text-xs font-semibold text-brand-ink">
                         {c.unread}
                       </span>
                     )}

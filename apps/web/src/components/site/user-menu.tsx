@@ -83,7 +83,7 @@ export function UserMenu() {
         <Button
           asChild
           size="sm"
-          className="bg-brand-cyan text-brand-navy hover:bg-brand-cyan/85"
+          className="bg-brand-coral text-brand-ink hover:bg-brand-coral/85"
         >
           <Link href="/register">{t("register")}</Link>
         </Button>
@@ -116,7 +116,7 @@ export function UserMenu() {
             {user.photoUrl && (
               <AvatarImage src={user.photoUrl} alt={user.name} />
             )}
-            <AvatarFallback className="bg-brand-navy text-brand-cyan">
+            <AvatarFallback className="bg-brand-indigo/10 text-brand-indigo">
               {initials(user.name)}
             </AvatarFallback>
           </Avatar>

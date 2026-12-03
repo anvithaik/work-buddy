@@ -24,7 +24,9 @@
     "myRequests": "My requests",
     "incomingRequests": "Requests",
     "availability": "Availability",
-    "aiAssistant": "AI Assistant"
+    "aiAssistant": "AI Assistant",
+    "menu": "Menu",
+    "backToSite": "Back to website"
   },
   "home": {
     "badge": "Kerala's local service network",
@@ -283,7 +285,10 @@
   },
   "footer": {
     "rights": "© {year} Work Buddy. All rights reserved.",
-    "madeIn": "Made in Kerala"
+    "madeIn": "Made in Kerala",
+    "explore": "Explore",
+    "account": "Your account",
+    "becomeWorker": "Become a worker"
   },
   "becomeWorker": {
     "title": "Become a worker",

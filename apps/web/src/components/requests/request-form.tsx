@@ -385,7 +385,7 @@ export function RequestForm({
                               {daySlots.map((s) => (
                                 <label
                                   key={s._id}
-                                  className={`flex cursor-pointer items-center gap-2 rounded-lg border px-3 py-2 text-sm ${field.value === s._id ? "border-brand-cyan bg-brand-cyan/10" : ""}`}
+                                  className={`flex cursor-pointer items-center gap-2 rounded-lg border px-3 py-2 text-sm ${field.value === s._id ? "border-brand-indigo bg-brand-indigo/10" : ""}`}
                                 >
                                   <RadioGroupItem value={s._id} />
                                   {formatTimeRange(
@@ -524,7 +524,7 @@ export function RequestForm({
               <Button
                 type="submit"
                 disabled={submitting}
-                className="self-start bg-brand-navy text-white hover:bg-brand-navy/90"
+                className="self-start bg-brand-indigo text-white shadow-sm shadow-brand-indigo/25 hover:bg-brand-indigo/90"
               >
                 <Send />
                 {submitting ? t("sending") : t("send")}

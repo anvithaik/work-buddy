@@ -24,7 +24,9 @@
     "myRequests": "എന്റെ അഭ്യർത്ഥനകൾ",
     "incomingRequests": "അഭ്യർത്ഥനകൾ",
     "availability": "ലഭ്യത",
-    "aiAssistant": "AI സഹായി"
+    "aiAssistant": "AI സഹായി",
+    "menu": "മെനു",
+    "backToSite": "വെബ്സൈറ്റിലേക്ക് മടങ്ങുക"
   },
   "home": {
     "badge": "കേരളത്തിന്റെ പ്രാദേശിക സേവന ശൃംഖല",
@@ -283,7 +285,10 @@
   },
   "footer": {
     "rights": "© {year} Work Buddy. എല്ലാ അവകാശങ്ങളും നിക്ഷിപ്തം.",
-    "madeIn": "കേരളത്തിൽ നിർമ്മിച്ചത്"
+    "madeIn": "കേരളത്തിൽ നിർമ്മിച്ചത്",
+    "explore": "കണ്ടെത്തുക",
+    "account": "നിങ്ങളുടെ അക്കൗണ്ട്",
+    "becomeWorker": "തൊഴിലാളിയാകുക"
   },
   "becomeWorker": {
     "title": "തൊഴിലാളിയാകുക",

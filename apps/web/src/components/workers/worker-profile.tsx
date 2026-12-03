@@ -49,8 +49,8 @@ export function WorkerProfile({ worker }: { worker: PublicWorker }) {
       </Button>
 
       {/* Header */}
-      <div className="relative flex flex-col gap-5 rounded-2xl bg-brand-navy p-6 text-white shadow-lg sm:flex-row sm:items-center">
-        <div className="relative size-28 shrink-0 overflow-hidden rounded-full border-4 border-brand-cyan/60">
+      <div className="relative flex flex-col gap-5 rounded-2xl bg-linear-to-br from-brand-ink via-brand-ink-light to-brand-indigo p-6 text-white shadow-lg shadow-brand-indigo/20 sm:flex-row sm:items-center">
+        <div className="relative size-28 shrink-0 overflow-hidden rounded-full border-4 border-brand-coral/60">
           <Image
             src={thumbnail(worker.profilePhoto.url, 300)}
             alt={worker.name}
@@ -64,7 +64,7 @@ export function WorkerProfile({ worker }: { worker: PublicWorker }) {
           <h1 className="text-2xl font-semibold">{worker.name}</h1>
           <div className="flex flex-wrap gap-1.5">
             {worker.categories.map((c) => (
-              <Badge key={c._id} className="bg-brand-cyan text-brand-navy">
+              <Badge key={c._id} className="bg-brand-coral text-brand-ink">
                 {categoryLabel(c, locale, worker.otherService)}
               </Badge>
             ))}
@@ -80,14 +80,14 @@ export function WorkerProfile({ worker }: { worker: PublicWorker }) {
         </div>
         <FavoriteButton
           workerId={worker._id}
-          className="absolute top-4 right-4 text-brand-navy"
+          className="absolute top-4 right-4 text-brand-ink"
         />
       </div>
 
       {/* Logged-out visitors: log in to see the Call button's number */}
       {status === "signed-out" && (
         <Alert>
-          <Phone className="text-brand-cyan-dark" />
+          <Phone className="text-brand-indigo" />
           <AlertDescription>{t("phoneHidden")}</AlertDescription>
         </Alert>
       )}
@@ -199,7 +199,7 @@ function Fact({
 }) {
   return (
     <div className="flex items-start gap-3">
-      <Icon className="mt-0.5 size-4 text-brand-cyan-dark" />
+      <Icon className="mt-0.5 size-4 text-brand-indigo" />
       <div className="flex flex-col">
         <span className="text-muted-foreground">{label}</span>
         <span className="font-medium">{children}</span>

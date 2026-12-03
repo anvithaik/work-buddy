@@ -56,7 +56,7 @@ export function ReviewSection({ request }: { request: ServiceRequest }) {
         {failed ? (
           <p className="text-sm text-destructive">{t("loadError")}</p>
         ) : review === undefined ? (
-          <Loader2 className="size-5 animate-spin text-brand-cyan-dark" />
+          <Loader2 className="size-5 animate-spin text-brand-indigo" />
         ) : review ? (
           <>
             <div className="flex flex-wrap items-center gap-3">
@@ -136,7 +136,7 @@ function ReviewForm({
       />
       <p className="text-xs text-muted-foreground">{t("finalNote")}</p>
       <Button
-        className="self-start bg-brand-navy text-white hover:bg-brand-navy/90"
+        className="self-start bg-brand-indigo text-white shadow-sm shadow-brand-indigo/25 hover:bg-brand-indigo/90"
         disabled={rating === 0 || busy}
         onClick={() => void submit()}
       >
