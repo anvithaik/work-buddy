@@ -14,8 +14,11 @@ export type VerificationStatus = (typeof VERIFICATION_STATUSES)[number];
 export const AVAILABILITY_STATUSES = ['available', 'busy', 'offline'] as const;
 export type AvailabilityStatus = (typeof AVAILABILITY_STATUSES)[number];
 
-// Service request lifecycle (approved in plan):
-// pending → accepted | rejected → in_progress → completed; cancelled while pending.
+// Service request lifecycle (Phase 5, your decisions):
+//   pending → accepted → in_progress → completed
+//   pending → rejected (worker) | cancelled (customer) | expired (date passed, automatic)
+//   accepted → cancelled (customer or worker, with a reason)
+// The exact rules are in REQUEST_TRANSITIONS (schemas/request.schema.ts).
 export const REQUEST_STATUSES = [
   'pending',
   'accepted',
@@ -23,6 +26,7 @@ export const REQUEST_STATUSES = [
   'in_progress',
   'completed',
   'cancelled',
+  'expired',
 ] as const;
 export type RequestStatus = (typeof REQUEST_STATUSES)[number];
 

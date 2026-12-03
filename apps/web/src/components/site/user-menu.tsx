@@ -3,7 +3,15 @@
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { useTranslations } from "next-intl";
-import { ArrowLeftRight, Heart, LayoutDashboard, LogOut } from "lucide-react";
+import {
+  ArrowLeftRight,
+  CalendarClock,
+  ClipboardList,
+  Heart,
+  Inbox,
+  LayoutDashboard,
+  LogOut,
+} from "lucide-react";
 import { toast } from "sonner";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { Button } from "@/components/ui/button";
@@ -132,14 +140,41 @@ export function UserMenu() {
             {t("dashboard")}
           </Link>
         </DropdownMenuItem>
-        {!user.roles.includes("admin") && (
-          <DropdownMenuItem asChild>
-            <Link href="/dashboard/favorites">
-              <Heart />
-              {t("savedWorkers")}
-            </Link>
-          </DropdownMenuItem>
-        )}
+        {/* Worker side: incoming requests + availability. Customer side: my requests + saved. */}
+        {!user.roles.includes("admin") &&
+          (onWorkerSide
+            ? [
+                {
+                  href: "/worker/requests",
+                  icon: Inbox,
+                  label: t("incomingRequests"),
+                },
+                {
+                  href: "/worker/availability",
+                  icon: CalendarClock,
+                  label: t("availability"),
+                },
+              ]
+            : [
+                {
+                  href: "/dashboard/requests",
+                  icon: ClipboardList,
+                  label: t("myRequests"),
+                },
+                {
+                  href: "/dashboard/favorites",
+                  icon: Heart,
+                  label: t("savedWorkers"),
+                },
+              ]
+          ).map(({ href, icon: Icon, label }) => (
+            <DropdownMenuItem key={href} asChild>
+              <Link href={href}>
+                <Icon />
+                {label}
+              </Link>
+            </DropdownMenuItem>
+          ))}
         <SwitchItem user={user} onWorkerSide={onWorkerSide} />
         <DropdownMenuItem onSelect={() => void onLogout()}>
           <LogOut />
