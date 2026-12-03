@@ -1,0 +1,236 @@
+{
+  "common": {
+    "appName": "Work Buddy",
+    "tagline": "Trusted local workers across Kerala",
+    "loading": "Loading…",
+    "or": "or",
+    "retry": "Try again",
+    "backHome": "Back to home"
+  },
+  "nav": {
+    "home": "Home",
+    "login": "Log in",
+    "register": "Register",
+    "dashboard": "Dashboard",
+    "logout": "Log out",
+    "loggedOut": "You have been logged out.",
+    "switchLanguage": "മലയാളം",
+    "switchLanguageLabel": "Switch to Malayalam",
+    "openMenu": "Open account menu"
+  },
+  "home": {
+    "badge": "Kerala's local service network",
+    "title": "Find trusted skilled workers near you",
+    "subtitle": "Electricians, plumbers, carpenters, AC technicians and more — verified professionals from your own district.",
+    "point1": "Admin-verified profiles",
+    "point2": "All 14 districts of Kerala",
+    "point3": "Search in Malayalam",
+    "getStarted": "Get started",
+    "login": "Log in",
+    "goDashboard": "Go to my dashboard",
+    "about": {
+      "title": "About Work Buddy",
+      "body1": "Work Buddy is a local service platform for Kerala. It connects people who need help at home or at work with skilled workers in their own area — electricians, plumbers, carpenters, painters, mechanics, AC technicians and more.",
+      "body2": "Instead of searching through phone contacts or asking neighbours, you can find verified workers near you, check their experience and reviews, and contact them directly through the platform.",
+      "stat1": "14 districts",
+      "stat1Desc": "Workers from every district of Kerala",
+      "stat2": "Admin-verified",
+      "stat2Desc": "Every worker profile is checked before customers can see it",
+      "stat3": "English & മലയാളം",
+      "stat3Desc": "Use the whole site in your own language"
+    },
+    "features": {
+      "title": "Facilities and features",
+      "subtitle": "Everything you need to find the right worker — and for workers to find work.",
+      "verified": {
+        "title": "Verified workers",
+        "desc": "An admin reviews every worker before their profile goes live."
+      },
+      "ai": {
+        "title": "Smart recommendations",
+        "desc": "AI suggests the best workers for your need, and explains why."
+      },
+      "voice": {
+        "title": "Malayalam voice search",
+        "desc": "Just say what you need — in Malayalam or English."
+      },
+      "location": {
+        "title": "Search near you",
+        "desc": "Filter by district and PIN code to find workers close by."
+      },
+      "slots": {
+        "title": "Book a time slot",
+        "desc": "See when a worker is free and request a convenient slot."
+      },
+      "chat": {
+        "title": "Real-time chat",
+        "desc": "Talk to the worker directly to discuss the job."
+      },
+      "reviews": {
+        "title": "Ratings & reviews",
+        "desc": "Read honest reviews from customers after completed jobs."
+      },
+      "notifications": {
+        "title": "Instant notifications",
+        "desc": "Get updates when your request is accepted or completed."
+      }
+    },
+    "how": {
+      "title": "How it works",
+      "users": "For users",
+      "workers": "For workers",
+      "u1": {
+        "title": "Create an account",
+        "desc": "One simple registration for everyone."
+      },
+      "u2": {
+        "title": "Find a worker",
+        "desc": "Search by service and location, or ask our AI."
+      },
+      "u3": {
+        "title": "Send a request",
+        "desc": "Pick a time slot and describe the job; chat if needed."
+      },
+      "u4": {
+        "title": "Get it done & review",
+        "desc": "Mark the job complete and rate the worker."
+      },
+      "w1": {
+        "title": "Switch to Worker",
+        "desc": "Use the button on your dashboard — same account."
+      },
+      "w2": {
+        "title": "Fill in your details",
+        "desc": "Skills, experience, district and photos of your work."
+      },
+      "w3": {
+        "title": "Admin approval",
+        "desc": "An admin checks your profile and approves it."
+      },
+      "w4": {
+        "title": "Receive requests",
+        "desc": "Customers find you and send service requests."
+      }
+    },
+    "categories": {
+      "title": "Service categories",
+      "subtitle": "Choose the kind of help you need.",
+      "error": "Categories could not be loaded right now. Please try again later."
+    },
+    "connect": {
+      "title": "Find and connect with local workers",
+      "body": "Work Buddy makes it simple to reach the right person for the job — someone nearby, verified and available.",
+      "b1": "Search by service, district or PIN code",
+      "b2": "Compare experience, ratings and photos of past work",
+      "b3": "Check availability and send a request for a time slot",
+      "b4": "Chat with the worker and follow the job until it is done",
+      "ctaTitle": "Ready to get started?",
+      "ctaBody": "Create your account in a minute. Start as a user — switch to worker whenever you want."
+    }
+  },
+  "auth": {
+    "google": "Continue with Google",
+    "email": "Email",
+    "password": "Password",
+    "login": {
+      "title": "Welcome back",
+      "subtitle": "Log in to your Work Buddy account",
+      "submit": "Log in",
+      "forgot": "Forgot password?",
+      "noAccount": "New to Work Buddy?",
+      "registerLink": "Create an account"
+    },
+    "register": {
+      "title": "Create your account",
+      "subtitle": "One account to hire workers — or to offer your own services.",
+      "name": "Full name",
+      "phone": "Mobile number (optional)",
+      "phoneHint": "10-digit Indian mobile number",
+      "confirmPassword": "Confirm password",
+      "submit": "Create account",
+      "haveAccount": "Already have an account?",
+      "loginLink": "Log in"
+    },
+    "verify": {
+      "title": "Verify your email",
+      "body": "We sent a verification link to {email}. Open it, then come back and press the button below.",
+      "checked": "I've verified my email",
+      "resend": "Resend email",
+      "resent": "Verification email sent again.",
+      "notYet": "Your email is not verified yet. Please open the link in the email.",
+      "otherAccount": "Use a different account",
+      "spamHint": "Can't find it? Check your Spam folder."
+    },
+    "forgot": {
+      "title": "Reset your password",
+      "subtitle": "Enter your email and we'll send you a reset link.",
+      "submit": "Send reset link",
+      "sent": "If an account exists for that email, a reset link is on its way.",
+      "backToLogin": "Back to log in"
+    },
+    "complete": {
+      "title": "Complete your profile",
+      "subtitle": "Just a few details to finish setting up your account.",
+      "submit": "Continue"
+    },
+    "welcome": "Welcome, {name}!",
+    "errors": {
+      "invalidCredential": "Incorrect email or password.",
+      "emailInUse": "An account with this email already exists. Please log in.",
+      "weakPassword": "Password is too weak. Use at least 8 characters.",
+      "tooManyRequests": "Too many attempts. Please wait a few minutes and try again.",
+      "network": "Cannot reach the server. Check your internet connection.",
+      "popupClosed": "Google sign-in was cancelled.",
+      "popupBlocked": "Your browser blocked the Google sign-in window. Please allow pop-ups.",
+      "accountSuspended": "Your account has been suspended. Please contact support.",
+      "generic": "Something went wrong. Please try again."
+    }
+  },
+  "validation": {
+    "email": "Enter a valid email address",
+    "required": "This field is required",
+    "nameMin": "Name must be at least {min} characters",
+    "nameMax": "Name must be at most {max} characters",
+    "phone": "Enter a valid 10-digit Indian mobile number",
+    "passwordMin": "Password must be at least {min} characters",
+    "passwordMismatch": "Passwords do not match"
+  },
+  "dashboard": {
+    "roles": {
+      "customer": "Customer",
+      "worker": "Worker",
+      "admin": "Administrator"
+    },
+    "accountTitle": "Your account",
+    "name": "Name",
+    "email": "Email",
+    "phone": "Mobile",
+    "role": "Account type",
+    "notProvided": "Not provided",
+    "workerIntro": "Your worker profile, availability and service requests will be managed here. Customers can see your profile only after an admin approves it.",
+    "adminIntro": "Platform statistics, worker approvals and account management will appear here.",
+    "switchToWorker": "Switch to Worker",
+    "switchToCustomer": "Switch to Customer",
+    "becomeWorkerTitle": "Want to offer your services?",
+    "becomeWorkerBody": "Switch to Worker with this same account: fill in the worker form and an admin will review it. Once approved, you can receive service requests.",
+    "userIntro": "Soon you'll be able to search workers, send service requests and chat from here.",
+    "title": "My dashboard",
+    "workerMode": "Worker mode",
+    "workerReadyTitle": "Worker side",
+    "workerReadyBody": "Your worker account is approved. Open the worker side to manage your services."
+  },
+  "errorPage": {
+    "title": "Something went wrong",
+    "body": "An unexpected error occurred. Please try again."
+  },
+  "footer": {
+    "rights": "© {year} Work Buddy. All rights reserved.",
+    "madeIn": "Made in Kerala"
+  },
+  "becomeWorker": {
+    "title": "Become a worker",
+    "body": "Use this same account to receive service requests from customers. After you fill in your worker details, an admin will check and approve your profile.",
+    "comingSoon": "The worker registration form (skills, district, experience, photos) will be added in the next step.",
+    "back": "Back to dashboard"
+  }
+}

@@ -13,7 +13,7 @@ export class UsersService {
     return this.userModel.findOne({ firebaseUid }).exec();
   }
 
-  create(data: Pick<User, 'firebaseUid' | 'email' | 'name' | 'role'> & Partial<User>): Promise<UserDocument> {
+  create(data: Pick<User, 'firebaseUid' | 'email' | 'name'> & Partial<User>): Promise<UserDocument> {
     return this.userModel.create(data);
   }
 
@@ -23,7 +23,7 @@ export class UsersService {
     return this.userModel
       .findOneAndUpdate(
         { firebaseUid },
-        { $set: { role: 'admin', status: 'active' }, $setOnInsert: { email, name } },
+        { $set: { roles: ['admin'], status: 'active' }, $setOnInsert: { email, name } },
         { upsert: true, returnDocument: 'after', runValidators: true },
       )
       .orFail()

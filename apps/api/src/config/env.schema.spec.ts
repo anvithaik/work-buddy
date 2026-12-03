@@ -30,16 +30,17 @@ describe('envSchema', () => {
 });
 
 describe('syncUserSchema (shared)', () => {
-  it('accepts a customer', () => {
-    expect(syncUserSchema.safeParse({ role: 'customer', name: 'Anu' }).success).toBe(true);
+  it('accepts a name', () => {
+    expect(syncUserSchema.safeParse({ name: 'Anu' }).success).toBe(true);
   });
 
-  it('refuses admin as a role — admins only come from the script', () => {
-    expect(syncUserSchema.safeParse({ role: 'admin', name: 'Hacker' }).success).toBe(false);
+  it('drops a "role" sent by the browser — nobody can make themselves admin', () => {
+    const result = syncUserSchema.parse({ name: 'Hacker', role: 'admin' });
+    expect(result).not.toHaveProperty('role');
   });
 
   it('checks Indian mobile numbers', () => {
-    expect(syncUserSchema.safeParse({ role: 'worker', name: 'Raju', phone: '9876543210' }).success).toBe(true);
-    expect(syncUserSchema.safeParse({ role: 'worker', name: 'Raju', phone: '12345' }).success).toBe(false);
+    expect(syncUserSchema.safeParse({ name: 'Raju', phone: '9876543210' }).success).toBe(true);
+    expect(syncUserSchema.safeParse({ name: 'Raju', phone: '12345' }).success).toBe(false);
   });
 });

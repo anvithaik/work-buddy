@@ -14,6 +14,7 @@ import { Error as MongooseError } from 'mongoose';
 export interface ApiErrorBody {
   statusCode: number;
   message: string;
+  code?: string; // e.g. "REGISTRATION_REQUIRED" — the frontend reacts to this
   errors?: string[];
   path: string;
   timestamp: string;
@@ -33,12 +34,15 @@ export class AllExceptionsFilter implements ExceptionFilter {
     let statusCode: number = HttpStatus.INTERNAL_SERVER_ERROR;
     let message = 'Something went wrong on our side. Please try again.';
     let errors: string[] | undefined;
+    let code: string | undefined;
 
     if (exception instanceof HttpException) {
       // Errors we threw on purpose, e.g. new NotFoundException('Worker not found')
       statusCode = exception.getStatus();
       const body = exception.getResponse();
       const raw = typeof body === 'string' ? body : (body as { message?: unknown }).message;
+      const rawCode = typeof body === 'object' ? (body as { code?: unknown }).code : undefined;
+      if (typeof rawCode === 'string') code = rawCode;
       if (Array.isArray(raw)) {
         // Validation errors come as a list: ["name: Name must be at least 2 characters", ...]
         errors = raw.map(String);
@@ -70,6 +74,7 @@ export class AllExceptionsFilter implements ExceptionFilter {
     const body: ApiErrorBody = {
       statusCode,
       message,
+      ...(code && { code }),
       ...(errors && { errors }),
       path: req.originalUrl,
       timestamp: new Date().toISOString(),

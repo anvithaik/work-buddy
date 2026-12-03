@@ -7,6 +7,7 @@ import {
   UnauthorizedException,
 } from '@nestjs/common';
 import { Reflector } from '@nestjs/core';
+import { API_ERROR_CODES } from '@workbuddy/shared';
 import { FirebaseService } from '../../firebase/firebase.service.js';
 import { UsersService } from '../../users/users.service.js';
 import { ALLOW_UNREGISTERED_KEY, IS_PUBLIC_KEY } from '../auth.decorators.js';
@@ -55,7 +56,10 @@ export class FirebaseAuthGuard implements CanActivate {
 
     const signedInWithPassword = req.firebaseUser.firebase.sign_in_provider === 'password';
     if (signedInWithPassword && !req.firebaseUser.email_verified) {
-      throw new ForbiddenException('Please verify your email address before continuing.');
+      throw new ForbiddenException({
+        message: 'Please verify your email address before continuing.',
+        code: API_ERROR_CODES.EMAIL_NOT_VERIFIED,
+      });
     }
 
     const user = await this.users.findByFirebaseUid(req.firebaseUser.uid);
@@ -63,11 +67,17 @@ export class FirebaseAuthGuard implements CanActivate {
       if (this.reflector.getAllAndOverride<boolean>(ALLOW_UNREGISTERED_KEY, targets)) {
         return true;
       }
-      throw new ForbiddenException('Please complete your registration first.');
+      throw new ForbiddenException({
+        message: 'Please complete your registration first.',
+        code: API_ERROR_CODES.REGISTRATION_REQUIRED,
+      });
     }
 
     if (user.status === 'suspended') {
-      throw new ForbiddenException('Your account has been suspended. Please contact support.');
+      throw new ForbiddenException({
+        message: 'Your account has been suspended. Please contact support.',
+        code: API_ERROR_CODES.ACCOUNT_SUSPENDED,
+      });
     }
 
     req.user = user;

@@ -47,3 +47,16 @@ export type District = (typeof KERALA_DISTRICTS)[number]['value'];
 
 // Kerala PIN codes are 6 digits starting with 67, 68 or 69.
 export const KERALA_PINCODE_REGEX = /^6[7-9]\d{4}$/;
+
+// Machine-readable error codes the API sends in error responses (body.code).
+// The frontend checks the CODE, never the English message text.
+export const API_ERROR_CODES = {
+  EMAIL_NOT_VERIFIED: 'EMAIL_NOT_VERIFIED',
+  REGISTRATION_REQUIRED: 'REGISTRATION_REQUIRED',
+  ACCOUNT_SUSPENDED: 'ACCOUNT_SUSPENDED',
+} as const;
+export type ApiErrorCode = (typeof API_ERROR_CODES)[keyof typeof API_ERROR_CODES];
+
+// UI languages (English + Malayalam toggle).
+export const LOCALES = ['en', 'ml'] as const;
+export type Locale = (typeof LOCALES)[number];

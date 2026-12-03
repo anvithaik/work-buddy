@@ -25,9 +25,18 @@ export class User {
   @Prop({ type: String, trim: true })
   phone?: string;
 
+  // What this person can do. One account can have more than one role:
+  //   ["customer"]           → everyone after registering
+  //   ["customer", "worker"] → after "Become a worker" (switch between both modes)
+  //   ["admin"]              → only via the create-admin script
   // enum: the database rejects any value not in the ROLES list.
-  @Prop({ type: String, enum: ROLES, required: true })
-  role: Role;
+  @Prop({
+    type: [String],
+    enum: ROLES,
+    default: ['customer'],
+    validate: { validator: (v: Role[]) => v.length > 0, message: 'A user needs at least one role' },
+  })
+  roles: Role[];
 
   @Prop({ type: String, enum: ACCOUNT_STATUSES, default: 'active' })
   status: AccountStatus;

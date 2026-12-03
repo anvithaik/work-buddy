@@ -3,18 +3,21 @@ import { z } from 'zod';
 // Indian mobile number: 10 digits starting with 6, 7, 8 or 9.
 export const INDIAN_MOBILE_REGEX = /^[6-9]\d{9}$/;
 
+// Limits shared by the backend schema and the frontend forms.
+export const NAME_MIN = 2;
+export const NAME_MAX = 80;
+export const PASSWORD_MIN = 8;
+
 // Body of POST /auth/sync — sent right after a user registers with Firebase.
-// Only 'customer' or 'worker' can be chosen here. 'admin' is NOT allowed:
-// admins are created only by the server-side create-admin script.
+// There is NO role here: everyone starts as a customer. Becoming a worker is a
+// separate step from the dashboard ("Become a worker"). Admins are created only by
+// the server-side create-admin script. Unknown fields (like "role") are dropped by Zod.
 export const syncUserSchema = z.object({
-  role: z.enum(['customer', 'worker'], {
-    message: 'Role must be customer or worker',
-  }),
   name: z
     .string()
     .trim()
-    .min(2, 'Name must be at least 2 characters')
-    .max(80, 'Name must be at most 80 characters'),
+    .min(NAME_MIN, `Name must be at least ${NAME_MIN} characters`)
+    .max(NAME_MAX, `Name must be at most ${NAME_MAX} characters`),
   phone: z
     .string()
     .trim()

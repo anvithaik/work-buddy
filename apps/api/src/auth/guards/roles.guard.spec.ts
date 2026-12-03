@@ -8,7 +8,7 @@ function contextWithRole(role?: Role): ExecutionContext {
   return {
     getHandler: () => () => undefined,
     getClass: () => class {},
-    switchToHttp: () => ({ getRequest: () => ({ user: role ? { role } : undefined }) }),
+    switchToHttp: () => ({ getRequest: () => ({ user: role ? { roles: [role] } : undefined }) }),
   } as unknown as ExecutionContext;
 }
 

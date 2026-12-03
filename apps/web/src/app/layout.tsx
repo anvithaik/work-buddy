@@ -1,0 +1,37 @@
+import type { Metadata } from "next";
+import { Geist, Noto_Sans_Malayalam } from "next/font/google";
+import { NextIntlClientProvider } from "next-intl";
+import { getLocale, getTranslations } from "next-intl/server";
+import { Toaster } from "@/components/ui/sonner";
+import { AuthProvider } from "@/providers/auth-provider";
+import "./globals.css";
+
+// English text uses Geist; Malayalam letters use Noto Sans Malayalam.
+const geistSans = Geist({ variable: "--font-geist-sans", subsets: ["latin"] });
+const notoMalayalam = Noto_Sans_Malayalam({ variable: "--font-malayalam", subsets: ["malayalam"] });
+
+export async function generateMetadata(): Promise<Metadata> {
+  const t = await getTranslations("common");
+  return {
+    title: { default: `${t("appName")} — ${t("tagline")}`, template: `%s | ${t("appName")}` },
+    description: t("tagline"),
+  };
+}
+
+// The ROOT layout wraps every page:
+// - NextIntlClientProvider → translations available in client components
+// - AuthProvider          → login state available everywhere (useAuth)
+// - Toaster               → pop-up messages (toast.success / toast.error)
+export default async function RootLayout({ children }: { children: React.ReactNode }) {
+  const locale = await getLocale();
+  return (
+    <html lang={locale} className={`${geistSans.variable} ${notoMalayalam.variable} h-full antialiased`}>
+      <body className="flex min-h-full flex-col">
+        <NextIntlClientProvider>
+          <AuthProvider>{children}</AuthProvider>
+          <Toaster richColors position="top-center" />
+        </NextIntlClientProvider>
+      </body>
+    </html>
+  );
+}
