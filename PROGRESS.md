@@ -92,8 +92,21 @@ Your decisions: slots = date + start–end time (up to 30 days ahead) · no slot
 - [x] Web: booking card on worker profile (free slots, Request service), request form, My requests, worker Requests, request detail (timeline, phones after accept, buttons), worker Availability page; dashboard + menu links
 - [x] API tests 47/47 ✅ · Lint ✅ · Typecheck ✅ · EN/ML keys 426 = 426 ✅ · new endpoints checked live (public slots, 401 without login)
 - [x] Production build ✅ (23 routes)
-- [ ] Live test (you): worker sets Available + adds slots → customer requests → worker accepts → phones shown → start → complete; reject; cancel; Offline blocks requests
-## Phase 6 — Real-time chat & notifications
+- [x] Live test (you): worker sets Available + adds slots → customer requests → worker accepts → phones shown → start → complete; reject; cancel; Offline blocks requests
+
+## Phase 6 — Real-time chat & notifications (branch `phase-6-chat-notifications`)
+Your decisions: customer starts a chat from a worker profile any time (Offline worker → a note); worker starts one only from a request · one chat per customer + worker · text (1000 chars) and/or 1 photo per message · seen ticks only (✓ / ✓✓), no typing indicator · bell + live popup, latest 20, click = open + mark read, "Mark all as read", names in the text · separate 💬 icon with unread count (messages not in the bell)
+
+- [x] Socket.IO gateway: login token checked on connect (bad token → disconnected), each user joins their own room `user:<id>`
+- [x] Notifications pushed live ONLY after the database transaction commits (failed/retried transaction → no wrong popup); request notifications now carry the person's name
+- [x] API: `GET /notifications`, `PATCH /notifications/read-all`, `PATCH /notifications/:id/read`
+- [x] `conversations` + `messages` collections; API: `POST /conversations`, `POST /conversations/from-request/:id`, `GET /conversations`, `GET /conversations/unread-count`, `GET /conversations/:id`, `GET /conversations/:id/messages?before=`, `POST /conversations/:id/messages`, `PATCH /conversations/:id/read`
+- [x] Send = REST, receive = live socket events (`message`, `read`, `notification`); chat photos in Cloudinary `workbuddy/chat/<userId>`
+- [x] Web: 🔔 bell + 💬 icon in the navbar, `/messages` list, `/messages/[id]` chat (load older, photo, ✓/✓✓, Enter to send), Chat buttons on worker profile + request page
+- [x] Security: `ws` updated via npm override (0 vulnerabilities)
+- [x] API tests 58/58 ✅ · Lint ✅ · Typecheck ✅ · EN/ML keys 465 = 465 ✅ · checked live (401 without login, bad socket token dropped)
+- [x] Production build ✅ (25 routes)
+- [ ] Live test (you): two accounts chat (text + photo, ✓✓ when seen), bell popup when a request is sent/accepted
 ## Phase 7 — Reviews, reports, admin management
 ## Phase 8 — AI recommendations & Malayalam voice search
 ## Phase 9 — Polish & deploy

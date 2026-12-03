@@ -1,5 +1,5 @@
 import { BadRequestException, ConflictException, Injectable, Logger, NotFoundException } from '@nestjs/common';
-import { InjectConnection, InjectModel } from '@nestjs/mongoose';
+import { InjectModel } from '@nestjs/mongoose';
 import {
   addDays,
   canDoRequestAction,
@@ -14,7 +14,7 @@ import {
   type RequestStatus,
   type RequestTab,
 } from '@workbuddy/shared';
-import { isValidObjectId, Types, type ClientSession, type Connection, type Model } from 'mongoose';
+import { isValidObjectId, Types, type ClientSession, type Model } from 'mongoose';
 import { NotificationsService } from '../notifications/notifications.service.js';
 import type { UserDocument } from '../users/schemas/user.schema.js';
 import { WorkerProfile } from '../workers/schemas/worker-profile.schema.js';
@@ -39,7 +39,6 @@ export class RequestsService {
     @InjectModel(ServiceRequest.name) private readonly requestModel: Model<ServiceRequest>,
     @InjectModel(AvailabilitySlot.name) private readonly slotModel: Model<AvailabilitySlot>,
     @InjectModel(WorkerProfile.name) private readonly profileModel: Model<WorkerProfile>,
-    @InjectConnection() private readonly connection: Connection,
     private readonly workerSearch: WorkerSearchService,
     private readonly notifications: NotificationsService,
   ) {}
@@ -77,7 +76,7 @@ export class RequestsService {
     const when = await this.scheduleFor(profile._id, input);
     let requestId = '';
     // Request + notification for the worker: saved together or not at all.
-    await this.connection.transaction(async (session) => {
+    await this.notifications.transaction(async (session) => {
       const [request] = await this.requestModel.create(
         [
           {
@@ -101,7 +100,7 @@ export class RequestsService {
         {
           userId: profile.userId,
           type: 'request_new',
-          data: { customerName: customer.name },
+          data: { name: customer.name },
           link: `/worker/requests/${requestId}`,
         },
         session,
@@ -178,7 +177,7 @@ export class RequestsService {
   async act(user: UserDocument, id: string, action: RequestAction, reason?: string): Promise<RequestView> {
     await this.findOne(user, id); // 404 if missing / not yours (also marks it expired if its time passed)
 
-    await this.connection.transaction(async (session) => {
+    await this.notifications.transaction(async (session) => {
       const request = await this.requestModel.findById(id).session(session).orFail().exec();
       const actor: RequestActor = request.customerId.equals(user._id) ? 'customer' : 'worker';
       const from = request.status;
@@ -200,7 +199,7 @@ export class RequestsService {
       if (reason) request.reason = reason;
       request.history.push({ status: to, at: now, actor, reason });
       await request.save({ session });
-      await this.notify(request, action, actor, reason, session);
+      await this.notify(request, action, actor, user.name, reason, session);
     });
 
     this.logger.log(`Request ${id}: ${action} by ${user.email}`);
@@ -257,16 +256,17 @@ export class RequestsService {
     request: ServiceRequestDocument,
     action: RequestAction,
     actor: RequestActor,
+    name: string, // who did it — shown in the notification ("Anvi accepted your request")
     reason: string | undefined,
     session: ClientSession,
   ) {
     const toCustomer = { userId: request.customerId, link: `/dashboard/requests/${request.id as string}` };
     const toWorker = { userId: request.workerUserId, link: `/worker/requests/${request.id as string}` };
-    const data: Record<string, string> = reason ? { reason } : {};
+    const data: Record<string, string> = reason ? { name, reason } : { name };
 
-    if (action === 'accept') await this.notifications.create({ ...toCustomer, type: 'request_accepted' }, session);
+    if (action === 'accept') await this.notifications.create({ ...toCustomer, type: 'request_accepted', data }, session);
     if (action === 'reject') await this.notifications.create({ ...toCustomer, type: 'request_rejected', data }, session);
-    if (action === 'complete') await this.notifications.create({ ...toCustomer, type: 'request_completed' }, session);
+    if (action === 'complete') await this.notifications.create({ ...toCustomer, type: 'request_completed', data }, session);
     if (action === 'cancel') {
       const target = actor === 'customer' ? toWorker : toCustomer;
       await this.notifications.create({ ...target, type: 'request_cancelled', data: { ...data, by: actor } }, session);

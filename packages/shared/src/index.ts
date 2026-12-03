@@ -7,4 +7,5 @@ export * from "./schemas/auth.schema.js";
 export * from "./schemas/worker.schema.js";
 export * from "./schemas/search.schema.js";
 export * from "./schemas/request.schema.js";
+export * from "./schemas/chat.schema.js";
 export * from "./time.js";

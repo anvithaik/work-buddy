@@ -1,10 +1,11 @@
 import { createHash } from 'node:crypto';
 import { BadRequestException, Injectable } from '@nestjs/common';
 import { ConfigService } from '@nestjs/config';
-import { IMAGE_FORMATS, type UploadedImage } from '@workbuddy/shared';
+import { IMAGE_FORMATS, type UploadedImage, type UploadKind } from '@workbuddy/shared';
 import type { Env } from '../config/env.schema.js';
 
-export type UploadKind = 'profile' | 'portfolio';
+// Where each kind of upload lives: worker photos vs chat photos.
+export type UploadArea = 'workers' | 'chat';
 
 // Cloudinary's rule: sort the params A→Z, join as a=1&b=2, add the secret, SHA-1 it.
 export function signParams(params: Record<string, string | number>, secret: string): string {
@@ -25,8 +26,9 @@ export class UploadsService {
   constructor(private readonly config: ConfigService<Env, true>) {}
 
   // Every user gets their own folder, e.g. workbuddy/workers/<userId>/profile
+  // or workbuddy/chat/<userId> for photos sent in chats.
   private folderFor(userId: string, kind: UploadKind): string {
-    return `workbuddy/workers/${userId}/${kind}`;
+    return kind === 'chat' ? `workbuddy/chat/${userId}` : `workbuddy/workers/${userId}/${kind}`;
   }
 
   createSignature(userId: string, kind: UploadKind) {
@@ -47,9 +49,9 @@ export class UploadsService {
 
   // Before saving image links, make sure they are OUR Cloudinary account's images
   // and inside THIS user's folder — nobody can submit someone else's photos.
-  assertOwnImages(userId: string, images: UploadedImage[]): void {
+  assertOwnImages(userId: string, images: UploadedImage[], area: UploadArea = 'workers'): void {
     const cloudName = this.config.get('CLOUDINARY_CLOUD_NAME', { infer: true });
-    const prefix = `workbuddy/workers/${userId}/`;
+    const prefix = `workbuddy/${area}/${userId}/`;
     for (const image of images) {
       const ok =
         image.publicId.startsWith(prefix) &&

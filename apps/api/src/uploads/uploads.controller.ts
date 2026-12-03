@@ -8,7 +8,7 @@ import { UploadsService } from './uploads.service.js';
 export class UploadsController {
   constructor(private readonly uploadsService: UploadsService) {}
 
-  // POST /uploads/signature { kind: "profile" | "portfolio" }
+  // POST /uploads/signature { kind: "profile" | "portfolio" | "chat" }
   // Logged-in users get a short-lived permission to upload ONE kind of image
   // into their own folder. (Admins don't upload worker photos.)
   @Post('signature')

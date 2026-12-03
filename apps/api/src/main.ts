@@ -4,6 +4,7 @@ import { NestFactory } from '@nestjs/core';
 import { AppModule } from './app.module.js';
 import { AllExceptionsFilter } from './common/filters/all-exceptions.filter.js';
 import type { Env } from './config/env.schema.js';
+import { SocketIoAdapter } from './realtime/socket-io.adapter.js';
 
 // Entry point: this is the first code that runs when the backend starts.
 async function bootstrap() {
@@ -11,9 +12,13 @@ async function bootstrap() {
   const config = app.get<ConfigService<Env, true>>(ConfigService);
 
   // CORS: allow our Next.js frontend (a different address) to call this API.
-  app.enableCors({
-    origin: config.get('CORS_ORIGIN', { infer: true }).split(',').map((o) => o.trim()),
-  });
+  const origins = config
+    .get('CORS_ORIGIN', { infer: true })
+    .split(',')
+    .map((o) => o.trim());
+  app.enableCors({ origin: origins });
+  // The live connection (Socket.IO, Phase 6) uses the same allowed addresses.
+  app.useWebSocketAdapter(new SocketIoAdapter(app, origins));
 
   // Validate every @Body({ schema }) / @Query({ schema }) with its Zod schema.
   app.useGlobalPipes(new StandardSchemaValidationPipe());

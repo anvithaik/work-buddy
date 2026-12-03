@@ -44,6 +44,18 @@ describe('UploadsService', () => {
     expect(() => service.assertOwnImages(userId, [{ url, publicId }])).toThrow(BadRequestException);
   });
 
+  it('chat photos go to a separate chat folder, and a worker photo is not accepted as a chat photo', () => {
+    expect(service.createSignature(userId, 'chat').folder).toBe(`workbuddy/chat/${userId}`);
+    const chatId = `workbuddy/chat/${userId}/xyz`;
+    const chatUrl = `https://res.cloudinary.com/demo-cloud/image/upload/v1/${chatId}.jpg`;
+    expect(() => service.assertOwnImages(userId, [{ url: chatUrl, publicId: chatId }], 'chat')).not.toThrow();
+    const workerId = `workbuddy/workers/${userId}/profile/abc`;
+    const workerUrl = `https://res.cloudinary.com/demo-cloud/image/upload/v1/${workerId}.jpg`;
+    expect(() => service.assertOwnImages(userId, [{ url: workerUrl, publicId: workerId }], 'chat')).toThrow(
+      BadRequestException,
+    );
+  });
+
   it('rejects an image from a different Cloudinary account', () => {
     const publicId = `workbuddy/workers/${userId}/profile/abc`;
     const url = `https://res.cloudinary.com/other-cloud/image/upload/v1/${publicId}.jpg`;

@@ -5,13 +5,13 @@ import {
   Logger,
   NotFoundException,
 } from '@nestjs/common';
-import { InjectConnection, InjectModel } from '@nestjs/mongoose';
+import { InjectModel } from '@nestjs/mongoose';
 import {
   OTHER_CATEGORY_SLUG,
   type VerificationStatus,
   type WorkerApplicationInput,
 } from '@workbuddy/shared';
-import { isValidObjectId, Types, type ClientSession, type Connection, type Model } from 'mongoose';
+import { isValidObjectId, Types, type ClientSession, type Model } from 'mongoose';
 import { CategoriesService } from '../categories/categories.service.js';
 import { NotificationsService } from '../notifications/notifications.service.js';
 import { UploadsService } from '../uploads/uploads.service.js';
@@ -28,7 +28,6 @@ export class WorkersService {
 
   constructor(
     @InjectModel(WorkerProfile.name) private readonly profileModel: Model<WorkerProfile>,
-    @InjectConnection() private readonly connection: Connection,
     private readonly categoriesService: CategoriesService,
     private readonly uploadsService: UploadsService,
     private readonly usersService: UsersService,
@@ -133,8 +132,9 @@ export class WorkersService {
 
   // Approve: profile → "approved", account gets the "worker" role, worker is notified.
   // A TRANSACTION makes these 3 writes all-or-nothing: if one fails, none is saved.
+  // (notificationsService.transaction also sends the live notification only after saving.)
   async approve(id: string, admin: UserDocument): Promise<WorkerProfileDocument> {
-    await this.connection.transaction(async (session) => {
+    await this.notificationsService.transaction(async (session) => {
       const profile = await this.takePending(id, session);
       profile.set({ verificationStatus: 'approved', reviewedAt: new Date(), reviewedBy: admin._id });
       profile.set({ rejectionReason: undefined });
@@ -151,7 +151,7 @@ export class WorkersService {
 
   // Reject with a reason: the worker sees it and can fix + resubmit.
   async reject(id: string, admin: UserDocument, reason: string): Promise<WorkerProfileDocument> {
-    await this.connection.transaction(async (session) => {
+    await this.notificationsService.transaction(async (session) => {
       const profile = await this.takePending(id, session);
       profile.set({
         verificationStatus: 'rejected',
