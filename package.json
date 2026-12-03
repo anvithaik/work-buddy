@@ -23,6 +23,7 @@
     "mongoose": "^9.13.1"
   },
   "overrides": {
-    "@grpc/grpc-js": "^1.14.7"
+    "@grpc/grpc-js": "^1.14.7",
+    "ws": "^8.23.1"
   }
 }

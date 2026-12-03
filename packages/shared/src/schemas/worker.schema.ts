@@ -86,8 +86,11 @@ export const rejectWorkerSchema = z.object({
 export type RejectWorkerInput = z.infer<typeof rejectWorkerSchema>;
 
 // Body of POST /uploads/signature — which kind of image is about to be uploaded.
+// profile / portfolio = Worker Registration Form; chat = a photo sent in a chat (Phase 6).
+export const UPLOAD_KINDS = ['profile', 'portfolio', 'chat'] as const;
+export type UploadKind = (typeof UPLOAD_KINDS)[number];
 export const uploadSignatureSchema = z.object({
-  kind: z.enum(['profile', 'portfolio']),
+  kind: z.enum(UPLOAD_KINDS),
 });
 export type UploadSignatureInput = z.infer<typeof uploadSignatureSchema>;
 

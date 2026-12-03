@@ -562,5 +562,50 @@
     "viewRequest": "View request",
     "deleteSlot": "Delete slot",
     "slotDeleted": "Slot deleted."
+  },
+  "notifications": {
+    "title": "Notifications",
+    "markAll": "Mark all as read",
+    "empty": "No notifications yet.",
+    "open": "Open",
+    "error": "Could not update notifications. Please try again.",
+    "someone": "Someone",
+    "reason": "Reason: {reason}",
+    "slotTaken": "Your request was not accepted: that time slot was given to another customer.",
+    "types": {
+      "worker_approved": "Your worker application was approved! You can now use the worker side.",
+      "worker_rejected": "Your worker application was not approved.",
+      "request_new": "{name} sent you a new service request.",
+      "request_accepted": "{name} accepted your request.",
+      "request_rejected": "{name} rejected your request.",
+      "request_cancelled": "{name} cancelled the request.",
+      "request_completed": "{name} marked your request as completed."
+    }
+  },
+  "chat": {
+    "messages": "Messages",
+    "chat": "Chat",
+    "opening": "Opening…",
+    "openError": "Could not open the chat. Please try again.",
+    "loadError": "Could not load messages. Please try again.",
+    "notFound": "This chat was not found.",
+    "empty": "No chats yet. Open a worker's profile and press \"Chat\" to start one.",
+    "findWorkers": "Find workers",
+    "you": "You",
+    "photo": "📷 Photo",
+    "customerLabel": "Customer",
+    "viewProfile": "View profile",
+    "backToChats": "All chats",
+    "offlineNote": "This worker is offline right now. They will see your message when they come back.",
+    "loadOlder": "Load older messages",
+    "loading": "Loading…",
+    "noMessages": "No messages yet. Say hello!",
+    "placeholder": "Type a message…",
+    "send": "Send",
+    "sendError": "Could not send the message. Please try again.",
+    "addPhoto": "Add a photo",
+    "removePhoto": "Remove photo",
+    "seen": "Seen",
+    "sent": "Sent"
   }
 }

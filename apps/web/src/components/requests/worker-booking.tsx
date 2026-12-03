@@ -7,6 +7,7 @@ import { CalendarPlus, CircleAlert, CircleOff } from "lucide-react";
 import { Alert, AlertDescription } from "@/components/ui/alert";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { ChatButton } from "@/components/chat/chat-bits";
 import { api } from "@/lib/api";
 import type { Slot } from "@/lib/request-types";
 import { formatDate, formatTimeRange } from "@/lib/schedule-format";
@@ -22,7 +23,8 @@ export function groupByDate(slots: Slot[]): [string, Slot[]][] {
   return [...groups.entries()];
 }
 
-// Worker profile: free time slots + "Request service" button.
+// Worker profile: free time slots + "Request service" and "Chat" buttons.
+// Chat works even when the worker is Offline (they read it later).
 // Offline worker → no requests (your decision). Busy → allowed, with a warning.
 // Hidden on your own profile; admins see the slots but no button.
 export function WorkerBooking({ worker }: { worker: PublicWorker }) {
@@ -105,22 +107,25 @@ export function WorkerBooking({ worker }: { worker: PublicWorker }) {
           )}
         </div>
 
-        {canRequest &&
-          (offline ? (
-            <Button disabled className="self-start">
-              {t("requestButton")}
-            </Button>
-          ) : (
-            <Button
-              asChild
-              className="self-start bg-brand-navy text-white hover:bg-brand-navy/90"
-            >
-              <Link href={`/workers/${worker._id}/request`}>
-                <CalendarPlus />
+        <div className="flex flex-wrap gap-2">
+          {canRequest &&
+            (offline ? (
+              <Button disabled className="self-start">
                 {t("requestButton")}
-              </Link>
-            </Button>
-          ))}
+              </Button>
+            ) : (
+              <Button
+                asChild
+                className="self-start bg-brand-navy text-white hover:bg-brand-navy/90"
+              >
+                <Link href={`/workers/${worker._id}/request`}>
+                  <CalendarPlus />
+                  {t("requestButton")}
+                </Link>
+              </Button>
+            ))}
+          <ChatButton workerId={worker._id} />
+        </div>
       </CardContent>
     </Card>
   );

@@ -1,4 +1,5 @@
 import { LanguageToggle } from "./language-toggle";
+import { LiveIcons } from "./live-icons";
 import { Logo } from "./logo";
 import { NavLinks } from "./nav-links";
 import { UserMenu } from "./user-menu";
@@ -11,6 +12,7 @@ export function Navbar() {
         <div className="flex items-center gap-1 sm:gap-2">
           <NavLinks />
           <LanguageToggle />
+          <LiveIcons />
           <UserMenu />
         </div>
       </div>

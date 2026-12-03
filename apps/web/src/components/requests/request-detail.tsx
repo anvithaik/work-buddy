@@ -26,6 +26,7 @@ import { Alert, AlertDescription } from "@/components/ui/alert";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Textarea } from "@/components/ui/textarea";
+import { ChatButton } from "@/components/chat/chat-bits";
 import { districtName } from "@/components/worker/worker-details";
 import { api, ApiError } from "@/lib/api";
 import type { ServiceRequest } from "@/lib/request-types";
@@ -190,6 +191,7 @@ export function RequestDetail({
                 {t("phoneAfterAccept")}
               </p>
             )}
+            {other._id && <ChatButton requestId={request._id} />}
           </CardContent>
         </Card>
 

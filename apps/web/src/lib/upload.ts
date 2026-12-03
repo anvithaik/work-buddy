@@ -2,10 +2,12 @@ import {
   IMAGE_FORMATS,
   WORKER_LIMITS,
   type UploadedImage,
+  type UploadKind,
 } from "@workbuddy/shared";
 import { api } from "./api";
 
-export type UploadKind = "profile" | "portfolio";
+// "profile" | "portfolio" (worker form) | "chat" (photo in a chat) — from @workbuddy/shared.
+export type { UploadKind };
 
 // Why an upload failed — the component shows a translated message for each.
 export class UploadError extends Error {

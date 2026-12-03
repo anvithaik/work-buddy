@@ -5,6 +5,7 @@ import { getLocale, getTranslations } from "next-intl/server";
 import { Toaster } from "@/components/ui/sonner";
 import { AuthProvider } from "@/providers/auth-provider";
 import { FavoritesProvider } from "@/providers/favorites-provider";
+import { RealtimeProvider } from "@/providers/realtime-provider";
 import "./globals.css";
 
 // English text uses Geist; Malayalam letters use Noto Sans Malayalam.
@@ -28,6 +29,7 @@ export async function generateMetadata(): Promise<Metadata> {
 // The ROOT layout wraps every page:
 // - NextIntlClientProvider → translations available in client components
 // - AuthProvider          → login state available everywhere (useAuth)
+// - RealtimeProvider      → the live connection (notifications, chat) while logged in
 // - FavoritesProvider     → which workers this user saved (♥), shared by all heart buttons
 // - Toaster               → pop-up messages (toast.success / toast.error)
 export default async function RootLayout({
@@ -44,7 +46,9 @@ export default async function RootLayout({
       <body className="flex min-h-full flex-col">
         <NextIntlClientProvider>
           <AuthProvider>
-            <FavoritesProvider>{children}</FavoritesProvider>
+            <RealtimeProvider>
+              <FavoritesProvider>{children}</FavoritesProvider>
+            </RealtimeProvider>
           </AuthProvider>
           <Toaster richColors position="top-center" />
         </NextIntlClientProvider>
