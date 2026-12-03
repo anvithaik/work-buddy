@@ -5,6 +5,7 @@ import { MongooseModule } from '@nestjs/mongoose';
 import { AuthModule } from './auth/auth.module.js';
 import { CategoriesModule } from './categories/categories.module.js';
 import { envSchema, type Env } from './config/env.schema.js';
+import { FavoritesModule } from './favorites/favorites.module.js';
 import { FirebaseModule } from './firebase/firebase.module.js';
 import { HealthController } from './health/health.controller.js';
 import { NotificationsModule } from './notifications/notifications.module.js';
@@ -40,9 +41,13 @@ import { WorkersModule } from './workers/workers.module.js';
           serverSelectionTimeoutMS: 10_000, // give up after 10s instead of hanging
           retryAttempts: 3,
           onConnectionCreate: (connection) => {
-            connection.on('connected', () => logger.log(`Connected ✅ (database: ${connection.name})`));
+            connection.on('connected', () =>
+              logger.log(`Connected ✅ (database: ${connection.name})`),
+            );
             connection.on('disconnected', () => logger.warn('Disconnected ⚠️'));
-            connection.on('error', (err) => logger.error(`Connection error: ${err.message}`));
+            connection.on('error', (err) =>
+              logger.error(`Connection error: ${err.message}`),
+            );
           },
         };
       },
@@ -56,6 +61,7 @@ import { WorkersModule } from './workers/workers.module.js';
     UploadsModule,
     NotificationsModule,
     WorkersModule,
+    FavoritesModule,
   ],
   controllers: [HealthController],
 })

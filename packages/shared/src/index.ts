@@ -2,6 +2,7 @@
 // Anything defined here is the single source of truth — change it once,
 // both sides get the update.
 
-export * from './constants.js';
-export * from './schemas/auth.schema.js';
-export * from './schemas/worker.schema.js';
+export * from "./constants.js";
+export * from "./schemas/auth.schema.js";
+export * from "./schemas/worker.schema.js";
+export * from "./schemas/search.schema.js";

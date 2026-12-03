@@ -17,7 +17,10 @@
     "loggedOut": "You have been logged out.",
     "switchLanguage": "മലയാളം",
     "switchLanguageLabel": "Switch to Malayalam",
-    "openMenu": "Open account menu"
+    "openMenu": "Open account menu",
+    "findWorkers": "Find workers",
+    "services": "Services",
+    "savedWorkers": "Saved workers"
   },
   "home": {
     "badge": "Kerala's local service network",
@@ -127,7 +130,11 @@
       "b4": "Chat with the worker and follow the job until it is done",
       "ctaTitle": "Ready to get started?",
       "ctaBody": "Create your account in a minute. Start as a user — switch to worker whenever you want."
-    }
+    },
+    "searchPlaceholder": "What do you need? e.g. electrician, plumber",
+    "topWorkers": "Top-rated workers",
+    "topWorkersHint": "Verified workers people trust the most.",
+    "seeAllWorkers": "See all workers"
   },
   "auth": {
     "google": "Continue with Google",
@@ -218,7 +225,17 @@
     "title": "My dashboard",
     "workerMode": "Worker mode",
     "workerReadyTitle": "Worker side",
-    "workerReadyBody": "Your worker account is approved. Open the worker side to manage your services."
+    "workerReadyBody": "Your worker account is approved. Open the worker side to manage your services.",
+    "quick": {
+      "findWorkers": {
+        "title": "Find workers",
+        "desc": "Search verified workers near you."
+      },
+      "savedWorkers": {
+        "title": "Saved workers",
+        "desc": "Workers you marked with ♥."
+      }
+    }
   },
   "errorPage": {
     "title": "Something went wrong",
@@ -337,5 +354,61 @@
       "rejected": "Rejected"
     },
     "reasonMin": "Write at least {min} characters"
+  },
+  "workers": {
+    "title": "Find workers",
+    "subtitle": "Verified local workers across Kerala. Nearest workers are shown first.",
+    "resultCount": "{count, plural, =0 {No workers found} =1 {1 worker found} other {# workers found}}",
+    "sortLabel": "Sort by",
+    "sort": {
+      "best": "Best match",
+      "rating": "Highest rated",
+      "experience": "Most experienced",
+      "newest": "Newest"
+    },
+    "loadError": "Workers could not be loaded right now.",
+    "noResults": "No workers match these filters.",
+    "noResultsHint": "Try a different word, or remove some filters.",
+    "clearFilters": "Clear filters",
+    "loadMore": "Load more",
+    "any": "Any",
+    "searchPlaceholder": "Search by name, service or skill",
+    "searchButton": "Search",
+    "nearPin": "Near PIN code",
+    "minExperience": "Experience",
+    "yearsPlus": "{count, plural, =1 {1+ year} other {#+ years}}",
+    "minRating": "Rating",
+    "availabilityLabel": "Availability",
+    "availability": {
+      "available": "Available",
+      "busy": "Busy",
+      "offline": "Offline"
+    },
+    "newWorker": "New",
+    "experience": "{count, plural, =0 {New to the job} =1 {1 year experience} other {# years experience}}",
+    "backToSearch": "Back to search",
+    "phoneHidden": "The phone number is shared after the worker accepts your service request.",
+    "jobsDone": "Jobs completed",
+    "memberSince": "Member since",
+    "district": "District",
+    "allDistricts": "All districts"
+  },
+  "favorites": {
+    "title": "Saved workers",
+    "loadError": "Saved workers could not be loaded right now.",
+    "empty": "You have not saved any workers yet.",
+    "emptyHint": "Tap ♥ on a worker to save them here.",
+    "findWorkers": "Find workers",
+    "loginFirst": "Please log in to save workers.",
+    "saved": "Worker saved.",
+    "removed": "Removed from saved workers.",
+    "error": "Could not update saved workers. Please try again.",
+    "save": "Save worker",
+    "unsave": "Remove from saved"
+  },
+  "services": {
+    "title": "Services",
+    "subtitle": "All the services available on Work Buddy. Pick one to see the workers.",
+    "workerCount": "{count, plural, =0 {No workers yet} =1 {1 worker} other {# workers}}"
   }
 }

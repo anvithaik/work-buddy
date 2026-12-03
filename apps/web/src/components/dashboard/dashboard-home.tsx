@@ -1,7 +1,8 @@
 "use client";
 
+import Link from "next/link";
 import { useTranslations } from "next-intl";
-import { Sparkles } from "lucide-react";
+import { Heart, Search, Sparkles } from "lucide-react";
 import { Alert, AlertDescription } from "@/components/ui/alert";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { useAuth } from "@/providers/auth-provider";
@@ -10,6 +11,12 @@ import { ModeSwitch } from "./mode-switch";
 
 // Which dashboard is showing: the common user dashboard, the worker side, or admin.
 export type DashboardKind = "user" | "worker" | "admin";
+
+// Shortcuts on the user dashboard.
+const quickLinks = [
+  { href: "/workers", key: "findWorkers", icon: Search },
+  { href: "/dashboard/favorites", key: "savedWorkers", icon: Heart },
+] as const;
 
 // First version of every dashboard: a welcome + Switch to Worker/Customer + account details.
 // Real dashboard features arrive in later phases.
@@ -55,6 +62,28 @@ export function DashboardHome({ kind }: { kind: DashboardKind }) {
         <Sparkles className="text-brand-cyan-dark" />
         <AlertDescription>{intro}</AlertDescription>
       </Alert>
+
+      {kind === "user" && (
+        <div className="grid gap-4 sm:grid-cols-2">
+          {quickLinks.map(({ href, key, icon: Icon }) => (
+            <Link
+              key={href}
+              href={href}
+              className="flex items-center gap-3 rounded-xl border bg-card p-4 shadow-xs transition-colors hover:border-brand-cyan"
+            >
+              <span className="flex size-10 items-center justify-center rounded-lg bg-brand-navy text-brand-cyan">
+                <Icon className="size-5" />
+              </span>
+              <span className="flex flex-col">
+                <span className="font-medium">{t(`quick.${key}.title`)}</span>
+                <span className="text-sm text-muted-foreground">
+                  {t(`quick.${key}.desc`)}
+                </span>
+              </span>
+            </Link>
+          ))}
+        </div>
+      )}
 
       {kind === "admin" ? (
         <WorkerApplicationsCard />

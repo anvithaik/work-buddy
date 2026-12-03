@@ -1,0 +1,72 @@
+"use client";
+
+import Image from "next/image";
+import Link from "next/link";
+import { useLocale, useTranslations } from "next-intl";
+import { BriefcaseBusiness, MapPin } from "lucide-react";
+import { Badge } from "@/components/ui/badge";
+import {
+  categoryLabel,
+  districtName,
+} from "@/components/worker/worker-details";
+import { thumbnail } from "@/lib/upload";
+import type { WorkerCardData } from "@/lib/worker-types";
+import { AvailabilityBadge, FavoriteButton, RatingStars } from "./worker-bits";
+
+// One worker in a grid (Find Workers, Favorites, Home). The whole card opens the profile.
+export function WorkerCard({ worker }: { worker: WorkerCardData }) {
+  const t = useTranslations("workers");
+  const locale = useLocale();
+
+  // The ♥ button sits NEXT TO the link, not inside it (a button inside a link is invalid HTML).
+  return (
+    <div className="relative h-full">
+      <Link
+        href={`/workers/${worker._id}`}
+        className="group flex h-full flex-col gap-4 rounded-xl border bg-card p-5 shadow-xs transition-colors hover:border-brand-cyan"
+      >
+        <div className="flex items-center gap-3 pr-10">
+          <div className="relative size-16 shrink-0 overflow-hidden rounded-full border-2 border-brand-cyan/50">
+            <Image
+              src={thumbnail(worker.profilePhoto.url, 160)}
+              alt=""
+              fill
+              sizes="64px"
+              className="object-cover"
+            />
+          </div>
+          <div className="flex min-w-0 flex-col gap-1">
+            <span className="truncate font-semibold group-hover:text-brand-cyan-dark">
+              {worker.name}
+            </span>
+            <RatingStars avg={worker.ratingAvg} count={worker.ratingCount} />
+            <AvailabilityBadge status={worker.availabilityStatus} />
+          </div>
+        </div>
+
+        <div className="flex flex-wrap gap-1.5">
+          {worker.categories.map((c) => (
+            <Badge key={c._id} className="bg-brand-navy text-brand-cyan">
+              {categoryLabel(c, locale, worker.otherService)}
+            </Badge>
+          ))}
+        </div>
+
+        <div className="mt-auto flex flex-col gap-1.5 text-sm text-muted-foreground">
+          <span className="flex items-center gap-2">
+            <MapPin className="size-4" />
+            {districtName(worker.district, locale)} · {worker.pincode}
+          </span>
+          <span className="flex items-center gap-2">
+            <BriefcaseBusiness className="size-4" />
+            {t("experience", { count: worker.experienceYears })}
+          </span>
+        </div>
+      </Link>
+      <FavoriteButton
+        workerId={worker._id}
+        className="absolute top-3 right-3"
+      />
+    </div>
+  );
+}

@@ -67,6 +67,19 @@ Your decisions: 1–3 categories per worker · required: category, experience, d
 - Aadhaar verification: discussed, **not added** (your decision — real UIDAI OTP needs a licence; storing full Aadhaar numbers is not allowed)
 
 ## Phase 4 — Discovery
+Your decisions: nearest first (same PIN → nearby PIN) + rating, with a sort dropdown · worker phone **hidden** on the public profile (shared after a request is accepted — Phase 5) · "Load more" button, 12 per page · Find Workers / Profile / Services public, Saved workers needs login
+
+- [x] `GET /workers` public search: text (name, skills, description, category EN/ML, "Other" name), category, district, PIN, min experience, min rating, availability; sort best / rating / experience / newest; only **approved + active** workers; no phone/email in results
+- [x] `GET /workers/:id` public profile (404 if not approved), `GET /workers/category-counts`
+- [x] Favorites API: `GET /favorites`, `GET /favorites/ids`, `PUT /favorites/:workerId`, `DELETE /favorites/:workerId` (can't save yourself, no duplicates)
+- [x] Web: `/workers` (filters in the URL → shareable links, Load more, empty + error states), `/workers/[id]` profile (portfolio, facts, "phone shared after accept" note), `/services` (category + worker count), `/dashboard/favorites`
+- [x] ♥ Save button on every worker card/profile (logged out → asks to log in first)
+- [x] Home: search box (service + district) in the hero, "Top-rated workers" section; category cards open Find Workers
+- [x] Navbar: Find workers + Services links; account menu: Saved workers; dashboard quick links
+- [x] Fix: account menu no longer thinks `/workers` (public search) is the worker side
+- [x] Fix (your test): no ♥ on your own worker profile (`/favorites/ids` also returns `ownWorkerId`); other ♥ errors now show the API's real reason
+- [x] API tests 28/28 ✅ · Lint ✅ · Typecheck ✅ · Build ✅ (17 routes) · EN/ML keys 304 = 304 ✅
+- [ ] Live test (you): Home search → results → filters/sort → profile → ♥ save → Saved workers → remove; Services page; Malayalam
 ## Phase 5 — Availability & requests
 ## Phase 6 — Real-time chat & notifications
 ## Phase 7 — Reviews, reports, admin management

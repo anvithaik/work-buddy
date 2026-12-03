@@ -13,6 +13,8 @@ import {
 } from "lucide-react";
 import { CategoryGrid } from "@/components/home/category-grid";
 import { HeroActions } from "@/components/home/hero-actions";
+import { HomeSearch } from "@/components/home/home-search";
+import { TopWorkers } from "@/components/home/top-workers";
 
 // Public Home page (no login needed):
 // hero → about → features → how it works → categories → find & connect → get started
@@ -24,7 +26,10 @@ export default async function HomePage() {
     { icon: MapPin, text: t("point2") },
     { icon: Languages, text: t("point3") },
   ];
-  const stats = [1, 2, 3].map((n) => ({ title: t(`about.stat${n}`), desc: t(`about.stat${n}Desc`) }));
+  const stats = [1, 2, 3].map((n) => ({
+    title: t(`about.stat${n}`),
+    desc: t(`about.stat${n}Desc`),
+  }));
   const features = [
     { key: "verified", icon: BadgeCheck },
     { key: "ai", icon: Sparkles },
@@ -51,8 +56,11 @@ export default async function HomePage() {
           <span className="w-fit rounded-full border border-brand-cyan/40 bg-brand-cyan/10 px-3 py-1 text-sm text-brand-cyan">
             {t("badge")}
           </span>
-          <h1 className="max-w-3xl text-4xl leading-tight font-semibold sm:text-5xl">{t("title")}</h1>
+          <h1 className="max-w-3xl text-4xl leading-tight font-semibold sm:text-5xl">
+            {t("title")}
+          </h1>
           <p className="max-w-2xl text-lg text-white/75">{t("subtitle")}</p>
+          <HomeSearch />
           <HeroActions />
           <ul className="flex flex-col gap-3 pt-4 text-white/80 sm:flex-row sm:gap-8">
             {points.map((point) => (
@@ -66,16 +74,26 @@ export default async function HomePage() {
       </section>
 
       {/* 2. About */}
-      <section id="about" className="mx-auto grid w-full max-w-6xl gap-10 px-4 py-16 md:grid-cols-2 md:py-20">
+      <section
+        id="about"
+        className="mx-auto grid w-full max-w-6xl gap-10 px-4 py-16 md:grid-cols-2 md:py-20"
+      >
         <div className="flex flex-col gap-4">
-          <h2 className="text-3xl font-semibold text-brand-navy dark:text-white">{t("about.title")}</h2>
+          <h2 className="text-3xl font-semibold text-brand-navy dark:text-white">
+            {t("about.title")}
+          </h2>
           <p className="text-muted-foreground">{t("about.body1")}</p>
           <p className="text-muted-foreground">{t("about.body2")}</p>
         </div>
         <ul className="flex flex-col gap-4">
           {stats.map((stat) => (
-            <li key={stat.title} className="rounded-xl border-l-4 border-brand-cyan bg-card p-4 shadow-xs">
-              <p className="text-xl font-semibold text-brand-navy dark:text-white">{stat.title}</p>
+            <li
+              key={stat.title}
+              className="rounded-xl border-l-4 border-brand-cyan bg-card p-4 shadow-xs"
+            >
+              <p className="text-xl font-semibold text-brand-navy dark:text-white">
+                {stat.title}
+              </p>
               <p className="text-sm text-muted-foreground">{stat.desc}</p>
             </li>
           ))}
@@ -85,15 +103,23 @@ export default async function HomePage() {
       {/* 3. Facilities and features */}
       <section id="features" className="bg-muted/50">
         <div className="mx-auto flex w-full max-w-6xl flex-col gap-10 px-4 py-16 md:py-20">
-          <SectionTitle title={t("features.title")} subtitle={t("features.subtitle")} />
+          <SectionTitle
+            title={t("features.title")}
+            subtitle={t("features.subtitle")}
+          />
           <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
             {features.map(({ key, icon: Icon }) => (
-              <li key={key} className="flex flex-col gap-3 rounded-xl border bg-card p-5 shadow-xs">
+              <li
+                key={key}
+                className="flex flex-col gap-3 rounded-xl border bg-card p-5 shadow-xs"
+              >
                 <span className="flex size-10 items-center justify-center rounded-lg bg-brand-navy text-brand-cyan">
                   <Icon className="size-5" />
                 </span>
                 <h3 className="font-semibold">{t(`features.${key}.title`)}</h3>
-                <p className="text-sm text-muted-foreground">{t(`features.${key}.desc`)}</p>
+                <p className="text-sm text-muted-foreground">
+                  {t(`features.${key}.desc`)}
+                </p>
               </li>
             ))}
           </ul>
@@ -101,12 +127,20 @@ export default async function HomePage() {
       </section>
 
       {/* 4. How it works */}
-      <section id="how-it-works" className="mx-auto flex w-full max-w-6xl flex-col gap-10 px-4 py-16 md:py-20">
+      <section
+        id="how-it-works"
+        className="mx-auto flex w-full max-w-6xl flex-col gap-10 px-4 py-16 md:py-20"
+      >
         <SectionTitle title={t("how.title")} />
         <div className="grid gap-8 md:grid-cols-2">
           {(["users", "workers"] as const).map((group) => (
-            <div key={group} className="flex flex-col gap-5 rounded-2xl border bg-card p-6 shadow-xs">
-              <h3 className="text-lg font-semibold text-brand-cyan-dark">{t(`how.${group}`)}</h3>
+            <div
+              key={group}
+              className="flex flex-col gap-5 rounded-2xl border bg-card p-6 shadow-xs"
+            >
+              <h3 className="text-lg font-semibold text-brand-cyan-dark">
+                {t(`how.${group}`)}
+              </h3>
               <ol className="flex flex-col gap-5">
                 {steps[group].map((step, i) => (
                   <li key={step} className="flex gap-4">
@@ -115,7 +149,9 @@ export default async function HomePage() {
                     </span>
                     <div>
                       <p className="font-medium">{t(`how.${step}.title`)}</p>
-                      <p className="text-sm text-muted-foreground">{t(`how.${step}.desc`)}</p>
+                      <p className="text-sm text-muted-foreground">
+                        {t(`how.${step}.desc`)}
+                      </p>
                     </div>
                   </li>
                 ))}
@@ -128,15 +164,26 @@ export default async function HomePage() {
       {/* 5. Service categories (live from the API) */}
       <section id="categories" className="bg-muted/50">
         <div className="mx-auto flex w-full max-w-6xl flex-col gap-10 px-4 py-16 md:py-20">
-          <SectionTitle title={t("categories.title")} subtitle={t("categories.subtitle")} />
+          <SectionTitle
+            title={t("categories.title")}
+            subtitle={t("categories.subtitle")}
+          />
           <CategoryGrid />
         </div>
       </section>
 
+      {/* 5b. Top-rated workers (live from the API; hidden when there are none) */}
+      <TopWorkers />
+
       {/* 6. Find and connect with local workers */}
-      <section id="find-workers" className="mx-auto grid w-full max-w-6xl gap-10 px-4 py-16 md:grid-cols-2 md:py-20">
+      <section
+        id="find-workers"
+        className="mx-auto grid w-full max-w-6xl gap-10 px-4 py-16 md:grid-cols-2 md:py-20"
+      >
         <div className="flex flex-col gap-4">
-          <h2 className="text-3xl font-semibold text-brand-navy dark:text-white">{t("connect.title")}</h2>
+          <h2 className="text-3xl font-semibold text-brand-navy dark:text-white">
+            {t("connect.title")}
+          </h2>
           <p className="text-muted-foreground">{t("connect.body")}</p>
         </div>
         <ul className="flex flex-col gap-3">
@@ -163,10 +210,18 @@ export default async function HomePage() {
   );
 }
 
-function SectionTitle({ title, subtitle }: { title: string; subtitle?: string }) {
+function SectionTitle({
+  title,
+  subtitle,
+}: {
+  title: string;
+  subtitle?: string;
+}) {
   return (
     <div className="flex flex-col gap-2 text-center">
-      <h2 className="text-3xl font-semibold text-brand-navy dark:text-white">{title}</h2>
+      <h2 className="text-3xl font-semibold text-brand-navy dark:text-white">
+        {title}
+      </h2>
       {subtitle && <p className="text-muted-foreground">{subtitle}</p>}
     </div>
   );

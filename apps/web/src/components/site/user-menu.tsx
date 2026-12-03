@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { useTranslations } from "next-intl";
-import { ArrowLeftRight, LayoutDashboard, LogOut } from "lucide-react";
+import { ArrowLeftRight, Heart, LayoutDashboard, LogOut } from "lucide-react";
 import { toast } from "sonner";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { Button } from "@/components/ui/button";
@@ -27,11 +27,21 @@ function initials(name: string): string {
 }
 
 // "Switch to Worker" / "Switch to Customer" in the menu (admins don't have this).
-function SwitchItem({ user, onWorkerSide }: { user: AppUser; onWorkerSide: boolean }) {
+function SwitchItem({
+  user,
+  onWorkerSide,
+}: {
+  user: AppUser;
+  onWorkerSide: boolean;
+}) {
   const t = useTranslations("dashboard");
   if (user.roles.includes("admin")) return null;
   // Not approved yet → the worker application page; approved → the worker side.
-  const href = onWorkerSide ? "/dashboard" : user.roles.includes("worker") ? "/worker" : "/become-worker";
+  const href = onWorkerSide
+    ? "/dashboard"
+    : user.roles.includes("worker")
+      ? "/worker"
+      : "/become-worker";
   return (
     <DropdownMenuItem asChild>
       <Link href={href}>
@@ -48,10 +58,13 @@ export function UserMenu() {
   const tRoles = useTranslations("dashboard.roles");
   const { status, user, logout } = useAuth();
   const router = useRouter();
-  // Is the worker side open right now? (anything under /worker)
-  const onWorkerSide = usePathname().startsWith("/worker");
+  // Is the worker side open right now? (/worker or anything under /worker/ — but NOT the public /workers search)
+  const pathname = usePathname();
+  const onWorkerSide =
+    pathname === "/worker" || pathname.startsWith("/worker/");
 
-  if (status === "loading") return <div className="size-8 animate-pulse rounded-full bg-muted" />;
+  if (status === "loading")
+    return <div className="size-8 animate-pulse rounded-full bg-muted" />;
 
   if (status !== "ready" || !user) {
     return (
@@ -59,7 +72,11 @@ export function UserMenu() {
         <Button asChild variant="ghost" size="sm">
           <Link href="/login">{t("login")}</Link>
         </Button>
-        <Button asChild size="sm" className="bg-brand-cyan text-brand-navy hover:bg-brand-cyan/85">
+        <Button
+          asChild
+          size="sm"
+          className="bg-brand-cyan text-brand-navy hover:bg-brand-cyan/85"
+        >
           <Link href="/register">{t("register")}</Link>
         </Button>
       </div>
@@ -81,17 +98,32 @@ export function UserMenu() {
   return (
     <DropdownMenu>
       <DropdownMenuTrigger asChild>
-        <Button variant="ghost" size="icon-lg" className="rounded-full" aria-label={t("openMenu")}>
+        <Button
+          variant="ghost"
+          size="icon-lg"
+          className="rounded-full"
+          aria-label={t("openMenu")}
+        >
           <Avatar>
-            {user.photoUrl && <AvatarImage src={user.photoUrl} alt={user.name} />}
-            <AvatarFallback className="bg-brand-navy text-brand-cyan">{initials(user.name)}</AvatarFallback>
+            {user.photoUrl && (
+              <AvatarImage src={user.photoUrl} alt={user.name} />
+            )}
+            <AvatarFallback className="bg-brand-navy text-brand-cyan">
+              {initials(user.name)}
+            </AvatarFallback>
           </Avatar>
         </Button>
       </DropdownMenuTrigger>
       <DropdownMenuContent align="end" className="w-56">
         <DropdownMenuLabel>
           <div className="font-medium">{user.name}</div>
-          <div className="text-xs font-normal text-muted-foreground">{user.roles.includes("admin") ? tRoles("admin") : onWorkerSide ? tRoles("worker") : user.email}</div>
+          <div className="text-xs font-normal text-muted-foreground">
+            {user.roles.includes("admin")
+              ? tRoles("admin")
+              : onWorkerSide
+                ? tRoles("worker")
+                : user.email}
+          </div>
         </DropdownMenuLabel>
         <DropdownMenuSeparator />
         <DropdownMenuItem asChild>
@@ -100,6 +132,14 @@ export function UserMenu() {
             {t("dashboard")}
           </Link>
         </DropdownMenuItem>
+        {!user.roles.includes("admin") && (
+          <DropdownMenuItem asChild>
+            <Link href="/dashboard/favorites">
+              <Heart />
+              {t("savedWorkers")}
+            </Link>
+          </DropdownMenuItem>
+        )}
         <SwitchItem user={user} onWorkerSide={onWorkerSide} />
         <DropdownMenuItem onSelect={() => void onLogout()}>
           <LogOut />
