@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useTranslations } from "next-intl";
 import {
+  Bot,
   CalendarClock,
   ClipboardCheck,
   ClipboardList,
@@ -27,6 +28,7 @@ export type DashboardKind = "user" | "worker" | "admin";
 // Shortcuts on the user dashboard and on the worker side.
 const quickLinks = {
   user: [
+    { href: "/assistant", key: "aiAssistant", icon: Bot },
     { href: "/workers", key: "findWorkers", icon: Search },
     { href: "/dashboard/requests", key: "myRequests", icon: ClipboardList },
     { href: "/dashboard/favorites", key: "savedWorkers", icon: Heart },

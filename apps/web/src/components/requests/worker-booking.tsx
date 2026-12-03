@@ -8,6 +8,7 @@ import { Alert, AlertDescription } from "@/components/ui/alert";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { ChatButton } from "@/components/chat/chat-bits";
+import { CallButton } from "@/components/workers/call-button";
 import { api } from "@/lib/api";
 import type { Slot } from "@/lib/request-types";
 import { formatDate, formatTimeRange } from "@/lib/schedule-format";
@@ -23,7 +24,7 @@ export function groupByDate(slots: Slot[]): [string, Slot[]][] {
   return [...groups.entries()];
 }
 
-// Worker profile: free time slots + "Request service" and "Chat" buttons.
+// Worker profile: free time slots + "Request service", "Chat" and "Call" buttons.
 // Chat works even when the worker is Offline (they read it later).
 // Offline worker → no requests (your decision). Busy → allowed, with a warning.
 // Hidden on your own profile; admins see the slots but no button.
@@ -125,6 +126,7 @@ export function WorkerBooking({ worker }: { worker: PublicWorker }) {
               </Button>
             ))}
           <ChatButton workerId={worker._id} />
+          <CallButton workerId={worker._id} showReason />
         </div>
       </CardContent>
     </Card>

@@ -116,7 +116,24 @@ function useRequestFormSchema() {
 }
 type FormValues = z.infer<ReturnType<typeof useRequestFormSchema>>;
 
-export function RequestForm({ worker }: { worker: PublicWorker }) {
+// Values suggested by the AI Assistant (all optional, all still validated).
+export interface RequestPrefill {
+  categoryId?: string;
+  slotId?: string;
+  date?: string; // YYYY-MM-DD
+  time?: string; // HH:mm
+  district?: string;
+  pincode?: string;
+  note?: string;
+}
+
+export function RequestForm({
+  worker,
+  prefill = {},
+}: {
+  worker: PublicWorker;
+  prefill?: RequestPrefill;
+}) {
   const t = useTranslations("booking");
   const tForm = useTranslations("worker.form");
   const locale = useLocale();
@@ -130,16 +147,28 @@ export function RequestForm({ worker }: { worker: PublicWorker }) {
     resolver: zodResolver(schema),
     defaultValues: {
       categoryId:
-        worker.categories.length === 1 ? worker.categories[0]._id : "",
-      description: "",
+        worker.categories.length === 1
+          ? worker.categories[0]._id
+          : worker.categories.some((c) => c._id === prefill.categoryId)
+            ? (prefill.categoryId ?? "")
+            : "",
+      description: (prefill.note ?? "").slice(0, L.descriptionMax),
       address: "",
-      district: "",
-      pincode: "",
+      district: KERALA_DISTRICTS.some((d) => d.value === prefill.district)
+        ? (prefill.district ?? "")
+        : "",
+      pincode: KERALA_PINCODE_REGEX.test(prefill.pincode ?? "")
+        ? (prefill.pincode ?? "")
+        : "",
       phone: user?.phone ?? "",
       when: "date",
       slotId: "",
-      preferredDate: "",
-      preferredTime: "",
+      preferredDate: /^\d{4}-\d{2}-\d{2}$/.test(prefill.date ?? "")
+        ? (prefill.date ?? "")
+        : "",
+      preferredTime: /^\d{2}:\d{2}$/.test(prefill.time ?? "")
+        ? (prefill.time ?? "")
+        : "",
     },
   });
 
@@ -151,7 +180,13 @@ export function RequestForm({ worker }: { worker: PublicWorker }) {
       .then(({ data }) => {
         if (cancelled) return;
         setSlots(data);
-        if (data.length > 0) form.setValue("when", "slot");
+        // The AI picked a free slot → select it. It picked only a date → keep "date".
+        if (prefill.slotId && data.some((s) => s._id === prefill.slotId)) {
+          form.setValue("when", "slot");
+          form.setValue("slotId", prefill.slotId);
+        } else if (data.length > 0 && !prefill.date) {
+          form.setValue("when", "slot");
+        }
       })
       .catch((err: unknown) => {
         console.error("[request-form] Could not load slots:", err);
@@ -160,7 +195,7 @@ export function RequestForm({ worker }: { worker: PublicWorker }) {
     return () => {
       cancelled = true;
     };
-  }, [worker._id, form]);
+  }, [worker._id, form, prefill.slotId, prefill.date]);
 
   const when = useWatch({ control: form.control, name: "when" });
   const back = (

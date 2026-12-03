@@ -61,6 +61,10 @@ export const API_ERROR_CODES = {
   EMAIL_NOT_VERIFIED: 'EMAIL_NOT_VERIFIED',
   REGISTRATION_REQUIRED: 'REGISTRATION_REQUIRED',
   ACCOUNT_SUSPENDED: 'ACCOUNT_SUSPENDED',
+  // Phase 8 — AI Assistant
+  AI_UNAVAILABLE: 'AI_UNAVAILABLE', // Gemini is down / busy → "try again"
+  AI_RATE_LIMIT: 'AI_RATE_LIMIT', // too many messages in a minute
+  AI_CHAT_FULL: 'AI_CHAT_FULL', // this chat reached its message limit → start a new one
 } as const;
 export type ApiErrorCode = (typeof API_ERROR_CODES)[keyof typeof API_ERROR_CODES];
 

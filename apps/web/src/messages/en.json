@@ -23,7 +23,8 @@
     "savedWorkers": "Saved workers",
     "myRequests": "My requests",
     "incomingRequests": "Requests",
-    "availability": "Availability"
+    "availability": "Availability",
+    "aiAssistant": "AI Assistant"
   },
   "home": {
     "badge": "Kerala's local service network",
@@ -269,6 +270,10 @@
       "adminRequests": {
         "title": "All requests",
         "desc": "Every service request (view only)."
+      },
+      "aiAssistant": {
+        "title": "AI Assistant",
+        "desc": "Tell what you need, by text or voice, and get matching workers."
       }
     }
   },
@@ -422,7 +427,7 @@
     "newWorker": "New",
     "experience": "{count, plural, =0 {New to the job} =1 {1 year experience} other {# years experience}}",
     "backToSearch": "Back to search",
-    "phoneHidden": "The phone number is shared after the worker accepts your service request.",
+    "phoneHidden": "Log in to see the worker's phone number and call them directly.",
     "jobsDone": "Jobs completed",
     "memberSince": "Member since",
     "district": "District",
@@ -787,5 +792,69 @@
     "all": "All statuses",
     "viewOnly": "View only — requests are handled by the customer and the worker.",
     "created": "Sent {date}"
+  },
+  "call": {
+    "call": "Call",
+    "callNumber": "Call +91 {phone}",
+    "loginToCall": "Please log in to call workers.",
+    "loading": "Loading the phone number…",
+    "noPhone": "This worker has no valid phone number.",
+    "loadError": "Could not load the phone number. Please refresh the page."
+  },
+  "assistant": {
+    "title": "AI Assistant",
+    "newChat": "New chat",
+    "history": "Chat history",
+    "historyError": "Could not load your chats.",
+    "retry": "Try again",
+    "noHistory": "No chats yet.",
+    "historyLimit": "Only your latest {max} chats are kept.",
+    "opening": "Opening…",
+    "delete": "Delete chat",
+    "deleteConfirm": "Delete this chat? This cannot be undone.",
+    "deleted": "Chat deleted.",
+    "deleteError": "Could not delete the chat.",
+    "openError": "Could not open the chat.",
+    "sendError": "Could not send. Please try again.",
+    "chatFull": "This chat is full. Please start a new chat.",
+    "thinking": "Thinking…",
+    "autoSpeakOn": "Voice on",
+    "autoSpeakOff": "Voice off",
+    "autoSpeakHint": "Read new replies aloud automatically",
+    "speak": "Listen",
+    "stopSpeaking": "Stop",
+    "noMalayalamVoice": "This device has no Malayalam voice, so replies are shown as text only.",
+    "noVoice": "This device has no voice for this language, so replies are shown as text only.",
+    "dismiss": "OK",
+    "workersGone": "These workers are no longer available.",
+    "welcomeTitle": "Hi! What do you need help with?",
+    "welcomeText": "Tell me the work, the place and the day, by typing or with the mic, in Malayalam or English. I'll show real, available workers near you.",
+    "example1": "I need an electrician in Ernakulam tomorrow evening",
+    "example2": "Kitchen tap is leaking, need a plumber near PIN 695001 on Saturday",
+    "example3": "AC service in Thrissur on Monday morning",
+    "privacyNote": "Your chats are saved in your account so you can continue later. Recommendations come only from real workers on Work Buddy.",
+    "placeholder": "Type your request…",
+    "send": "Send",
+    "micStart": "Speak",
+    "micStop": "Stop listening",
+    "listening": "Listening ({lang})… speak now",
+    "micLanguage": "Mic language:",
+    "micUnsupported": "Voice input does not work in this browser, please type. (It works in Chrome and Edge.)",
+    "micDenied": "Microphone permission was denied. Allow the mic in your browser settings.",
+    "micNoSpeech": "I didn't hear anything. Please try again.",
+    "micError": "Voice input failed. Please type instead.",
+    "match": "{score}% match",
+    "scoreHint": "Score from rating, distance, availability, experience and completed jobs",
+    "jobs": "{count, plural, =0 {no jobs yet} one {# job done} other {# jobs done}}",
+    "freeSlot": "Free: {date}, {time}",
+    "noSlot": "No time slots added for this day. Confirm the time with the worker.",
+    "viewProfile": "View profile",
+    "contact": "Contact worker",
+    "distance": {
+      "same_pin": "Same PIN code",
+      "nearby": "Very near",
+      "same_area": "Nearby area",
+      "same_district": "Same district"
+    }
   }
 }

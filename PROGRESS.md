@@ -121,5 +121,21 @@ Your decisions: review only after Completed, one per request, cannot be changed 
 - [x] API tests 69/69 ✅ · Lint ✅ · Typecheck ✅ · EN/ML keys 603 = 603 ✅ · checked live (public reviews 200, admin/report routes 401 without login)
 - [x] Production build ✅ (29 routes)
 - [x] Live test (you): review → report → admin hide review / suspend / activate → categories → requests
-## Phase 8 — AI recommendations & Malayalam voice search
+
+## Phase 8 — AI Assistant, voice & direct calling (branch `phase-8-ai-voice`)
+Your decisions: a separate AI Assistant page, logged-in users only · ChatGPT-style chat, text + 🎤 mic (Malayalam / English) · voice replies with the browser's voice (no Malayalam voice on the device → text only, with a note) · history + New chat saved in the database · AI asks until service + place (district or PIN) + date are known · only REAL workers, status "Available"; booked at that day/time → left out; a free slot that day ranks first · distance from PIN/district (no km) · score: rating 30 · location 25 · availability 20 · experience 15 · completed jobs 10 (+10 skill bonus) · Home search unchanged · 📞 Call = `tel:` link with the worker's real number, logged-in users only (logged out → login, then back)
+
+- [x] Shared: `aiMessageSchema`, `AI_LIMITS`, `AI_SCORE_WEIGHTS`, `DISTANCE_LABELS`, `workerPhonesSchema`, error codes `AI_UNAVAILABLE` / `AI_RATE_LIMIT` / `AI_CHAT_FULL`
+- [x] API: `GET /workers/phones?ids=` (login needed; only approved + active workers; invalid number → null)
+- [x] Gemini over REST (`GEMINI_MODEL`, default `gemini-3.5-flash` → `GEMINI_FALLBACK_MODEL` `gemini-3.5-flash-lite` when busy), 20 s timeout, JSON answer with a fixed schema
+- [x] Every AI value checked (unknown category/district, bad PIN, date outside today…+30, bad time → dropped and asked again); result messages written by OUR code from real numbers
+- [x] Matching: Available workers of the category in the district / postal area, own profile left out, that day's slots + accepted jobs checked, top 5; nobody free → suggests the nearest day with a free slot
+- [x] `aichats` collection (20 chats per user, 60 messages per chat); API: `GET /ai/chats`, `GET /ai/chats/:id` (fresh worker cards), `POST /ai/message`, `DELETE /ai/chats/:id`; 10 messages / minute per user
+- [x] Web: `/assistant` (history sidebar / slide-in on phones, New chat, bubbles, 🔊 per message + auto voice, mic with മലയാളം/English, worker cards: View profile · Chat · Call · Contact worker), navbar + dashboard links
+- [x] "Contact worker" opens the request form pre-filled (service, slot or date/time, district, PIN, job description)
+- [x] 📞 Call buttons on worker cards, worker profile and AI cards
+- [x] API tests 90/90 ✅ (21 new AI tests) · Lint ✅ · Typecheck ✅ · EN/ML keys 664 = 664 ✅
+- [x] Production build ✅ (30 routes)
+- [x] Live test (you): Call button (logged out → login, logged in → dialer), AI chat follow-ups, recommendations, mic + voice, Contact worker pre-fill, history / New chat / delete
+
 ## Phase 9 — Polish & deploy

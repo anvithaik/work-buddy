@@ -3,22 +3,29 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useTranslations } from "next-intl";
-import { LayoutGrid, Search } from "lucide-react";
+import { Bot, LayoutGrid, Search } from "lucide-react";
 import { cn } from "@/lib/utils";
+import { useAuth } from "@/providers/auth-provider";
 
 const LINKS = [
   { href: "/workers", key: "findWorkers", icon: Search },
   { href: "/services", key: "services", icon: LayoutGrid },
 ] as const;
 
+// Only for logged-in users with a normal account (your decision: AI needs a login).
+const AI_LINK = { href: "/assistant", key: "aiAssistant", icon: Bot } as const;
+
 // Public navbar links. On small screens only the icon shows (the label stays for screen readers).
 export function NavLinks() {
   const t = useTranslations("nav");
   const pathname = usePathname();
+  const { status, user } = useAuth();
+  const showAi = status === "ready" && !!user?.roles.includes("customer");
+  const links = showAi ? [AI_LINK, ...LINKS] : LINKS;
 
   return (
     <nav className="flex items-center gap-1">
-      {LINKS.map(({ href, key, icon: Icon }) => {
+      {links.map(({ href, key, icon: Icon }) => {
         const active = pathname === href || pathname.startsWith(`${href}/`);
         return (
           <Link
