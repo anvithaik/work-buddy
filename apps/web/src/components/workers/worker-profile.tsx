@@ -8,7 +8,7 @@ import {
   BriefcaseBusiness,
   CalendarDays,
   MapPin,
-  PhoneOff,
+  Phone,
 } from "lucide-react";
 import { Alert, AlertDescription } from "@/components/ui/alert";
 import { Badge } from "@/components/ui/badge";
@@ -23,16 +23,19 @@ import { ReportButton } from "@/components/reports/report-button";
 import { WorkerReviews } from "@/components/reviews/worker-reviews";
 import { thumbnail } from "@/lib/upload";
 import type { PublicWorker } from "@/lib/worker-types";
+import { useAuth } from "@/providers/auth-provider";
 import { useFavorites } from "@/providers/favorites-provider";
 import { AvailabilityBadge, FavoriteButton, RatingStars } from "./worker-bits";
 
 // /workers/[id] — what customers see about one approved worker.
-// No phone number here: it is shared only after the worker accepts a request.
+// Call / Chat / Request buttons are in <WorkerBooking>. Logged-out visitors see a
+// note that the phone number needs a login.
 export function WorkerProfile({ worker }: { worker: PublicWorker }) {
   const t = useTranslations("workers");
   const tDetails = useTranslations("worker.details");
   const tReports = useTranslations("reports");
   const { isOwn } = useFavorites();
+  const { status } = useAuth();
   const locale = useLocale();
   const format = useFormatter();
 
@@ -81,11 +84,13 @@ export function WorkerProfile({ worker }: { worker: PublicWorker }) {
         />
       </div>
 
-      {/* Phone privacy note */}
-      <Alert>
-        <PhoneOff className="text-brand-cyan-dark" />
-        <AlertDescription>{t("phoneHidden")}</AlertDescription>
-      </Alert>
+      {/* Logged-out visitors: log in to see the Call button's number */}
+      {status === "signed-out" && (
+        <Alert>
+          <Phone className="text-brand-cyan-dark" />
+          <AlertDescription>{t("phoneHidden")}</AlertDescription>
+        </Alert>
+      )}
 
       {/* Free slots + "Request service" (Phase 5) */}
       <WorkerBooking worker={worker} />

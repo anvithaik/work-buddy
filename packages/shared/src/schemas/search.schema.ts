@@ -47,3 +47,18 @@ export const workerSearchSchema = z.object({
   ),
 });
 export type WorkerSearchQuery = z.infer<typeof workerSearchSchema>;
+
+// GET /workers/phones?ids=a,b,c — phone numbers for the "Call" buttons (logged-in users only).
+export const WORKER_PHONES_MAX = 24;
+export const workerPhonesSchema = z.object({
+  ids: z
+    .string()
+    .transform((s) => [...new Set(s.split(",").map((x) => x.trim()).filter(Boolean))])
+    .pipe(
+      z
+        .array(z.string().regex(/^[a-f\d]{24}$/i, "Invalid id"))
+        .min(1)
+        .max(WORKER_PHONES_MAX),
+    ),
+});
+export type WorkerPhonesQuery = z.infer<typeof workerPhonesSchema>;

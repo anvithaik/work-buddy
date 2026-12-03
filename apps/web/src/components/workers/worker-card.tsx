@@ -11,6 +11,7 @@ import {
 } from "@/components/worker/worker-details";
 import { thumbnail } from "@/lib/upload";
 import type { WorkerCardData } from "@/lib/worker-types";
+import { CallButton } from "./call-button";
 import { AvailabilityBadge, FavoriteButton, RatingStars } from "./worker-bits";
 
 // One worker in a grid (Find Workers, Favorites, Home). The whole card opens the profile.
@@ -18,14 +19,14 @@ export function WorkerCard({ worker }: { worker: WorkerCardData }) {
   const t = useTranslations("workers");
   const locale = useLocale();
 
-  // The ♥ button sits NEXT TO the link, not inside it (a button inside a link is invalid HTML).
+  // The 📞 and ♥ buttons sit NEXT TO the link, not inside it (a button inside a link is invalid HTML).
   return (
     <div className="relative h-full">
       <Link
         href={`/workers/${worker._id}`}
         className="group flex h-full flex-col gap-4 rounded-xl border bg-card p-5 shadow-xs transition-colors hover:border-brand-cyan"
       >
-        <div className="flex items-center gap-3 pr-10">
+        <div className="flex items-center gap-3 pr-20">
           <div className="relative size-16 shrink-0 overflow-hidden rounded-full border-2 border-brand-cyan/50">
             <Image
               src={thumbnail(worker.profilePhoto.url, 160)}
@@ -63,10 +64,10 @@ export function WorkerCard({ worker }: { worker: WorkerCardData }) {
           </span>
         </div>
       </Link>
-      <FavoriteButton
-        workerId={worker._id}
-        className="absolute top-3 right-3"
-      />
+      <div className="absolute top-3 right-3 flex gap-1.5">
+        <CallButton workerId={worker._id} icon />
+        <FavoriteButton workerId={worker._id} />
+      </div>
     </div>
   );
 }

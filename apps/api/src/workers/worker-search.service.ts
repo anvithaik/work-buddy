@@ -1,6 +1,6 @@
 import { Injectable, NotFoundException } from '@nestjs/common';
 import { InjectModel } from '@nestjs/mongoose';
-import type { WorkerSearchQuery, WorkerSort } from '@workbuddy/shared';
+import { INDIAN_MOBILE_REGEX, type WorkerSearchQuery, type WorkerSort } from '@workbuddy/shared';
 import {
   isValidObjectId,
   Types,
@@ -10,8 +10,8 @@ import {
 import { CategoriesService } from '../categories/categories.service.js';
 import { WorkerProfile } from './schemas/worker-profile.schema.js';
 
-// What customers may see about a worker. NO phone, NO email:
-// the phone is shared only after the worker accepts a request (Phase 5, your decision).
+// What everyone may see about a worker. NO phone, NO email here: the phone goes only to
+// LOGGED-IN users, through GET /workers/phones (the "Call" button, Phase 8 decision).
 const CARD_FIELDS = {
   _id: 1,
   name: '$user.name',
@@ -217,6 +217,59 @@ export class WorkerSearchService {
       : [];
     if (!profile) throw new NotFoundException('Worker not found.');
     return profile as Record<string, unknown>;
+  }
+
+  // GET /workers/phones?ids= — { "<workerId>": "9876543210" | null } for the "Call" buttons.
+  // Only visible workers (approved + active). A missing / invalid number → null
+  // (the button is then disabled with a message).
+  async phones(ids: string[]): Promise<Record<string, string | null>> {
+    const rows = await this.profileModel.aggregate<{ _id: Types.ObjectId; contactPhone?: string }>([
+      ...this.visible({ _id: { $in: ids.map((id) => new Types.ObjectId(id)) } }),
+      { $project: { contactPhone: 1 } },
+    ]);
+    return Object.fromEntries(
+      rows.map((r) => {
+        const phone = r.contactPhone?.replace(/\D/g, '').slice(-10) ?? '';
+        return [String(r._id), INDIAN_MOBILE_REGEX.test(phone) ? phone : null];
+      }),
+    );
+  }
+
+  // AI Assistant: visible workers of ONE category whose status is "Available",
+  // in the asked district OR the same postal area (first 3 PIN digits).
+  // The user's own worker profile is left out. Ranking happens in ai-scoring.ts.
+  async aiCandidates<T>(opts: {
+    categoryId: Types.ObjectId;
+    district?: string;
+    pincode?: string;
+    excludeUserId: Types.ObjectId;
+  }): Promise<T[]> {
+    const near: Record<string, unknown>[] = [];
+    if (opts.district) near.push({ district: opts.district });
+    if (opts.pincode) near.push({ pincode: { $regex: `^${opts.pincode.slice(0, 3)}` } });
+    if (near.length === 0) return [];
+    return this.profileModel.aggregate<T>([
+      ...this.visible({
+        categories: opts.categoryId,
+        availabilityStatus: 'available',
+        userId: { $ne: opts.excludeUserId },
+        $or: near,
+      }),
+      {
+        $project: {
+          district: 1,
+          pincode: 1,
+          skills: 1,
+          description: 1,
+          otherService: 1,
+          experienceYears: 1,
+          ratingAvg: 1,
+          ratingCount: 1,
+          completedJobs: 1,
+        },
+      },
+      { $limit: 300 }, // safety cap; Kerala areas have far fewer workers per category
+    ]);
   }
 
   // Is this worker profile the user's own? (A worker can't save themselves.)

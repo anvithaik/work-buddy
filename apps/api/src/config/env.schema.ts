@@ -32,6 +32,9 @@ export const envSchema = z.object({
 
   // Google Gemini (used from Phase 8)
   GEMINI_API_KEY: z.string().min(1, 'GEMINI_API_KEY is required'),
+  // Which model to use, and a lighter one to try when the first is busy (optional).
+  GEMINI_MODEL: z.string().min(1).default('gemini-3.5-flash'),
+  GEMINI_FALLBACK_MODEL: z.string().min(1).default('gemini-3.5-flash-lite'),
 });
 
 export type Env = z.infer<typeof envSchema>;

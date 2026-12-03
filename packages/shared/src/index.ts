@@ -10,4 +10,5 @@ export * from "./schemas/request.schema.js";
 export * from "./schemas/chat.schema.js";
 export * from "./schemas/review.schema.js";
 export * from "./schemas/admin.schema.js";
+export * from "./schemas/ai.schema.js";
 export * from "./time.js";
