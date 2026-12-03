@@ -26,6 +26,10 @@ export class Category {
   @Prop({ type: String, required: true })
   icon: string;
 
+  // Display order: smaller first. "Other" uses 100 so it is always last.
+  @Prop({ type: Number, default: 0 })
+  order?: number;
+
   // Admin can hide a category without deleting it.
   @Prop({ type: Boolean, default: true })
   active: boolean;

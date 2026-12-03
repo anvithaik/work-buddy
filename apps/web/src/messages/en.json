@@ -5,7 +5,8 @@
     "loading": "Loading…",
     "or": "or",
     "retry": "Try again",
-    "backHome": "Back to home"
+    "backHome": "Back to home",
+    "cancel": "Cancel"
   },
   "nav": {
     "home": "Home",
@@ -229,8 +230,112 @@
   },
   "becomeWorker": {
     "title": "Become a worker",
-    "body": "Use this same account to receive service requests from customers. After you fill in your worker details, an admin will check and approve your profile.",
-    "comingSoon": "The worker registration form (skills, district, experience, photos) will be added in the next step.",
-    "back": "Back to dashboard"
+    "body": "Use this same account to receive service requests from customers. After you fill in your worker details, an admin will check and approve your profile."
+  },
+  "worker": {
+    "form": {
+      "title": "Worker registration form",
+      "subtitle": "Tell customers about your work. An admin will review these details before your profile is shown.",
+      "categories": "Service categories",
+      "categoriesHint": "Choose 1 to 3 services you offer.",
+      "skills": "Skills (optional)",
+      "skillsHint": "Separate with commas, e.g. House wiring, Inverter repair",
+      "experience": "Experience (years)",
+      "district": "District",
+      "districtPlaceholder": "Choose your district",
+      "pincode": "PIN code",
+      "contactPhone": "Contact phone",
+      "contactPhoneHint": "Customers will use this number to reach you.",
+      "description": "About your work",
+      "descriptionHint": "What jobs do you do? Where? Anything customers should know.",
+      "profilePhoto": "Profile photo",
+      "profilePhotoHint": "A clear photo of your face. JPG, PNG or WEBP, up to 5 MB.",
+      "portfolio": "Photos of your work (optional)",
+      "portfolioHint": "Up to {max} photos of jobs you have done.",
+      "upload": "Upload photo",
+      "uploadMore": "Add photos",
+      "change": "Change",
+      "remove": "Remove",
+      "uploading": "Uploading…",
+      "submit": "Submit for approval",
+      "resubmit": "Resubmit for approval",
+      "cancel": "Cancel",
+      "submitted": "Application submitted! An admin will review it soon.",
+      "categoriesError": "Could not load the service categories. Please refresh the page.",
+      "otherService": "Which service? (for \"Other\")",
+      "otherServiceHint": "Type the service you offer, e.g. Welding, Coconut tree climbing"
+    },
+    "validation": {
+      "categoriesMin": "Choose at least one service",
+      "categoriesMax": "Choose at most {max} services",
+      "skills": "Up to {max} skills, each {min}–{len} characters",
+      "experience": "Enter whole years between 0 and {max}",
+      "district": "Choose your district",
+      "pincode": "Enter a valid Kerala PIN code (6 digits starting with 67, 68 or 69)",
+      "descriptionMin": "Write at least {min} characters",
+      "descriptionMax": "Write at most {max} characters",
+      "profilePhoto": "Upload a profile photo",
+      "portfolioMax": "At most {max} photos",
+      "otherService": "Type the name of your service ({min}–{max} characters)"
+    },
+    "uploadErrors": {
+      "type": "Only JPG, PNG or WEBP images are allowed.",
+      "size": "The image is larger than 5 MB.",
+      "failed": "Upload failed. Please try again."
+    },
+    "status": {
+      "pendingTitle": "Your application is under review",
+      "pendingBody": "An admin is checking your details. You will be able to use the worker side once it is approved.",
+      "submittedOn": "Submitted on {date}",
+      "rejectedTitle": "Your application was not approved",
+      "rejectedBody": "Reason from the admin:",
+      "fixAndResubmit": "Edit and resubmit",
+      "approvedOpening": "Your application is approved! Opening the worker side…",
+      "loadError": "Could not load your worker application."
+    },
+    "details": {
+      "categories": "Services",
+      "skills": "Skills",
+      "experience": "Experience",
+      "years": "{count, plural, =1 {1 year} other {# years}}",
+      "location": "Location",
+      "phone": "Contact phone",
+      "about": "About",
+      "portfolio": "Work photos",
+      "noPortfolio": "No work photos added."
+    }
+  },
+  "admin": {
+    "nav": "Worker applications",
+    "cardTitle": "Worker applications",
+    "cardBody": "{count, plural, =0 {No applications are waiting.} =1 {1 application is waiting for review.} other {# applications are waiting for review.}}",
+    "open": "Review applications",
+    "listTitle": "Worker applications",
+    "tabs": {
+      "pending": "Pending",
+      "approved": "Approved",
+      "rejected": "Rejected"
+    },
+    "empty": "No applications here.",
+    "review": "Review",
+    "back": "Back to list",
+    "applicant": "Applicant",
+    "email": "Email",
+    "memberSince": "Registered on {date}",
+    "reviewedBy": "Reviewed by {name} on {date}",
+    "approve": "Approve",
+    "reject": "Reject",
+    "rejectReason": "Reason for rejection",
+    "rejectHint": "The worker will see this, so explain what to fix.",
+    "rejectConfirm": "Reject application",
+    "approved": "Worker approved.",
+    "rejected": "Application rejected.",
+    "loadError": "Could not load worker applications.",
+    "statusBadge": {
+      "pending": "Pending",
+      "approved": "Approved",
+      "rejected": "Rejected"
+    },
+    "reasonMin": "Write at least {min} characters"
   }
 }

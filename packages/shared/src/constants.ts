@@ -45,6 +45,9 @@ export const KERALA_DISTRICTS = [
 ] as const;
 export type District = (typeof KERALA_DISTRICTS)[number]['value'];
 
+// The special "Other" category: a worker who picks it must type their service name.
+export const OTHER_CATEGORY_SLUG = 'other';
+
 // Kerala PIN codes are 6 digits starting with 67, 68 or 69.
 export const KERALA_PINCODE_REGEX = /^6[7-9]\d{4}$/;
 

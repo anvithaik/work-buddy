@@ -7,7 +7,10 @@ import { CategoriesModule } from './categories/categories.module.js';
 import { envSchema, type Env } from './config/env.schema.js';
 import { FirebaseModule } from './firebase/firebase.module.js';
 import { HealthController } from './health/health.controller.js';
+import { NotificationsModule } from './notifications/notifications.module.js';
+import { UploadsModule } from './uploads/uploads.module.js';
 import { UsersModule } from './users/users.module.js';
+import { WorkersModule } from './workers/workers.module.js';
 
 // The ROOT module: it plugs every feature module into the app.
 @Module({
@@ -50,6 +53,9 @@ import { UsersModule } from './users/users.module.js';
     UsersModule,
     AuthModule,
     CategoriesModule,
+    UploadsModule,
+    NotificationsModule,
+    WorkersModule,
   ],
   controllers: [HealthController],
 })

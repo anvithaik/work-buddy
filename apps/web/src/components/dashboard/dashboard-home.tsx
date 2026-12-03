@@ -5,6 +5,7 @@ import { Sparkles } from "lucide-react";
 import { Alert, AlertDescription } from "@/components/ui/alert";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { useAuth } from "@/providers/auth-provider";
+import { WorkerApplicationsCard } from "@/components/admin/worker-applications-card";
 import { ModeSwitch } from "./mode-switch";
 
 // Which dashboard is showing: the common user dashboard, the worker side, or admin.
@@ -18,21 +19,36 @@ export function DashboardHome({ kind }: { kind: DashboardKind }) {
   const { user } = useAuth();
   if (!user) return null; // RequireRole guarantees a user; this keeps TypeScript happy
 
-  const intro = { user: t("userIntro"), worker: t("workerIntro"), admin: t("adminIntro") }[kind];
+  const intro = {
+    user: t("userIntro"),
+    worker: t("workerIntro"),
+    admin: t("adminIntro"),
+  }[kind];
   const rows = [
     { label: t("name"), value: user.name },
     { label: t("email"), value: user.email },
     { label: t("phone"), value: user.phone ?? t("notProvided") },
-    { label: t("role"), value: user.roles.map((r) => t(`roles.${r}`)).join(" · ") },
+    {
+      label: t("role"),
+      value: user.roles.map((r) => t(`roles.${r}`)).join(" · "),
+    },
   ];
 
   return (
     <div className="mx-auto flex w-full max-w-3xl flex-col gap-6 px-4 py-10">
       <div className="rounded-2xl bg-brand-navy p-6 text-white shadow-lg">
         <p className="text-sm text-brand-cyan">
-          {{ user: t("title"), worker: t("workerMode"), admin: t("roles.admin") }[kind]}
+          {
+            {
+              user: t("title"),
+              worker: t("workerMode"),
+              admin: t("roles.admin"),
+            }[kind]
+          }
         </p>
-        <h1 className="mt-1 text-2xl font-semibold">{tAuth("welcome", { name: user.name })}</h1>
+        <h1 className="mt-1 text-2xl font-semibold">
+          {tAuth("welcome", { name: user.name })}
+        </h1>
       </div>
 
       <Alert>
@@ -40,7 +56,11 @@ export function DashboardHome({ kind }: { kind: DashboardKind }) {
         <AlertDescription>{intro}</AlertDescription>
       </Alert>
 
-      {kind !== "admin" && <ModeSwitch user={user} side={kind} />}
+      {kind === "admin" ? (
+        <WorkerApplicationsCard />
+      ) : (
+        <ModeSwitch user={user} side={kind} />
+      )}
 
       <Card>
         <CardHeader>

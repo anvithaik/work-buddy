@@ -50,6 +50,22 @@ Legend: [x] done · [~] in progress · [ ] not started
 - [ ] Live test: new Home page (EN/ML), /dashboard after login, "Switch to Worker" button, Google login, admin login, language toggle, logout/login
 
 ## Phase 3 — Workers & admin approval
+Your decisions: 1–3 categories per worker · required: category, experience, district, PIN, phone, description (30+), profile photo · optional: skills, up to 10 work photos · until approval only the status is shown · notifications saved in DB (bell in Phase 6)
+
+- [x] Shared Zod schemas: worker application, reject reason, upload signature (form + API use the same limits)
+- [x] **"Other" category** (your request): 9th category, always last, also on the Home page. Ticking it makes "Which service?" required (2–60 chars); shown as "Other: Welding" to admin/worker
+- [x] Cloudinary **signed** upload: `POST /uploads/signature` (secret stays on server, own folder per user, jpg/png/webp, 5 MB check)
+- [x] `workerprofiles` collection (status pending/approved/rejected, rejection reason, reviewer, dates)
+- [x] `GET/POST /workers/me/application` — submit, or fix + resubmit after rejection
+- [x] Admin: `GET /admin/workers?status=`, `GET /admin/workers/counts`, `GET /admin/workers/:id`, `PATCH /admin/workers/:id/approve`, `PATCH /admin/workers/:id/reject` (reason required)
+- [x] Approve = profile approved + `worker` role + notification in ONE transaction (all-or-nothing)
+- [x] `notifications` collection (type + data, shown in EN/ML later)
+- [x] Web: Worker Registration Form (photo uploads, 14-district dropdown, EN/ML), status page (pending / rejected + reason + resubmit / approved → worker side)
+- [x] Web: admin dashboard card (pending count), `/admin/workers` tabs, `/admin/workers/[id]` review with Approve / Reject + reason
+- [x] API tests 22/22 ✅ (incl. Cloudinary signature vs official docs example) · Lint ✅ · Typecheck ✅ · Build ✅ (13 routes)
+- [x] Live test (you): apply as worker → admin rejects with reason → fix + resubmit → admin approves ✅
+- Aadhaar verification: discussed, **not added** (your decision — real UIDAI OTP needs a licence; storing full Aadhaar numbers is not allowed)
+
 ## Phase 4 — Discovery
 ## Phase 5 — Availability & requests
 ## Phase 6 — Real-time chat & notifications

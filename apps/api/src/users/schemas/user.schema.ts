@@ -27,7 +27,7 @@ export class User {
 
   // What this person can do. One account can have more than one role:
   //   ["customer"]           → everyone after registering
-  //   ["customer", "worker"] → after "Become a worker" (switch between both modes)
+  //   ["customer", "worker"] → after an admin APPROVES their worker application
   //   ["admin"]              → only via the create-admin script
   // enum: the database rejects any value not in the ROLES list.
   @Prop({

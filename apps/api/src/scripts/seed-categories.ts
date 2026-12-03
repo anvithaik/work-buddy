@@ -22,6 +22,8 @@ const CATEGORIES: Category[] = [
     name: { en: 'Appliance Repair Technician', ml: 'ഗൃഹോപകരണ റിപ്പയർ' },
     active: true,
   },
+  // "Other": the worker types their own service name (shown last: order 100).
+  { slug: 'other', icon: 'CircleEllipsis', name: { en: 'Other', ml: 'മറ്റുള്ളവ' }, active: true, order: 100 },
 ];
 
 const app = await NestFactory.createApplicationContext(AppModule, {

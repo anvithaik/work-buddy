@@ -2,6 +2,7 @@ import { getLocale, getTranslations } from "next-intl/server";
 import {
   AirVent,
   CircleAlert,
+  CircleEllipsis,
   Droplets,
   Hammer,
   Paintbrush,
@@ -31,6 +32,7 @@ const ICONS: Record<string, LucideIcon> = {
   AirVent,
   Sparkles,
   WashingMachine,
+  CircleEllipsis,
 };
 
 async function loadCategories(): Promise<Category[] | null> {

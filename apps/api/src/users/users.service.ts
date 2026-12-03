@@ -1,6 +1,7 @@
 import { Injectable } from '@nestjs/common';
 import { InjectModel } from '@nestjs/mongoose';
-import { Model } from 'mongoose';
+import type { Role } from '@workbuddy/shared';
+import type { ClientSession, Model, Types } from 'mongoose';
 import { User, UserDocument } from './schemas/user.schema.js';
 
 // All database work for users lives here, so controllers stay small.
@@ -15,6 +16,11 @@ export class UsersService {
 
   create(data: Pick<User, 'firebaseUid' | 'email' | 'name'> & Partial<User>): Promise<UserDocument> {
     return this.userModel.create(data);
+  }
+
+  // Give a user one more role ($addToSet = add only if not already there).
+  async addRole(userId: Types.ObjectId, role: Role, session?: ClientSession): Promise<void> {
+    await this.userModel.updateOne({ _id: userId }, { $addToSet: { roles: role } }, { session }).orFail().exec();
   }
 
   // Used by the create-admin script: make an existing user admin,

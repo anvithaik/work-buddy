@@ -4,3 +4,4 @@
 
 export * from './constants.js';
 export * from './schemas/auth.schema.js';
+export * from './schemas/worker.schema.js';
