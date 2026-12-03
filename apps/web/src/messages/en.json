@@ -20,7 +20,10 @@
     "openMenu": "Open account menu",
     "findWorkers": "Find workers",
     "services": "Services",
-    "savedWorkers": "Saved workers"
+    "savedWorkers": "Saved workers",
+    "myRequests": "My requests",
+    "incomingRequests": "Requests",
+    "availability": "Availability"
   },
   "home": {
     "badge": "Kerala's local service network",
@@ -234,6 +237,18 @@
       "savedWorkers": {
         "title": "Saved workers",
         "desc": "Workers you marked with ♥."
+      },
+      "myRequests": {
+        "title": "My requests",
+        "desc": "Track the services you booked."
+      },
+      "incomingRequests": {
+        "title": "Requests",
+        "desc": "Accept, reject and update customer requests."
+      },
+      "availability": {
+        "title": "Availability",
+        "desc": "Set your status and free time slots."
       }
     }
   },
@@ -410,5 +425,142 @@
     "title": "Services",
     "subtitle": "All the services available on Work Buddy. Pick one to see the workers.",
     "workerCount": "{count, plural, =0 {No workers yet} =1 {1 worker} other {# workers}}"
+  },
+  "booking": {
+    "title": "Book this worker",
+    "offlineNote": "This worker is offline right now and is not taking requests.",
+    "busyWarning": "This worker is busy right now. You can still send a request, but the reply may take longer.",
+    "freeSlots": "Free time slots",
+    "slotsError": "Free slots could not be loaded.",
+    "noSlots": "No free slots added yet — you can choose a preferred date when you send a request.",
+    "requestButton": "Request service",
+    "backToProfile": "Back to profile",
+    "ownProfile": "This is your own worker profile — you cannot send a request to yourself.",
+    "sent": "Request sent! The worker will reply soon.",
+    "formTitle": "Request service from {name}",
+    "formSubtitle": "Tell the worker what you need. Phone numbers are shared only after the worker accepts.",
+    "service": "Service",
+    "servicePlaceholder": "Choose a service",
+    "description": "What is the problem?",
+    "descriptionHint": "E.g. \"Kitchen tap is leaking, needs a new tap.\"",
+    "when": "When?",
+    "whenSlot": "Choose one of the worker's free slots",
+    "whenDate": "My preferred date",
+    "noSlotsForm": "This worker has no free slots now — choose a preferred date.",
+    "chooseSlot": "Free slots",
+    "preferredDate": "Preferred date",
+    "preferredTime": "Preferred time (optional)",
+    "preferredTimeHint": "Leave empty if any time that day is fine.",
+    "address": "Address",
+    "phone": "Your phone number",
+    "phoneHint": "Shown to the worker only after they accept.",
+    "sending": "Sending…",
+    "send": "Send request",
+    "validation": {
+      "category": "Choose a service",
+      "descriptionMin": "Describe the work in at least {min} characters",
+      "descriptionMax": "Use at most {max} characters",
+      "addressMin": "Address must be at least {min} characters",
+      "addressMax": "Address must be at most {max} characters",
+      "district": "Choose your district",
+      "pincode": "Enter a valid Kerala PIN code",
+      "slot": "Choose a time slot",
+      "date": "Choose a date from today up to {days} days ahead"
+    }
+  },
+  "requests": {
+    "title": "Service request",
+    "myTitle": "My requests",
+    "myHint": "Services you asked workers for.",
+    "incomingTitle": "Requests",
+    "incomingHint": "Requests customers sent you.",
+    "tabs": {
+      "pending": "Pending",
+      "active": "Active",
+      "history": "History"
+    },
+    "empty": {
+      "pending": "No pending requests.",
+      "active": "No active requests.",
+      "history": "Nothing here yet."
+    },
+    "findWorkers": "Find workers",
+    "loadError": "Requests could not be loaded right now.",
+    "notFound": "This request does not exist, or it is not yours.",
+    "backToMine": "Back to my requests",
+    "backToIncoming": "Back to requests",
+    "status": {
+      "pending": "Pending",
+      "accepted": "Accepted",
+      "in_progress": "In progress",
+      "completed": "Completed",
+      "rejected": "Rejected",
+      "cancelled": "Cancelled",
+      "expired": "Expired"
+    },
+    "reason": "Reason",
+    "slotTaken": "This time slot was given to another customer.",
+    "worker": "Worker",
+    "customer": "Customer",
+    "viewProfile": "View profile",
+    "phoneAfterAccept": "Phone number is shown after the worker accepts.",
+    "details": "Job details",
+    "timeline": "Timeline",
+    "actor": {
+      "customer": "by customer",
+      "worker": "by worker",
+      "system": "automatic"
+    },
+    "working": "Please wait…",
+    "action": {
+      "accept": "Accept",
+      "reject": "Reject",
+      "start": "Start work",
+      "complete": "Mark completed",
+      "cancel": "Cancel request"
+    },
+    "done": {
+      "accept": "Request accepted. You can now see the phone number.",
+      "reject": "Request rejected.",
+      "start": "Marked as in progress.",
+      "complete": "Marked as completed. Well done!",
+      "cancel": "Request cancelled."
+    },
+    "rejectReason": "Reason (optional)",
+    "cancelReason": "Why are you cancelling?",
+    "reasonMin": "Write at least {min} characters.",
+    "confirm": {
+      "reject": "Reject request",
+      "cancel": "Cancel request"
+    }
+  },
+  "availability": {
+    "title": "Availability",
+    "loadError": "Your availability could not be loaded right now.",
+    "statusTitle": "Your status",
+    "statusHint": "Customers see this on your profile and in search.",
+    "statusMeaning": {
+      "available": "You are taking new requests.",
+      "busy": "Customers can still send requests, with a \"busy\" warning.",
+      "offline": "Customers cannot send you requests."
+    },
+    "statusSaved": "Status updated.",
+    "addTitle": "Add a free time slot",
+    "addHint": "Customers can pick these when they request your service (up to {days} days ahead).",
+    "date": "Date",
+    "start": "Start",
+    "end": "End",
+    "add": "Add slot",
+    "fillAll": "Choose the date, start time and end time.",
+    "dateRange": "Choose a date from today up to {days} days ahead.",
+    "tooShort": "A slot must be at least {min} minutes long.",
+    "slotAdded": "Slot added.",
+    "upcoming": "Upcoming slots",
+    "noSlots": "No upcoming slots. Add one above.",
+    "open": "Open",
+    "booked": "Booked",
+    "viewRequest": "View request",
+    "deleteSlot": "Delete slot",
+    "slotDeleted": "Slot deleted."
   }
 }

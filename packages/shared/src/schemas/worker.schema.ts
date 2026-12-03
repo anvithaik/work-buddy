@@ -92,5 +92,13 @@ export const uploadSignatureSchema = z.object({
 export type UploadSignatureInput = z.infer<typeof uploadSignatureSchema>;
 
 // Notification types stored in the database (shown in the bell in Phase 6).
-export const NOTIFICATION_TYPES = ['worker_approved', 'worker_rejected'] as const;
+export const NOTIFICATION_TYPES = [
+  'worker_approved',
+  'worker_rejected',
+  'request_new', // → worker: a customer sent a request
+  'request_accepted', // → customer
+  'request_rejected', // → customer
+  'request_cancelled', // → the other side
+  'request_completed', // → customer
+] as const;
 export type NotificationType = (typeof NOTIFICATION_TYPES)[number];

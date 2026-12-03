@@ -18,12 +18,13 @@ import {
   categoryLabel,
   districtName,
 } from "@/components/worker/worker-details";
+import { WorkerBooking } from "@/components/requests/worker-booking";
 import { thumbnail } from "@/lib/upload";
 import type { PublicWorker } from "@/lib/worker-types";
 import { AvailabilityBadge, FavoriteButton, RatingStars } from "./worker-bits";
 
 // /workers/[id] — what customers see about one approved worker.
-// No phone number here: it is shared only after the worker accepts a request (Phase 5).
+// No phone number here: it is shared only after the worker accepts a request.
 export function WorkerProfile({ worker }: { worker: PublicWorker }) {
   const t = useTranslations("workers");
   const tDetails = useTranslations("worker.details");
@@ -80,6 +81,9 @@ export function WorkerProfile({ worker }: { worker: PublicWorker }) {
         <PhoneOff className="text-brand-cyan-dark" />
         <AlertDescription>{t("phoneHidden")}</AlertDescription>
       </Alert>
+
+      {/* Free slots + "Request service" (Phase 5) */}
+      <WorkerBooking worker={worker} />
 
       <div className="grid gap-6 md:grid-cols-[1fr_16rem]">
         <Card>

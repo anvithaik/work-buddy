@@ -80,7 +80,19 @@ Your decisions: nearest first (same PIN → nearby PIN) + rating, with a sort dr
 - [x] Fix (your test): no ♥ on your own worker profile (`/favorites/ids` also returns `ownWorkerId`); other ♥ errors now show the API's real reason
 - [x] API tests 28/28 ✅ · Lint ✅ · Typecheck ✅ · Build ✅ (17 routes) · EN/ML keys 304 = 304 ✅
 - [ ] Live test (you): Home search → results → filters/sort → profile → ♥ save → Saved workers → remove; Services page; Malayalam
-## Phase 5 — Availability & requests
+## Phase 5 — Availability & requests (branch `phase-5-booking`)
+Your decisions: slots = date + start–end time (up to 30 days ahead) · no slots → customer gives a preferred date (+ optional time) · Offline worker = no requests, Busy = allowed with a warning · Pending → Accepted → In progress → Completed; customer cancels while pending/accepted, worker cancels after accepting (reason required) · BOTH phone numbers shown only after accept · slot booked only on accept, other pending requests for that slot rejected automatically · pending request past its date → Expired · no problem photos
+
+- [x] Shared: `REQUEST_STATUSES` + `expired`, slot/request/reject/cancel schemas, `REQUEST_TRANSITIONS` (who may do what, when), Indian-time helpers (`istMoment`, `istToday`)
+- [x] `availabilityslots` + `servicerequests` collections (status history for the timeline)
+- [x] API: `GET /availability`, `PATCH /availability/status`, `POST/DELETE /availability/slots`, public `GET /workers/:id/slots`
+- [x] API: `POST /requests`, `GET /requests/mine`, `GET /requests/incoming`, `GET /requests/:id`, `PATCH /requests/:id/accept|reject|start|complete|cancel`
+- [x] Accept = request accepted + slot booked + other requests for the slot rejected + notifications in ONE transaction; complete = +1 "Jobs completed"
+- [x] Notifications saved: new request, accepted, rejected, cancelled, completed
+- [x] Web: booking card on worker profile (free slots, Request service), request form, My requests, worker Requests, request detail (timeline, phones after accept, buttons), worker Availability page; dashboard + menu links
+- [x] API tests 47/47 ✅ · Lint ✅ · Typecheck ✅ · EN/ML keys 426 = 426 ✅ · new endpoints checked live (public slots, 401 without login)
+- [x] Production build ✅ (23 routes)
+- [ ] Live test (you): worker sets Available + adds slots → customer requests → worker accepts → phones shown → start → complete; reject; cancel; Offline blocks requests
 ## Phase 6 — Real-time chat & notifications
 ## Phase 7 — Reviews, reports, admin management
 ## Phase 8 — AI recommendations & Malayalam voice search
