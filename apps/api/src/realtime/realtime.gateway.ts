@@ -45,6 +45,12 @@ export class RealtimeGateway implements OnGatewayConnection {
     }
   }
 
+  // A suspended account: close its open live connections at once (they can't reconnect —
+  // handleConnection refuses suspended accounts).
+  disconnectUser(userId: Types.ObjectId | string): void {
+    this.server.in(userRoom(userId)).disconnectSockets(true);
+  }
+
   // Send an event to every open tab of one user.
   emitToUser(userId: Types.ObjectId | string, event: string, payload: unknown): void {
     this.server.to(userRoom(userId)).emit(event, payload);

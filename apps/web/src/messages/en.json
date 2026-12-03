@@ -219,7 +219,7 @@
     "role": "Account type",
     "notProvided": "Not provided",
     "workerIntro": "Your worker profile, availability and service requests will be managed here. Customers can see your profile only after an admin approves it.",
-    "adminIntro": "Platform statistics, worker approvals and account management will appear here.",
+    "adminIntro": "Manage worker applications, users, reports, categories and requests from here.",
     "switchToWorker": "Switch to Worker",
     "switchToCustomer": "Switch to Customer",
     "becomeWorkerTitle": "Want to offer your services?",
@@ -249,6 +249,26 @@
       "availability": {
         "title": "Availability",
         "desc": "Set your status and free time slots."
+      },
+      "adminWorkers": {
+        "title": "Worker applications",
+        "desc": "Approve or reject new workers."
+      },
+      "adminUsers": {
+        "title": "Users",
+        "desc": "Find, suspend or activate accounts."
+      },
+      "adminReports": {
+        "title": "Reports",
+        "desc": "Complaints from customers and workers."
+      },
+      "adminCategories": {
+        "title": "Categories",
+        "desc": "Add, edit, hide or show services."
+      },
+      "adminRequests": {
+        "title": "All requests",
+        "desc": "Every service request (view only)."
       }
     }
   },
@@ -532,7 +552,9 @@
     "confirm": {
       "reject": "Reject request",
       "cancel": "Cancel request"
-    }
+    },
+    "accountSuspended": "Cancelled automatically: an admin suspended an account in this request.",
+    "reportCustomer": "Report this customer"
   },
   "availability": {
     "title": "Availability",
@@ -579,8 +601,10 @@
       "request_accepted": "{name} accepted your request.",
       "request_rejected": "{name} rejected your request.",
       "request_cancelled": "{name} cancelled the request.",
-      "request_completed": "{name} marked your request as completed."
-    }
+      "request_completed": "{name} marked your request as completed.",
+      "review_new": "{name} gave you {rating} ★ for a completed job."
+    },
+    "accountSuspended": "Your request with {name} was cancelled automatically because their account was suspended."
   },
   "chat": {
     "messages": "Messages",
@@ -607,5 +631,161 @@
     "removePhoto": "Remove photo",
     "seen": "Seen",
     "sent": "Sent"
+  },
+  "reviews": {
+    "title": "Reviews",
+    "starsLabel": "{rating} out of 5 stars",
+    "chooseStars": "Choose 1 to 5 stars",
+    "starWords": {
+      "1": "Very bad",
+      "2": "Bad",
+      "3": "Okay",
+      "4": "Good",
+      "5": "Excellent"
+    },
+    "ask": "How was the work? Your review helps other customers.",
+    "comment": "Your comment",
+    "commentPlaceholder": "Write a few words about the work (optional)",
+    "finalNote": "A review cannot be changed after it is sent.",
+    "send": "Send review",
+    "sending": "Sending…",
+    "thanks": "Thank you! Your review was added.",
+    "error": "Could not send the review. Please try again.",
+    "loadError": "Could not load reviews.",
+    "notYet": "The customer has not written a review yet.",
+    "hiddenNote": "This review was hidden by an admin.",
+    "reportReview": "Report this review",
+    "none": "No reviews yet.",
+    "loadMore": "Show more reviews"
+  },
+  "reports": {
+    "report": "Report",
+    "reportWorker": "Report this worker",
+    "reason": "Reason",
+    "chooseReason": "Choose a reason",
+    "reasons": {
+      "bad_behaviour": "Bad behaviour",
+      "fraud": "Fraud or cheating",
+      "fake_info": "False information",
+      "no_show": "Did not come",
+      "other": "Other"
+    },
+    "details": "Explanation",
+    "detailsPlaceholder": "Tell the admin what happened",
+    "detailsMin": "Please write at least {min} characters.",
+    "send": "Send report",
+    "sending": "Sending…",
+    "cancel": "Cancel",
+    "sent": "Report sent to the admin.",
+    "thanks": "Thank you — an admin will look at your report.",
+    "error": "Could not send the report. Please try again."
+  },
+  "adminCommon": {
+    "loadError": "Could not load this list. Please try again.",
+    "empty": "Nothing here.",
+    "total": "{total} in total",
+    "previous": "Previous",
+    "next": "Next",
+    "pageOf": "Page {page} · {total} in total"
+  },
+  "adminStats": {
+    "title": "Platform at a glance",
+    "users": "Users",
+    "approvedWorkers": "Approved workers",
+    "pendingWorkers": "Applications waiting",
+    "openReports": "Open reports",
+    "suspended": "Suspended accounts",
+    "requestsByStatus": "Service requests by status",
+    "loadError": "Could not load the numbers."
+  },
+  "adminUsers": {
+    "title": "Users",
+    "searchPlaceholder": "Name, email or phone",
+    "search": "Search",
+    "kind": {
+      "all": "Everyone",
+      "customer": "Customers",
+      "worker": "Workers"
+    },
+    "status": {
+      "all": "Any status",
+      "active": "Active",
+      "suspended": "Suspended"
+    },
+    "joined": "Joined {date}",
+    "viewProfile": "View worker profile",
+    "reason": "Reason",
+    "suspend": "Suspend",
+    "activate": "Activate",
+    "suspendReason": "Why are you suspending this account? (required)",
+    "suspendNote": "The person cannot log in any more. Their open requests are cancelled automatically and the other person is told.",
+    "confirmSuspend": "Suspend account",
+    "working": "Please wait…",
+    "suspendedToast": "{name} was suspended.",
+    "activatedToast": "{name} is active again."
+  },
+  "adminReports": {
+    "title": "Reports",
+    "tabs": {
+      "open": "Open",
+      "resolved": "Resolved"
+    },
+    "target": {
+      "worker": "Worker reported",
+      "customer": "Customer reported",
+      "review": "Review reported"
+    },
+    "about": "About",
+    "from": "Reported by",
+    "details": "Explanation",
+    "alreadySuspended": "Suspended",
+    "viewProfile": "View profile",
+    "reportedReview": "Reported review:",
+    "reviewHidden": "Hidden",
+    "decide": "What do you want to do?",
+    "actions": {
+      "hide_review": "Hide the review",
+      "suspend_user": "Suspend the account",
+      "dismiss": "Close without action"
+    },
+    "suspendWarning": "Suspending also cancels this person's open requests.",
+    "note": "Note",
+    "notePlaceholder": "Your note (required) — why did you decide this?",
+    "resolve": "Close report",
+    "working": "Please wait…",
+    "resolvedToast": "Report closed."
+  },
+  "adminCategories": {
+    "title": "Categories",
+    "add": "Add category",
+    "addTitle": "New category",
+    "editTitle": "Edit category",
+    "noDeleteNote": "Categories are never deleted. A hidden category cannot be chosen any more, but workers and requests that already use it keep working.",
+    "slugNote": "The link name is made from the English name and cannot be changed later.",
+    "fields": {
+      "nameEn": "Name (English)",
+      "nameMl": "Name (Malayalam)",
+      "icon": "Icon",
+      "order": "Order"
+    },
+    "orderHelp": "Smaller numbers are shown first.",
+    "orderValue": "order {order}",
+    "hiddenBadge": "Hidden",
+    "edit": "Edit",
+    "hide": "Hide",
+    "show": "Show",
+    "save": "Save",
+    "saving": "Saving…",
+    "addedToast": "Category added.",
+    "savedToast": "Category saved.",
+    "hiddenToast": "Category hidden.",
+    "shownToast": "Category shown again."
+  },
+  "adminRequests": {
+    "title": "All service requests",
+    "filter": "Filter by status",
+    "all": "All statuses",
+    "viewOnly": "View only — requests are handled by the customer and the worker.",
+    "created": "Sent {date}"
   }
 }

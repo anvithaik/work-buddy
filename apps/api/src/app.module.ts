@@ -8,6 +8,9 @@ import { envSchema, type Env } from './config/env.schema.js';
 import { FavoritesModule } from './favorites/favorites.module.js';
 import { RequestsModule } from './requests/requests.module.js';
 import { ChatModule } from './chat/chat.module.js';
+import { ReviewsModule } from './reviews/reviews.module.js';
+import { ReportsModule } from './reports/reports.module.js';
+import { AdminModule } from './admin/admin.module.js';
 import { FirebaseModule } from './firebase/firebase.module.js';
 import { HealthController } from './health/health.controller.js';
 import { NotificationsModule } from './notifications/notifications.module.js';
@@ -66,6 +69,9 @@ import { WorkersModule } from './workers/workers.module.js';
     FavoritesModule,
     RequestsModule,
     ChatModule,
+    ReviewsModule,
+    ReportsModule,
+    AdminModule,
   ],
   controllers: [HealthController],
 })

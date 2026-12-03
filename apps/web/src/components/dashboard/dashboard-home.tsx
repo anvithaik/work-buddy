@@ -4,15 +4,20 @@ import Link from "next/link";
 import { useTranslations } from "next-intl";
 import {
   CalendarClock,
+  ClipboardCheck,
   ClipboardList,
+  Flag,
   Heart,
   Inbox,
+  LayoutGrid,
   Search,
   Sparkles,
+  Users,
 } from "lucide-react";
 import { Alert, AlertDescription } from "@/components/ui/alert";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { useAuth } from "@/providers/auth-provider";
+import { AdminStatsCard } from "@/components/admin/admin-stats";
 import { WorkerApplicationsCard } from "@/components/admin/worker-applications-card";
 import { ModeSwitch } from "./mode-switch";
 
@@ -30,7 +35,13 @@ const quickLinks = {
     { href: "/worker/requests", key: "incomingRequests", icon: Inbox },
     { href: "/worker/availability", key: "availability", icon: CalendarClock },
   ],
-  admin: [],
+  admin: [
+    { href: "/admin/workers", key: "adminWorkers", icon: ClipboardCheck },
+    { href: "/admin/users", key: "adminUsers", icon: Users },
+    { href: "/admin/reports", key: "adminReports", icon: Flag },
+    { href: "/admin/categories", key: "adminCategories", icon: LayoutGrid },
+    { href: "/admin/requests", key: "adminRequests", icon: ClipboardList },
+  ],
 } as const;
 
 // First version of every dashboard: a welcome + Switch to Worker/Customer + account details.
@@ -101,7 +112,10 @@ export function DashboardHome({ kind }: { kind: DashboardKind }) {
       )}
 
       {kind === "admin" ? (
-        <WorkerApplicationsCard />
+        <>
+          <AdminStatsCard />
+          <WorkerApplicationsCard />
+        </>
       ) : (
         <ModeSwitch user={user} side={kind} />
       )}

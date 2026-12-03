@@ -8,4 +8,6 @@ export * from "./schemas/worker.schema.js";
 export * from "./schemas/search.schema.js";
 export * from "./schemas/request.schema.js";
 export * from "./schemas/chat.schema.js";
+export * from "./schemas/review.schema.js";
+export * from "./schemas/admin.schema.js";
 export * from "./time.js";

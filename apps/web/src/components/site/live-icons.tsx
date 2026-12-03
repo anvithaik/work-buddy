@@ -40,9 +40,13 @@ export function useNotificationText() {
       // Rejected automatically because another customer got the slot.
       if (n.type === "request_rejected" && data.reason === "slot_taken")
         return t("slotTaken");
+      // The other person's account was suspended by an admin → their requests were cancelled.
+      if (data.reason === "account_suspended")
+        return t("accountSuspended", { name: data.name ?? t("someone") });
       // "name" = who did it (older notifications may only have customerName, or nothing).
       const text = t(`types.${n.type}`, {
         name: data.name ?? data.customerName ?? t("someone"),
+        rating: data.rating ?? "",
       });
       return data.reason
         ? `${text} ${t("reason", { reason: data.reason })}`

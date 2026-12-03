@@ -106,7 +106,20 @@ Your decisions: customer starts a chat from a worker profile any time (Offline w
 - [x] Security: `ws` updated via npm override (0 vulnerabilities)
 - [x] API tests 58/58 ✅ · Lint ✅ · Typecheck ✅ · EN/ML keys 465 = 465 ✅ · checked live (401 without login, bad socket token dropped)
 - [x] Production build ✅ (25 routes)
-- [ ] Live test (you): two accounts chat (text + photo, ✓✓ when seen), bell popup when a request is sent/accepted
-## Phase 7 — Reviews, reports, admin management
+- [x] Live test (you): two accounts chat (text + photo, ✓✓ when seen), bell popup when a request is sent/accepted
+
+## Phase 7 — Reviews, reports, admin management (branch `phase-7-reviews-admin`)
+Your decisions: review only after Completed, one per request, cannot be changed · stars required, comment optional · no worker reply · name shown as "First L." · reports from both sides (customer → worker from the profile; worker → customer from a request, and → a review about them) · reason from a list + explanation · suspend → open requests cancelled automatically · categories: hide/show only, no delete
+
+- [x] Shared: review / report / admin schemas (`createReviewSchema`, `createReportSchema`, `suspendUserSchema`, `resolveReportSchema`, `categoryInputSchema`, `CATEGORY_ICONS`, `shortName`, `slugify`)
+- [x] `reviews` collection (unique per request) — review + worker rating recalculated + 🔔 to the worker in ONE transaction
+- [x] API: `POST/GET /requests/:id/review`, public `GET /workers/:id/reviews?page=`
+- [x] `reports` collection (one OPEN report per person per target — partial unique index); API: `POST /reports`
+- [x] Admin API: `GET /admin/stats`, `GET /admin/users`, `PATCH /admin/users/:id/suspend|activate`, `GET /admin/reports`, `PATCH /admin/reports/:id/resolve` (hide review / suspend / close + note), `GET /admin/requests`, `GET/POST/PATCH /admin/categories`
+- [x] Suspend: account blocked + open requests cancelled (slot freed, other person told) in one transaction; live connections closed
+- [x] Web: review form + stars on the request page, reviews on the worker profile, Report buttons, admin dashboard numbers + shortcuts, admin Users / Reports / Categories / Requests pages
+- [x] API tests 69/69 ✅ · Lint ✅ · Typecheck ✅ · EN/ML keys 603 = 603 ✅ · checked live (public reviews 200, admin/report routes 401 without login)
+- [x] Production build ✅ (29 routes)
+- [x] Live test (you): review → report → admin hide review / suspend / activate → categories → requests
 ## Phase 8 — AI recommendations & Malayalam voice search
 ## Phase 9 — Polish & deploy

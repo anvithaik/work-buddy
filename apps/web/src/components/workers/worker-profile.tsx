@@ -19,8 +19,11 @@ import {
   districtName,
 } from "@/components/worker/worker-details";
 import { WorkerBooking } from "@/components/requests/worker-booking";
+import { ReportButton } from "@/components/reports/report-button";
+import { WorkerReviews } from "@/components/reviews/worker-reviews";
 import { thumbnail } from "@/lib/upload";
 import type { PublicWorker } from "@/lib/worker-types";
+import { useFavorites } from "@/providers/favorites-provider";
 import { AvailabilityBadge, FavoriteButton, RatingStars } from "./worker-bits";
 
 // /workers/[id] — what customers see about one approved worker.
@@ -28,6 +31,8 @@ import { AvailabilityBadge, FavoriteButton, RatingStars } from "./worker-bits";
 export function WorkerProfile({ worker }: { worker: PublicWorker }) {
   const t = useTranslations("workers");
   const tDetails = useTranslations("worker.details");
+  const tReports = useTranslations("reports");
+  const { isOwn } = useFavorites();
   const locale = useLocale();
   const format = useFormatter();
 
@@ -159,6 +164,21 @@ export function WorkerProfile({ worker }: { worker: PublicWorker }) {
           )}
         </CardContent>
       </Card>
+
+      {/* Reviews (Phase 7) */}
+      <WorkerReviews
+        workerId={worker._id}
+        ratingAvg={worker.ratingAvg}
+        ratingCount={worker.ratingCount}
+      />
+
+      {/* Complaint to the admin — not on your own profile */}
+      {!isOwn(worker._id) && (
+        <ReportButton
+          target={{ targetType: "worker", workerId: worker._id }}
+          label={tReports("reportWorker")}
+        />
+      )}
     </div>
   );
 }

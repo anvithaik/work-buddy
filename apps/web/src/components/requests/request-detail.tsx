@@ -27,6 +27,8 @@ import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Textarea } from "@/components/ui/textarea";
 import { ChatButton } from "@/components/chat/chat-bits";
+import { ReportButton } from "@/components/reports/report-button";
+import { ReviewSection } from "@/components/reviews/review-section";
 import { districtName } from "@/components/worker/worker-details";
 import { api, ApiError } from "@/lib/api";
 import type { ServiceRequest } from "@/lib/request-types";
@@ -39,7 +41,11 @@ import { requestBasePath } from "./request-list";
 function useReasonText() {
   const t = useTranslations("requests");
   return (reason?: string) =>
-    reason === "slot_taken" ? t("slotTaken") : reason;
+    reason === "slot_taken"
+      ? t("slotTaken")
+      : reason === "account_suspended"
+        ? t("accountSuspended")
+        : reason;
 }
 
 // One request, seen by its customer or its worker (the page passes which side).
@@ -192,6 +198,12 @@ export function RequestDetail({
               </p>
             )}
             {other._id && <ChatButton requestId={request._id} />}
+            {request.actor === "worker" && other._id && (
+              <ReportButton
+                target={{ targetType: "customer", requestId: request._id }}
+                label={t("reportCustomer")}
+              />
+            )}
           </CardContent>
         </Card>
 
@@ -213,6 +225,9 @@ export function RequestDetail({
           </CardContent>
         </Card>
       </div>
+
+      {/* Review — once the job is completed (Phase 7) */}
+      <ReviewSection request={request} />
 
       {/* Timeline */}
       <Card>
