@@ -137,5 +137,6 @@ Your decisions: a separate AI Assistant page, logged-in users only · ChatGPT-st
 - [x] API tests 90/90 ✅ (21 new AI tests) · Lint ✅ · Typecheck ✅ · EN/ML keys 664 = 664 ✅
 - [x] Production build ✅ (30 routes)
 - [x] Live test (you): Call button (logged out → login, logged in → dialer), AI chat follow-ups, recommendations, mic + voice, Contact worker pre-fill, history / New chat / delete
+- [x] Fix (branch `phase-8-gemini-fix`): "AI busy" error — the models' default "thinking" took over 40 s. Now `thinkingLevel: low` (~2–6 s), main model busy (503) → one retry after 1.5 s; quota used up (429), still busy or slower than 10 s → the fallback (25 s) · 6 new tests (API tests 96/96)
 
 ## Phase 9 — Polish & deploy
