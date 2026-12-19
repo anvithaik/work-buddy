@@ -279,6 +279,10 @@
       }
     }
   },
+  "notFound": {
+    "title": "Page not found",
+    "body": "The page you are looking for doesn't exist or has been moved. The link may be wrong, or the worker may no longer be listed."
+  },
   "errorPage": {
     "title": "Something went wrong",
     "body": "An unexpected error occurred. Please try again."

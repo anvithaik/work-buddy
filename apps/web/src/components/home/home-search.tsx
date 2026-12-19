@@ -54,7 +54,7 @@ export function HomeSearch() {
       </div>
       <Select value={district} onValueChange={setDistrict}>
         <SelectTrigger
-          className="h-11! w-full border-0 text-brand-ink shadow-none sm:w-52"
+          className="h-11! w-full border-0 text-brand-ink shadow-none sm:w-52 *:data-[slot=select-value]:flex-1"
           aria-label={t("district")}
         >
           <MapPin className="text-muted-foreground" />

@@ -144,5 +144,11 @@ Your decisions: finish the UI redesign in this phase (Gemini fix push later)
 
 - [x] Step 1: redesign (Indigo + Coral, sidebar for logged-in pages, `(app)` route group) brought onto Phase 8; conflicts solved; `/assistant` moved into the sidebar layout + "AI Assistant" in the customer/worker menu; assistant colours updated · Lint ✅ · Typecheck ✅ · EN/ML keys 669 = 669 ✅ · Production build ✅ (30 routes)
 - [ ] Live test (you): every page in the new design (desktop + phone)
-- [ ] Step 2: finish the redesign + polish (phone sizes, loading/error/empty states, 404 page)
+- [x] Dev fix: the browser calls the API on the same address as the page (localhost / WiFi IP) → no IP edits after a WiFi change; API allows home-network origins in development only
+- [~] Step 2: finish the redesign + polish
+  - [x] 404 page (navbar + footer, EN/ML, Home + Find workers buttons)
+  - [x] Phone navbar: logo name + language label hidden below 640px (was wider than the screen)
+  - [x] Home search: "All districts" left-aligned; ML "report this worker" uses തൊഴിലാളി
+  - [x] Checked with Chrome screenshots: Home, Find workers, Services, Login, Register, Worker profile, 404 at 360 / 768 / 1280 px, EN + ML → no sideways scroll
+  - [ ] Logged-in pages (dashboard, worker, admin, messages, assistant) — you check on the phone
 - [ ] Step 3: deploy (hosting choice still to decide)
