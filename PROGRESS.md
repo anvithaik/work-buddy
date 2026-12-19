@@ -155,4 +155,7 @@ Your decisions: finish the UI redesign in this phase (Gemini fix push later)
 - [x] Admin graphs (your request): requests per day + new users per day (last 30 days, Indian dates, hover/tap tooltip), requests by status, approved workers per service — from `GET /admin/stats` (`daily`, `workersByCategory`), hand-made bars (no chart library) · API tests 98/98 ✅ · EN/ML keys 683 = 683 ✅
 - [x] "Your account" moved from the dashboard to the sidebar → click = `/account` "My profile" (every logged-in user): photo/initials, name, type, email, mobile, member since; "My profile" in the account menu
 - [x] Edit profile (your request): name + mobile → `PATCH /auth/me` (own account only; email/roles can't change; empty mobile removes it; worker contact phone + request phones untouched) · 5 new tests · API tests 103/103 ✅ · EN/ML keys 691 = 691 ✅
-- [ ] Step 3: deploy (hosting choice still to decide)
+- [~] Step 3: deploy — your decision: **Vercel (website) + Render (API, free)**
+  - [x] `render.yaml` (Render Blueprint, Singapore, health check `/health`, secrets typed in the dashboard) + `apps/web/vercel.json` (builds the shared package first) + `DEPLOY.md` (steps)
+  - [x] Tested from a clean `npm ci`: Render build ✅ · start with `NODE_ENV=production` ✅ (health ok, CORS allows the Vercel address, WiFi addresses blocked, Socket.IO handshake ok) · Vercel build ✅
+  - [ ] You: merge Phase 9 → Atlas 0.0.0.0/0 → Render → Vercel → CORS_ORIGIN + Firebase authorized domain → check
