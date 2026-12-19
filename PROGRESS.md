@@ -158,4 +158,7 @@ Your decisions: finish the UI redesign in this phase (Gemini fix push later)
 - [~] Step 3: deploy — your decision: **Vercel (website) + Render (API, free)**
   - [x] `render.yaml` (Render Blueprint, Singapore, health check `/health`, secrets typed in the dashboard) + `apps/web/vercel.json` (builds the shared package first) + `DEPLOY.md` (steps)
   - [x] Tested from a clean `npm ci`: Render build ✅ · start with `NODE_ENV=production` ✅ (health ok, CORS allows the Vercel address, WiFi addresses blocked, Socket.IO handshake ok) · Vercel build ✅
-  - [ ] You: merge Phase 9 → Atlas 0.0.0.0/0 → Render → Vercel → CORS_ORIGIN + Firebase authorized domain → check
+  - [x] You: merge Phase 9 → Atlas 0.0.0.0/0 → Render → Vercel → CORS_ORIGIN + Firebase authorized domain
+  - [x] **Live:** website https://work-buddyy.vercel.app · API https://workbuddy-api-vjss.onrender.com — checked: `/health` ok + database connected; CORS allows the website (data, login request, Socket.IO)
+  - [x] Fixes found while deploying (branch `phase-9-deploy-fix`): Firebase key accepted however it is pasted (quotes / `\n` as text / line breaks); `CORS_ORIGIN` tolerates quotes, a trailing `/` and spaces, and the API logs the allowed websites at start · 10 new tests · API tests 113/113 ✅
+  - [ ] Live test (you): login (Google + email), admin graphs, chat, AI assistant, phone
