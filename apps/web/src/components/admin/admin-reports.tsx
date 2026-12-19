@@ -101,7 +101,7 @@ function ReportCard({
           {report.workerId && (
             <Link
               href={`/workers/${report.workerId}`}
-              className="text-brand-cyan-dark underline"
+              className="text-brand-indigo underline"
             >
               {t("viewProfile")}
             </Link>
@@ -226,7 +226,7 @@ function ResolveForm({
         onChange={(e) => setNote(e.target.value)}
       />
       <Button
-        className="self-start bg-brand-navy text-white hover:bg-brand-navy/90"
+        className="self-start bg-brand-indigo text-white shadow-sm shadow-brand-indigo/25 hover:bg-brand-indigo/90"
         disabled={!action || !noteOk || busy}
         onClick={() => void submit()}
       >

@@ -144,7 +144,7 @@ export function FindWorkers() {
   return (
     <div className="mx-auto flex w-full max-w-6xl flex-col gap-6 px-4 py-10">
       <div className="flex flex-col gap-1">
-        <h1 className="text-3xl font-semibold text-brand-navy dark:text-white">
+        <h1 className="text-3xl font-semibold text-brand-ink dark:text-white">
           {t("title")}
         </h1>
         <p className="text-muted-foreground">{t("subtitle")}</p>
@@ -202,7 +202,7 @@ export function FindWorkers() {
         </Alert>
       ) : !current ? (
         <div className="flex justify-center py-16">
-          <Loader2 className="size-8 animate-spin text-brand-cyan-dark" />
+          <Loader2 className="size-8 animate-spin text-brand-indigo" />
         </div>
       ) : current.items.length === 0 ? (
         <div className="flex flex-col items-center gap-3 rounded-xl border border-dashed p-10 text-center">
@@ -311,7 +311,7 @@ function FilterForm({
         </div>
         <Button
           type="submit"
-          className="h-10 bg-brand-navy px-6 text-white hover:bg-brand-navy/90"
+          className="h-10 bg-brand-indigo px-6 text-white shadow-sm shadow-brand-indigo/25 hover:bg-brand-indigo/90"
         >
           <Search />
           {t("searchButton")}

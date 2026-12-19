@@ -139,4 +139,23 @@ Your decisions: a separate AI Assistant page, logged-in users only · ChatGPT-st
 - [x] Live test (you): Call button (logged out → login, logged in → dialer), AI chat follow-ups, recommendations, mic + voice, Contact worker pre-fill, history / New chat / delete
 - [x] Fix (branch `phase-8-gemini-fix`): "AI busy" error — the models' default "thinking" took over 40 s. Now `thinkingLevel: low` (~2–6 s), main model busy (503) → one retry after 1.5 s; quota used up (429), still busy or slower than 10 s → the fallback (25 s) · 6 new tests (API tests 96/96)
 
-## Phase 9 — Polish & deploy
+## Phase 9 — UI redesign, polish & deploy (branch `phase-9-redesign-deploy`, started from `phase-8-gemini-fix`)
+Your decisions: finish the UI redesign in this phase (Gemini fix push later)
+
+- [x] Step 1: redesign (Indigo + Coral, sidebar for logged-in pages, `(app)` route group) brought onto Phase 8; conflicts solved; `/assistant` moved into the sidebar layout + "AI Assistant" in the customer/worker menu; assistant colours updated · Lint ✅ · Typecheck ✅ · EN/ML keys 669 = 669 ✅ · Production build ✅ (30 routes)
+- [ ] Live test (you): every page in the new design (desktop + phone)
+- [x] Dev fix: the browser calls the API on the same address as the page (localhost / WiFi IP) → no IP edits after a WiFi change; API allows home-network origins in development only
+- [~] Step 2: finish the redesign + polish
+  - [x] 404 page (navbar + footer, EN/ML, Home + Find workers buttons)
+  - [x] Phone navbar: logo name + language label hidden below 640px (was wider than the screen)
+  - [x] Home search: "All districts" left-aligned; ML "report this worker" uses തൊഴിലാളി
+  - [x] Checked with Chrome screenshots: Home, Find workers, Services, Login, Register, Worker profile, 404 at 360 / 768 / 1280 px, EN + ML → no sideways scroll
+  - [ ] Logged-in pages (dashboard, worker, admin, messages, assistant) — you check on the phone
+- [x] Login: the admin always lands in the admin panel (a `?next=` from a public page no longer sends the admin to Home); Home button says "Open admin panel" for the admin
+- [x] Admin graphs (your request): requests per day + new users per day (last 30 days, Indian dates, hover/tap tooltip), requests by status, approved workers per service — from `GET /admin/stats` (`daily`, `workersByCategory`), hand-made bars (no chart library) · API tests 98/98 ✅ · EN/ML keys 683 = 683 ✅
+- [x] "Your account" moved from the dashboard to the sidebar → click = `/account` "My profile" (every logged-in user): photo/initials, name, type, email, mobile, member since; "My profile" in the account menu
+- [x] Edit profile (your request): name + mobile → `PATCH /auth/me` (own account only; email/roles can't change; empty mobile removes it; worker contact phone + request phones untouched) · 5 new tests · API tests 103/103 ✅ · EN/ML keys 691 = 691 ✅
+- [~] Step 3: deploy — your decision: **Vercel (website) + Render (API, free)**
+  - [x] `render.yaml` (Render Blueprint, Singapore, health check `/health`, secrets typed in the dashboard) + `apps/web/vercel.json` (builds the shared package first) + `DEPLOY.md` (steps)
+  - [x] Tested from a clean `npm ci`: Render build ✅ · start with `NODE_ENV=production` ✅ (health ok, CORS allows the Vercel address, WiFi addresses blocked, Socket.IO handshake ok) · Vercel build ✅
+  - [ ] You: merge Phase 9 → Atlas 0.0.0.0/0 → Render → Vercel → CORS_ORIGIN + Firebase authorized domain → check

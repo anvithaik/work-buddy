@@ -57,7 +57,7 @@ export function VerifyEmail() {
   return (
     <AuthCard title={t("verify.title")}>
       <div className="flex flex-col items-center gap-4 text-center">
-        <MailCheck className="size-12 text-brand-cyan-dark" />
+        <MailCheck className="size-12 text-brand-indigo" />
         <p>{t("verify.body", { email: firebaseUser.email ?? "" })}</p>
         <p className="text-sm text-muted-foreground">{t("verify.spamHint")}</p>
         <Button className="h-10 w-full" onClick={onChecked} disabled={checking}>

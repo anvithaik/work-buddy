@@ -32,7 +32,8 @@ export function LanguageToggle() {
   return (
     <Button variant="ghost" size="sm" onClick={toggle} disabled={pending} aria-label={t("switchLanguageLabel")}>
       {pending ? <Loader2 className="animate-spin" /> : <Languages />}
-      {t("switchLanguage")}
+      {/* Phones: icon only (aria-label still says what it does) */}
+      <span className="hidden sm:inline">{t("switchLanguage")}</span>
     </Button>
   );
 }

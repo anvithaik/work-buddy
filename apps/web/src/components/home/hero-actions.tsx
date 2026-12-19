@@ -8,16 +8,17 @@ import { useAuth } from "@/providers/auth-provider";
 import { homePath } from "@/lib/types";
 
 // Home page buttons (used on the navy hero and the final call-to-action band).
-// Logged out → "Get started" + "Log in". Logged in → "Go to my dashboard".
+// Logged out → "Get started" + "Log in". Logged in → "Go to my dashboard"
+// (the admin sees "Open admin panel"; both go to homePath → /dashboard or /admin).
 export function HeroActions() {
   const t = useTranslations("home");
   const { status, user } = useAuth();
 
   if (status === "ready" && user) {
     return (
-      <Button asChild size="lg" className="h-11 w-fit bg-brand-cyan px-6 text-brand-navy hover:bg-brand-cyan/85">
+      <Button asChild size="lg" className="h-11 w-fit bg-brand-coral px-6 text-brand-ink hover:bg-brand-coral/85">
         <Link href={homePath(user)}>
-          {t("goDashboard")}
+          {user.roles.includes("admin") ? t("goAdmin") : t("goDashboard")}
           <ArrowRight />
         </Link>
       </Button>
@@ -26,7 +27,7 @@ export function HeroActions() {
 
   return (
     <div className="flex flex-col gap-3 sm:flex-row">
-      <Button asChild size="lg" className="h-11 bg-brand-cyan px-6 text-brand-navy hover:bg-brand-cyan/85">
+      <Button asChild size="lg" className="h-11 bg-brand-coral px-6 text-brand-ink hover:bg-brand-coral/85">
         <Link href="/register">
           {t("getStarted")}
           <ArrowRight />

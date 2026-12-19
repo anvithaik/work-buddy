@@ -16,7 +16,6 @@ import {
   Users,
 } from "lucide-react";
 import { Alert, AlertDescription } from "@/components/ui/alert";
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { useAuth } from "@/providers/auth-provider";
 import { AdminStatsCard } from "@/components/admin/admin-stats";
 import { WorkerApplicationsCard } from "@/components/admin/worker-applications-card";
@@ -46,8 +45,8 @@ const quickLinks = {
   ],
 } as const;
 
-// First version of every dashboard: a welcome + Switch to Worker/Customer + account details.
-// Real dashboard features arrive in later phases.
+// Every dashboard: a welcome, shortcuts, admin numbers/graphs or Switch to Worker/Customer.
+// The account details (name, email, phone, type) are in the sidebar.
 export function DashboardHome({ kind }: { kind: DashboardKind }) {
   const t = useTranslations("dashboard");
   const tAuth = useTranslations("auth");
@@ -59,20 +58,12 @@ export function DashboardHome({ kind }: { kind: DashboardKind }) {
     worker: t("workerIntro"),
     admin: t("adminIntro"),
   }[kind];
-  const rows = [
-    { label: t("name"), value: user.name },
-    { label: t("email"), value: user.email },
-    { label: t("phone"), value: user.phone ?? t("notProvided") },
-    {
-      label: t("role"),
-      value: user.roles.map((r) => t(`roles.${r}`)).join(" · "),
-    },
-  ];
 
   return (
-    <div className="mx-auto flex w-full max-w-3xl flex-col gap-6 px-4 py-10">
-      <div className="rounded-2xl bg-brand-navy p-6 text-white shadow-lg">
-        <p className="text-sm text-brand-cyan">
+    <div className="mx-auto flex w-full max-w-5xl flex-col gap-6 px-4 py-8 sm:px-6">
+      <div className="relative overflow-hidden rounded-3xl bg-linear-to-br from-brand-ink via-brand-ink-light to-brand-indigo p-6 text-white shadow-lg shadow-brand-indigo/20 sm:p-8">
+        <div className="pointer-events-none absolute -top-16 -right-10 size-56 rounded-full bg-brand-coral/25 blur-3xl" />
+        <p className="relative text-sm font-medium text-brand-coral">
           {
             {
               user: t("title"),
@@ -81,25 +72,25 @@ export function DashboardHome({ kind }: { kind: DashboardKind }) {
             }[kind]
           }
         </p>
-        <h1 className="mt-1 text-2xl font-semibold">
+        <h1 className="relative mt-1 text-2xl font-bold sm:text-3xl">
           {tAuth("welcome", { name: user.name })}
         </h1>
       </div>
 
       <Alert>
-        <Sparkles className="text-brand-cyan-dark" />
+        <Sparkles className="text-brand-indigo" />
         <AlertDescription>{intro}</AlertDescription>
       </Alert>
 
       {quickLinks[kind].length > 0 && (
-        <div className="grid gap-4 sm:grid-cols-2">
+        <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {quickLinks[kind].map(({ href, key, icon: Icon }) => (
             <Link
               key={href}
               href={href}
-              className="flex items-center gap-3 rounded-xl border bg-card p-4 shadow-xs transition-colors hover:border-brand-cyan"
+              className="flex items-center gap-4 rounded-2xl border bg-card p-5 shadow-xs transition-all hover:-translate-y-0.5 hover:border-brand-indigo/40 hover:shadow-md"
             >
-              <span className="flex size-10 items-center justify-center rounded-lg bg-brand-navy text-brand-cyan">
+              <span className="flex size-11 shrink-0 items-center justify-center rounded-xl bg-brand-indigo/10 text-brand-indigo">
                 <Icon className="size-5" />
               </span>
               <span className="flex flex-col">
@@ -113,30 +104,14 @@ export function DashboardHome({ kind }: { kind: DashboardKind }) {
         </div>
       )}
 
-      {kind === "admin" ? (
+      {kind === "admin" && (
         <>
           <AdminStatsCard />
           <WorkerApplicationsCard />
         </>
-      ) : (
-        <ModeSwitch user={user} side={kind} />
       )}
 
-      <Card>
-        <CardHeader>
-          <CardTitle>{t("accountTitle")}</CardTitle>
-        </CardHeader>
-        <CardContent>
-          <dl className="grid gap-3 sm:grid-cols-[10rem_1fr]">
-            {rows.map((row) => (
-              <div key={row.label} className="contents">
-                <dt className="text-sm text-muted-foreground">{row.label}</dt>
-                <dd className="font-medium break-all">{row.value}</dd>
-              </div>
-            ))}
-          </dl>
-        </CardContent>
-      </Card>
+      {kind !== "admin" && <ModeSwitch user={user} side={kind} />}
     </div>
   );
 }

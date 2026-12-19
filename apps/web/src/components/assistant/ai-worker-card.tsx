@@ -61,7 +61,7 @@ export function AiWorkerCard({
   return (
     <li className="flex flex-col gap-3 rounded-xl border bg-card p-4 shadow-xs">
       <div className="flex items-start gap-3">
-        <div className="relative size-14 shrink-0 overflow-hidden rounded-full border-2 border-brand-cyan/50">
+        <div className="relative size-14 shrink-0 overflow-hidden rounded-full border-2 border-brand-coral/50">
           <Image
             src={thumbnail(worker.profilePhoto.url, 120)}
             alt=""
@@ -89,7 +89,7 @@ export function AiWorkerCard({
 
       <div className="flex flex-wrap gap-1.5">
         {worker.categories.map((c) => (
-          <Badge key={c._id} className="bg-brand-navy text-brand-cyan">
+          <Badge key={c._id} className="bg-brand-indigo/10 text-brand-indigo">
             {categoryLabel(c, locale, worker.otherService)}
           </Badge>
         ))}
@@ -141,7 +141,7 @@ export function AiWorkerCard({
         <Button
           asChild
           size="sm"
-          className="bg-brand-navy text-white hover:bg-brand-navy/90"
+          className="bg-brand-indigo text-white shadow-sm shadow-brand-indigo/25 hover:bg-brand-indigo/90"
         >
           <Link href={requestLink(rec, search)}>
             <Send />

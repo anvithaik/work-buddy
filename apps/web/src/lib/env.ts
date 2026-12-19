@@ -35,3 +35,17 @@ if (!result.success) {
 }
 
 export const env = result.data;
+
+// The API address the BROWSER calls.
+// Development: the API runs on the same computer as the website, so we use the
+// address the page was opened with — "localhost" on the laptop, the laptop's
+// WiFi IP on a phone. A WiFi change (new IP) then needs no .env change.
+// Production: the .env value is used as it is.
+export function browserApiUrl(): string {
+  if (process.env.NODE_ENV !== "development" || typeof window === "undefined") {
+    return env.NEXT_PUBLIC_API_URL;
+  }
+  const url = new URL(env.NEXT_PUBLIC_API_URL);
+  url.hostname = window.location.hostname;
+  return url.origin;
+}

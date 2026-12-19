@@ -99,7 +99,7 @@ export function WorkerApplications() {
               <li key={app._id}>
                 <Link
                   href={`/admin/workers/${app._id}`}
-                  className="flex items-center gap-4 rounded-xl border bg-card p-4 shadow-xs transition-colors hover:border-brand-cyan"
+                  className="flex items-center gap-4 rounded-xl border bg-card p-4 shadow-xs transition-all hover:-translate-y-0.5 hover:border-brand-indigo/40 hover:shadow-md"
                 >
                   <div className="relative size-14 shrink-0 overflow-hidden rounded-full border">
                     <Image
@@ -126,7 +126,7 @@ export function WorkerApplications() {
                       ))}
                     </div>
                   </div>
-                  <span className="hidden items-center gap-1 text-sm text-brand-cyan-dark sm:flex">
+                  <span className="hidden items-center gap-1 text-sm text-brand-indigo sm:flex">
                     {t("review")}
                     <ChevronRight className="size-4" />
                   </span>

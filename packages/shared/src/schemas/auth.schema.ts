@@ -12,18 +12,29 @@ export const PASSWORD_MIN = 8;
 // There is NO role here: everyone starts as a customer. Becoming a worker is a
 // separate step from the dashboard ("Become a worker"). Admins are created only by
 // the server-side create-admin script. Unknown fields (like "role") are dropped by Zod.
+const nameSchema = z
+  .string()
+  .trim()
+  .min(NAME_MIN, `Name must be at least ${NAME_MIN} characters`)
+  .max(NAME_MAX, `Name must be at most ${NAME_MAX} characters`);
+const PHONE_MESSAGE = 'Enter a valid 10-digit Indian mobile number';
+
 export const syncUserSchema = z.object({
-  name: z
-    .string()
-    .trim()
-    .min(NAME_MIN, `Name must be at least ${NAME_MIN} characters`)
-    .max(NAME_MAX, `Name must be at most ${NAME_MAX} characters`),
-  phone: z
-    .string()
-    .trim()
-    .regex(INDIAN_MOBILE_REGEX, 'Enter a valid 10-digit Indian mobile number')
-    .optional(),
+  name: nameSchema,
+  phone: z.string().trim().regex(INDIAN_MOBILE_REGEX, PHONE_MESSAGE).optional(),
 });
 
 // TypeScript type generated from the schema — no need to write it twice.
 export type SyncUserInput = z.infer<typeof syncUserSchema>;
+
+// Body of PATCH /auth/me — the user edits their own profile ("My profile" page).
+// Only name and mobile: email comes from the login account, roles are never set here.
+// phone "" = remove the number.
+export const updateProfileSchema = z.object({
+  name: nameSchema,
+  phone: z
+    .string()
+    .trim()
+    .refine((v) => v === '' || INDIAN_MOBILE_REGEX.test(v), PHONE_MESSAGE),
+});
+export type UpdateProfileInput = z.infer<typeof updateProfileSchema>;

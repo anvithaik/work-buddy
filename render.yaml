@@ -1,0 +1,40 @@
+# Render Blueprint for the Work Buddy API (NestJS + Socket.IO).
+# Render → New → Blueprint → pick this repo. Secrets (sync: false) are typed in
+# the Render dashboard during setup — they are NEVER stored in git.
+services:
+  - type: web
+    name: workbuddy-api
+    runtime: node
+    plan: free
+    region: singapore # closest free region to Kerala
+    branch: main
+    # Monorepo: install every workspace (devDependencies too — Nest CLI and
+    # TypeScript are needed to build), build the shared package, then the API.
+    buildCommand: npm ci --include=dev && npm run build:shared && npm run build -w @workbuddy/api
+    startCommand: npm run start:prod -w @workbuddy/api
+    healthCheckPath: /health
+    autoDeployTrigger: commit
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: NODE_VERSION
+        value: "24"
+      # The Vercel website address, e.g. https://work-buddy.vercel.app (no "/" at the end)
+      - key: CORS_ORIGIN
+        sync: false
+      - key: MONGODB_URL
+        sync: false
+      - key: FIREBASE_PROJECT_ID
+        sync: false
+      - key: FIREBASE_CLIENT_EMAIL
+        sync: false
+      - key: FIREBASE_PRIVATE_KEY
+        sync: false
+      - key: CLOUDINARY_CLOUD_NAME
+        sync: false
+      - key: CLOUDINARY_API_KEY
+        sync: false
+      - key: CLOUDINARY_API_SECRET
+        sync: false
+      - key: GEMINI_API_KEY
+        sync: false

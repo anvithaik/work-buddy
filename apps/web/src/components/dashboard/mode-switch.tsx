@@ -39,10 +39,10 @@ export function ModeSwitch({
 
   const approved = user.roles.includes("worker");
   return (
-    <Card className="border-brand-cyan/60">
+    <Card className="border-brand-coral/60">
       <CardHeader>
         <CardTitle className="flex items-center gap-2">
-          <HardHat className="text-brand-cyan-dark" />
+          <HardHat className="text-brand-indigo" />
           {approved ? t("workerReadyTitle") : t("becomeWorkerTitle")}
         </CardTitle>
         <CardDescription>
@@ -52,7 +52,7 @@ export function ModeSwitch({
       <CardContent>
         <Button
           asChild
-          className="bg-brand-cyan text-brand-navy hover:bg-brand-cyan/85"
+          className="bg-brand-coral text-brand-ink hover:bg-brand-coral/85"
         >
           <Link href={approved ? "/worker" : "/become-worker"}>
             <ArrowLeftRight />

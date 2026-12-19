@@ -22,6 +22,18 @@ export function homePath(user: AppUser): string {
   return user.roles.includes("admin") ? "/admin" : "/dashboard";
 }
 
+// Where to go right after logging in. `next` = the page that sent the user to
+// /login (e.g. Call / Save on a worker card → come back to that page).
+// The admin has none of those customer features, so the admin always lands in
+// the admin panel — on the requested /admin page (or their profile), else on /admin.
+export function afterLoginPath(user: AppUser, next: string | null): string {
+  if (user.roles.includes("admin")) {
+    const adminPage = next === "/admin" || next?.startsWith("/admin/") || next === "/account";
+    return adminPage && next ? next : "/admin";
+  }
+  return next ?? homePath(user);
+}
+
 // Only allow redirects to our own pages ("/worker"), never to other sites ("//evil.com").
 export function safeNextPath(next: string | null): string | null {
   return next && next.startsWith("/") && !next.startsWith("//") ? next : null;

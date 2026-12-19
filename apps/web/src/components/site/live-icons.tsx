@@ -208,7 +208,7 @@ function NotificationBell() {
             <button
               type="button"
               onClick={() => void markAll()}
-              className="flex items-center gap-1 text-xs font-normal text-brand-cyan-dark hover:underline"
+              className="flex items-center gap-1 text-xs font-normal text-brand-indigo hover:underline"
             >
               <CheckCheck className="size-3.5" />
               {t("markAll")}
@@ -231,7 +231,7 @@ function NotificationBell() {
                 <span
                   className={cn(
                     "mt-1.5 size-2 shrink-0 rounded-full",
-                    n.read ? "bg-transparent" : "bg-brand-cyan",
+                    n.read ? "bg-transparent" : "bg-brand-coral",
                   )}
                 />
                 <span className="flex flex-col gap-0.5">

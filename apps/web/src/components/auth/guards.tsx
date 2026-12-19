@@ -7,7 +7,7 @@ import type { Role } from "@workbuddy/shared";
 import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
 import { Button } from "@/components/ui/button";
 import { useAuth } from "@/providers/auth-provider";
-import { homePath, safeNextPath, type AppUser } from "@/lib/types";
+import { afterLoginPath, homePath, safeNextPath, type AppUser } from "@/lib/types";
 import { PageLoader } from "./page-loader";
 
 // Where to send a logged-in user who opened a page they don't have the role for.
@@ -17,23 +17,26 @@ function redirectFor(user: AppUser, role: Role): string {
   return homePath(user);
 }
 
-// <RequireRole role="worker"> … </RequireRole>
-// Shows the page only to a logged-in user who HAS that role (an account can have
-// several: ["customer","worker"]); sends everyone else to the right place.
+// <RequireRole role="worker"> … </RequireRole>  (or role={["customer", "admin"]})
+// Shows the page only to a logged-in user who HAS that role — or any of the roles
+// in a list (an account can have several: ["customer","worker"]); sends everyone
+// else to the right place.
 // (The backend checks roles too — this is for a good UI.)
-export function RequireRole({ role, children }: { role: Role; children: ReactNode }) {
+export function RequireRole({ role, children }: { role: Role | Role[]; children: ReactNode }) {
   const { status, user, error, refresh } = useAuth();
   const router = useRouter();
   const pathname = usePathname();
   const t = useTranslations("common");
-  const allowed = status === "ready" && !!user && user.roles.includes(role);
+  const wanted = Array.isArray(role) ? role : [role];
+  const allowed = status === "ready" && !!user && wanted.some((r) => user.roles.includes(r));
+  const mainRole = wanted[0]; // a string, so the effect below doesn't re-run on every render
 
   useEffect(() => {
     if (status === "signed-out") router.replace(`/login?next=${encodeURIComponent(pathname)}`);
     else if (status === "unverified") router.replace("/verify-email");
     else if (status === "needs-profile") router.replace("/complete-profile");
-    else if (status === "ready" && user && !allowed) router.replace(redirectFor(user, role));
-  }, [status, user, role, allowed, router, pathname]);
+    else if (status === "ready" && user && !allowed) router.replace(redirectFor(user, mainRole));
+  }, [status, user, mainRole, allowed, router, pathname]);
 
   if (status === "error") {
     return (
@@ -61,7 +64,7 @@ export function GuestOnly({ children }: { children: ReactNode }) {
   const next = safeNextPath(useSearchParams().get("next"));
 
   useEffect(() => {
-    if (status === "ready" && user) router.replace(next ?? homePath(user));
+    if (status === "ready" && user) router.replace(afterLoginPath(user, next));
     else if (status === "unverified") router.replace("/verify-email");
     else if (status === "needs-profile") router.replace("/complete-profile");
   }, [status, user, next, router]);

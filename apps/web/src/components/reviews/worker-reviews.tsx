@@ -63,7 +63,7 @@ export function WorkerReviews({
     <Card id="reviews">
       <CardHeader>
         <CardTitle className="flex flex-wrap items-center gap-3">
-          <MessageSquareQuote className="text-brand-cyan-dark" />
+          <MessageSquareQuote className="text-brand-indigo" />
           {t("title")}
           <RatingStars avg={ratingAvg} count={ratingCount} />
         </CardTitle>

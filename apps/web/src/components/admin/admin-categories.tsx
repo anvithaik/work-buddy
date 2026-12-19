@@ -73,7 +73,7 @@ export function AdminCategories() {
         <h1 className="text-2xl font-semibold">{t("title")}</h1>
         {editing !== "new" && (
           <Button
-            className="bg-brand-navy text-white hover:bg-brand-navy/90"
+            className="bg-brand-indigo text-white shadow-sm shadow-brand-indigo/25 hover:bg-brand-indigo/90"
             onClick={() => setEditing("new")}
           >
             <Plus />
@@ -123,7 +123,7 @@ export function AdminCategories() {
                   !c.active && "opacity-60",
                 )}
               >
-                <span className="flex size-10 items-center justify-center rounded-lg bg-brand-navy text-brand-cyan">
+                <span className="flex size-10 items-center justify-center rounded-lg bg-brand-indigo/10 text-brand-indigo">
                   <CategoryIcon name={c.icon} className="size-5" />
                 </span>
                 <div className="flex min-w-0 flex-1 flex-col">
@@ -210,7 +210,7 @@ function CategoryForm({
   }
 
   return (
-    <Card className="border-brand-cyan/60">
+    <Card className="border-brand-coral/60">
       <CardHeader>
         <CardTitle>{category ? t("editTitle") : t("addTitle")}</CardTitle>
       </CardHeader>
@@ -256,8 +256,8 @@ function CategoryForm({
                 className={cn(
                   "flex size-10 items-center justify-center rounded-lg border transition-colors",
                   icon === name
-                    ? "border-brand-navy bg-brand-navy text-brand-cyan"
-                    : "hover:border-brand-cyan",
+                    ? "border-brand-indigo bg-brand-indigo text-white"
+                    : "hover:border-brand-indigo/40",
                 )}
               >
                 <CategoryIcon name={name} className="size-5" />
@@ -291,7 +291,7 @@ function CategoryForm({
 
         <div className="flex gap-2">
           <Button
-            className="bg-brand-navy text-white hover:bg-brand-navy/90"
+            className="bg-brand-indigo text-white shadow-sm shadow-brand-indigo/25 hover:bg-brand-indigo/90"
             disabled={busy}
             onClick={() => void save()}
           >

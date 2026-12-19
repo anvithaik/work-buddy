@@ -126,7 +126,7 @@ export function RequestDetail({
       {back}
 
       {/* Summary */}
-      <div className="flex flex-col gap-3 rounded-2xl bg-brand-navy p-6 text-white shadow-lg">
+      <div className="flex flex-col gap-3 rounded-2xl bg-linear-to-br from-brand-ink via-brand-ink-light to-brand-indigo p-6 text-white shadow-lg shadow-brand-indigo/20">
         <div className="flex flex-wrap items-center gap-3">
           <h1 className="text-xl font-semibold">
             {request.category
@@ -168,7 +168,7 @@ export function RequestDetail({
                   className="size-12 rounded-full object-cover"
                 />
               ) : (
-                <span className="flex size-12 items-center justify-center rounded-full bg-brand-navy text-lg font-semibold text-brand-cyan">
+                <span className="flex size-12 items-center justify-center rounded-full bg-brand-indigo/10 text-lg font-semibold text-brand-indigo">
                   {other.name.slice(0, 1).toUpperCase()}
                 </span>
               )}
@@ -177,7 +177,7 @@ export function RequestDetail({
                 {request.actor === "customer" && request.worker._id && (
                   <Link
                     href={`/workers/${request.worker._id}`}
-                    className="text-sm text-brand-cyan-dark underline"
+                    className="text-sm text-brand-indigo underline"
                   >
                     {t("viewProfile")}
                   </Link>
@@ -235,10 +235,10 @@ export function RequestDetail({
           <CardTitle>{t("timeline")}</CardTitle>
         </CardHeader>
         <CardContent>
-          <ol className="flex flex-col gap-4 border-l-2 border-brand-cyan/40 pl-5">
+          <ol className="flex flex-col gap-4 border-l-2 border-brand-coral/40 pl-5">
             {request.history.map((h, i) => (
               <li key={i} className="relative flex flex-col gap-0.5">
-                <span className="absolute top-1.5 -left-[1.6rem] size-3 rounded-full bg-brand-cyan" />
+                <span className="absolute top-1.5 -left-[1.6rem] size-3 rounded-full bg-brand-coral" />
                 <span className="flex flex-wrap items-center gap-2">
                   <RequestStatusBadge status={h.status} />
                   <span className="text-xs text-muted-foreground">
@@ -323,7 +323,7 @@ function RequestActions({
                 className={
                   danger
                     ? "text-destructive"
-                    : "bg-brand-navy text-white hover:bg-brand-navy/90"
+                    : "bg-brand-indigo text-white shadow-sm shadow-brand-indigo/25 hover:bg-brand-indigo/90"
                 }
                 onClick={() => {
                   if (action === "reject" || action === "cancel")

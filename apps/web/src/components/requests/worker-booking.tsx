@@ -55,10 +55,10 @@ export function WorkerBooking({ worker }: { worker: PublicWorker }) {
   const canRequest = !user?.roles.includes("admin");
 
   return (
-    <Card className="border-brand-cyan/60">
+    <Card className="border-brand-coral/60">
       <CardHeader>
         <CardTitle className="flex items-center gap-2">
-          <CalendarPlus className="text-brand-cyan-dark" />
+          <CalendarPlus className="text-brand-indigo" />
           {t("title")}
         </CardTitle>
       </CardHeader>
@@ -97,7 +97,7 @@ export function WorkerBooking({ worker }: { worker: PublicWorker }) {
                   {daySlots.map((s) => (
                     <span
                       key={s._id}
-                      className="rounded-full border border-brand-cyan/50 bg-brand-cyan/10 px-2.5 py-0.5"
+                      className="rounded-full border border-brand-coral/50 bg-brand-coral/10 px-2.5 py-0.5"
                     >
                       {formatTimeRange(s.startTime, s.endTime, locale)}
                     </span>
@@ -117,7 +117,7 @@ export function WorkerBooking({ worker }: { worker: PublicWorker }) {
             ) : (
               <Button
                 asChild
-                className="self-start bg-brand-navy text-white hover:bg-brand-navy/90"
+                className="self-start bg-brand-indigo text-white shadow-sm shadow-brand-indigo/25 hover:bg-brand-indigo/90"
               >
                 <Link href={`/workers/${worker._id}/request`}>
                   <CalendarPlus />

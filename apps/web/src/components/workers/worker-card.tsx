@@ -24,10 +24,10 @@ export function WorkerCard({ worker }: { worker: WorkerCardData }) {
     <div className="relative h-full">
       <Link
         href={`/workers/${worker._id}`}
-        className="group flex h-full flex-col gap-4 rounded-xl border bg-card p-5 shadow-xs transition-colors hover:border-brand-cyan"
+        className="group flex h-full flex-col gap-4 rounded-xl border bg-card p-5 shadow-xs transition-all hover:-translate-y-0.5 hover:border-brand-indigo/40 hover:shadow-md"
       >
         <div className="flex items-center gap-3 pr-20">
-          <div className="relative size-16 shrink-0 overflow-hidden rounded-full border-2 border-brand-cyan/50">
+          <div className="relative size-16 shrink-0 overflow-hidden rounded-full border-2 border-brand-coral/50">
             <Image
               src={thumbnail(worker.profilePhoto.url, 160)}
               alt=""
@@ -37,7 +37,7 @@ export function WorkerCard({ worker }: { worker: WorkerCardData }) {
             />
           </div>
           <div className="flex min-w-0 flex-col gap-1">
-            <span className="truncate font-semibold group-hover:text-brand-cyan-dark">
+            <span className="truncate font-semibold group-hover:text-brand-indigo">
               {worker.name}
             </span>
             <RatingStars avg={worker.ratingAvg} count={worker.ratingCount} />
@@ -47,7 +47,7 @@ export function WorkerCard({ worker }: { worker: WorkerCardData }) {
 
         <div className="flex flex-wrap gap-1.5">
           {worker.categories.map((c) => (
-            <Badge key={c._id} className="bg-brand-navy text-brand-cyan">
+            <Badge key={c._id} className="bg-brand-indigo/10 text-brand-indigo">
               {categoryLabel(c, locale, worker.otherService)}
             </Badge>
           ))}

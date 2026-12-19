@@ -11,9 +11,9 @@ import {
   Inbox,
   LayoutDashboard,
   LogOut,
+  UserRound,
 } from "lucide-react";
 import { toast } from "sonner";
-import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { Button } from "@/components/ui/button";
 import {
   DropdownMenu,
@@ -25,14 +25,7 @@ import {
 } from "@/components/ui/dropdown-menu";
 import { useAuth } from "@/providers/auth-provider";
 import { homePath, type AppUser } from "@/lib/types";
-
-function initials(name: string): string {
-  return name
-    .split(/\s+/)
-    .slice(0, 2)
-    .map((part) => part[0]?.toUpperCase() ?? "")
-    .join("");
-}
+import { UserAvatar } from "./user-avatar";
 
 // "Switch to Worker" / "Switch to Customer" in the menu (admins don't have this).
 function SwitchItem({
@@ -83,7 +76,7 @@ export function UserMenu() {
         <Button
           asChild
           size="sm"
-          className="bg-brand-cyan text-brand-navy hover:bg-brand-cyan/85"
+          className="bg-brand-coral text-brand-ink hover:bg-brand-coral/85"
         >
           <Link href="/register">{t("register")}</Link>
         </Button>
@@ -112,14 +105,7 @@ export function UserMenu() {
           className="rounded-full"
           aria-label={t("openMenu")}
         >
-          <Avatar>
-            {user.photoUrl && (
-              <AvatarImage src={user.photoUrl} alt={user.name} />
-            )}
-            <AvatarFallback className="bg-brand-navy text-brand-cyan">
-              {initials(user.name)}
-            </AvatarFallback>
-          </Avatar>
+          <UserAvatar user={user} />
         </Button>
       </DropdownMenuTrigger>
       <DropdownMenuContent align="end" className="w-56">
@@ -138,6 +124,12 @@ export function UserMenu() {
           <Link href={homePath(user)}>
             <LayoutDashboard />
             {t("dashboard")}
+          </Link>
+        </DropdownMenuItem>
+        <DropdownMenuItem asChild>
+          <Link href="/account">
+            <UserRound />
+            {t("myProfile")}
           </Link>
         </DropdownMenuItem>
         {/* Worker side: incoming requests + availability. Customer side: my requests + saved. */}

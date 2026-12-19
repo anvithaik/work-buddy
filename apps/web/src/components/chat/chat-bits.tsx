@@ -37,7 +37,7 @@ export function ChatAvatar({
     );
   return (
     <span
-      className="flex shrink-0 items-center justify-center rounded-full bg-brand-navy font-semibold text-brand-cyan"
+      className="flex shrink-0 items-center justify-center rounded-full bg-brand-indigo/10 font-semibold text-brand-indigo"
       style={{ width: size, height: size }}
     >
       {name.slice(0, 1).toUpperCase() || "?"}

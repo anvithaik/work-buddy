@@ -124,7 +124,7 @@ export function BecomeWorker() {
         <Card>
           <CardHeader>
             <CardTitle className="flex items-center gap-2 text-xl">
-              <HardHat className="text-brand-cyan-dark" />
+              <HardHat className="text-brand-indigo" />
               {t("title")}
             </CardTitle>
             <CardDescription>{t("body")}</CardDescription>
@@ -151,8 +151,8 @@ export function BecomeWorker() {
   return (
     <Shell>
       {application.verificationStatus === "pending" ? (
-        <Alert className="border-brand-cyan/60">
-          <Clock className="text-brand-cyan-dark" />
+        <Alert className="border-brand-coral/60">
+          <Clock className="text-brand-indigo" />
           <AlertTitle>{tStatus("pendingTitle")}</AlertTitle>
           <AlertDescription>
             <p>{tStatus("pendingBody")}</p>

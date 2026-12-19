@@ -78,7 +78,7 @@ export function AdminRequests() {
                     <span className="flex items-center gap-1.5 font-medium">
                       <CategoryIcon
                         name={r.categoryId.icon}
-                        className="size-4 text-brand-cyan-dark"
+                        className="size-4 text-brand-indigo"
                       />
                       {locale === "ml"
                         ? r.categoryId.name.ml

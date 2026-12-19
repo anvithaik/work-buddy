@@ -42,6 +42,15 @@ export interface AdminStats {
   pendingWorkers: number;
   requests: Record<RequestStatus, number>;
   openReports: number;
+  // Graphs: the last 30 days (Indian dates, oldest first, 0 on empty days)…
+  daily: { date: string; requests: number; users: number }[];
+  // …and approved workers per service category (most first).
+  workersByCategory: {
+    categoryId: string;
+    name: { en: string; ml: string };
+    icon: string;
+    n: number;
+  }[];
 }
 
 // GET /admin/users

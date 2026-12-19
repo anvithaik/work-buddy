@@ -49,12 +49,12 @@ export function HomeSearch() {
           placeholder={tHome("searchPlaceholder")}
           aria-label={tHome("searchPlaceholder")}
           maxLength={60}
-          className="h-11 border-0 pl-9 text-brand-navy shadow-none focus-visible:ring-0"
+          className="h-11 border-0 pl-9 text-brand-ink shadow-none focus-visible:ring-0"
         />
       </div>
       <Select value={district} onValueChange={setDistrict}>
         <SelectTrigger
-          className="h-11! w-full border-0 text-brand-navy shadow-none sm:w-52"
+          className="h-11! w-full border-0 text-brand-ink shadow-none sm:w-52 *:data-[slot=select-value]:flex-1"
           aria-label={t("district")}
         >
           <MapPin className="text-muted-foreground" />
@@ -71,7 +71,7 @@ export function HomeSearch() {
       </Select>
       <Button
         type="submit"
-        className="h-11 bg-brand-cyan px-6 text-brand-navy hover:bg-brand-cyan/85"
+        className="h-11 bg-brand-coral px-6 text-brand-ink hover:bg-brand-coral/85"
       >
         <Search />
         {t("searchButton")}

@@ -132,7 +132,7 @@ export function AvailabilityManager() {
   return (
     <div className="mx-auto flex w-full max-w-3xl flex-col gap-6 px-4 py-10">
       <h1 className="flex items-center gap-2 text-2xl font-semibold">
-        <CalendarClock className="text-brand-cyan-dark" />
+        <CalendarClock className="text-brand-indigo" />
         {t("title")}
       </h1>
 
@@ -158,7 +158,7 @@ export function AvailabilityManager() {
                 disabled={savingStatus}
                 onClick={() => data.status !== s && void changeStatus(s)}
                 className={cn(
-                  data.status === s && "border-brand-cyan bg-brand-cyan/15",
+                  data.status === s && "border-brand-indigo bg-brand-indigo/10",
                 )}
               >
                 <AvailabilityBadge status={s} />
@@ -211,7 +211,7 @@ export function AvailabilityManager() {
                             {slot.bookedRequestId && (
                               <Link
                                 href={`/worker/requests/${slot.bookedRequestId}`}
-                                className="text-brand-cyan-dark underline"
+                                className="text-brand-indigo underline"
                               >
                                 {t("viewRequest")}
                               </Link>
@@ -333,7 +333,7 @@ function AddSlotForm({ onAdded }: { onAdded: (slot: Slot) => void }) {
             <Button
               type="submit"
               disabled={saving}
-              className="bg-brand-navy text-white hover:bg-brand-navy/90"
+              className="bg-brand-indigo text-white shadow-sm shadow-brand-indigo/25 hover:bg-brand-indigo/90"
             >
               <Plus />
               {t("add")}

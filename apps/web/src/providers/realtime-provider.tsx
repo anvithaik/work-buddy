@@ -9,7 +9,7 @@ import {
   type ReactNode,
 } from "react";
 import { io, type Socket } from "socket.io-client";
-import { env } from "@/lib/env";
+import { browserApiUrl } from "@/lib/env";
 import { auth } from "@/lib/firebase";
 import { useAuth } from "./auth-provider";
 
@@ -24,7 +24,7 @@ export function RealtimeProvider({ children }: { children: ReactNode }) {
 
   useEffect(() => {
     if (!userId) return;
-    const s = io(env.NEXT_PUBLIC_API_URL, {
+    const s = io(browserApiUrl(), {
       // Called on every (re)connect → always a fresh Firebase token (they expire after 1 hour).
       auth: (send) => {
         const current = auth.currentUser;

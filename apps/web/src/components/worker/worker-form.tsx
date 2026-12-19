@@ -260,7 +260,7 @@ export function WorkerForm({
                       return (
                         <label
                           key={category._id}
-                          className={`flex items-center gap-2 rounded-lg border p-3 text-sm ${checked ? "border-brand-cyan bg-brand-cyan/10" : ""} ${full ? "opacity-50" : "cursor-pointer"}`}
+                          className={`flex items-center gap-2 rounded-lg border p-3 text-sm ${checked ? "border-brand-indigo bg-brand-indigo/10" : ""} ${full ? "opacity-50" : "cursor-pointer"}`}
                         >
                           <Checkbox
                             checked={checked}

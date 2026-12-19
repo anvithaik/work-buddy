@@ -28,7 +28,7 @@ export async function TopWorkers() {
     >
       <div className="flex flex-wrap items-end justify-between gap-4">
         <div className="flex flex-col gap-2">
-          <h2 className="text-3xl font-semibold text-brand-navy dark:text-white">
+          <h2 className="text-3xl font-semibold text-brand-ink dark:text-white">
             {t("topWorkers")}
           </h2>
           <p className="text-muted-foreground">{t("topWorkersHint")}</p>

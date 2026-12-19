@@ -65,7 +65,7 @@ export function StarInput({
           disabled={disabled}
           onMouseEnter={() => setHover(n)}
           onClick={() => onChange(n)}
-          className="rounded p-0.5 focus-visible:ring-2 focus-visible:ring-brand-cyan focus-visible:outline-none"
+          className="rounded p-0.5 focus-visible:ring-2 focus-visible:ring-brand-coral focus-visible:outline-none"
         >
           <Star
             className={cn(

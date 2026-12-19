@@ -14,10 +14,13 @@ export function AuthCard({
   footer?: ReactNode;
 }) {
   return (
-    <div className="flex flex-1 items-center justify-center px-4 py-10">
-      <Card className="w-full max-w-md border-t-4 border-t-brand-cyan shadow-lg">
+    <div className="relative flex flex-1 items-center justify-center overflow-hidden px-4 py-12">
+      {/* soft indigo + coral glows behind the card */}
+      <div className="pointer-events-none absolute -top-32 -left-32 size-96 rounded-full bg-brand-indigo/15 blur-3xl" />
+      <div className="pointer-events-none absolute -right-32 -bottom-32 size-96 rounded-full bg-brand-coral/20 blur-3xl" />
+      <Card className="relative w-full max-w-md rounded-2xl border-t-4 border-t-brand-indigo shadow-xl shadow-brand-indigo/10">
         <CardHeader className="text-center">
-          <CardTitle className="text-2xl font-semibold">{title}</CardTitle>
+          <CardTitle className="text-2xl font-bold tracking-tight">{title}</CardTitle>
           {description && <CardDescription>{description}</CardDescription>}
         </CardHeader>
         <CardContent>{children}</CardContent>

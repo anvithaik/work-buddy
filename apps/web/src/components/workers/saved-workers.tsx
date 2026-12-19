@@ -70,7 +70,7 @@ export function SavedWorkers() {
           <p className="text-sm text-muted-foreground">{t("emptyHint")}</p>
           <Button
             asChild
-            className="bg-brand-navy text-white hover:bg-brand-navy/90"
+            className="bg-brand-indigo text-white shadow-sm shadow-brand-indigo/25 hover:bg-brand-indigo/90"
           >
             <Link href="/workers">
               <Search />
