@@ -7,7 +7,7 @@ import type { Role } from "@workbuddy/shared";
 import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
 import { Button } from "@/components/ui/button";
 import { useAuth } from "@/providers/auth-provider";
-import { homePath, safeNextPath, type AppUser } from "@/lib/types";
+import { afterLoginPath, homePath, safeNextPath, type AppUser } from "@/lib/types";
 import { PageLoader } from "./page-loader";
 
 // Where to send a logged-in user who opened a page they don't have the role for.
@@ -61,7 +61,7 @@ export function GuestOnly({ children }: { children: ReactNode }) {
   const next = safeNextPath(useSearchParams().get("next"));
 
   useEffect(() => {
-    if (status === "ready" && user) router.replace(next ?? homePath(user));
+    if (status === "ready" && user) router.replace(afterLoginPath(user, next));
     else if (status === "unverified") router.replace("/verify-email");
     else if (status === "needs-profile") router.replace("/complete-profile");
   }, [status, user, next, router]);
