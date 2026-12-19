@@ -5,6 +5,7 @@ import { AppModule } from './app.module.js';
 import { AllExceptionsFilter } from './common/filters/all-exceptions.filter.js';
 import type { Env } from './config/env.schema.js';
 import { SocketIoAdapter } from './realtime/socket-io.adapter.js';
+import { parseCorsOrigins } from './config/cors-origins.js';
 
 // A home-network address (10.x.x.x, 172.16–31.x.x, 192.168.x.x) on the website's port 3000.
 const DEV_LAN_ORIGIN = /^http:\/\/(10\.\d{1,3}|172\.(1[6-9]|2\d|3[01])|192\.168)\.\d{1,3}\.\d{1,3}:3000$/;
@@ -15,10 +16,9 @@ async function bootstrap() {
   const config = app.get<ConfigService<Env, true>>(ConfigService);
 
   // CORS: allow our Next.js frontend (a different address) to call this API.
-  const origins: (string | RegExp)[] = config
-    .get('CORS_ORIGIN', { infer: true })
-    .split(',')
-    .map((o) => o.trim());
+  const origins: (string | RegExp)[] = parseCorsOrigins(config.get('CORS_ORIGIN', { infer: true }));
+  // Not secret: printed so a wrong value is easy to spot in the hosting logs.
+  Logger.log(`Allowed websites (CORS): ${origins.join(', ')}`, 'Bootstrap');
   // Development only: also allow the website opened by the laptop's WiFi IP
   // (testing on a phone), whatever that IP is after a WiFi change.
   if (config.get('NODE_ENV', { infer: true }) === 'development') {
