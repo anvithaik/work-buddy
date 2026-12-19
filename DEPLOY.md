@@ -1,5 +1,7 @@
 # Deploying Work Buddy
 
+**Live now:** website https://work-buddyy.vercel.app · API https://workbuddy-api-vjss.onrender.com (`/health`)
+
 | Part | Where | Why |
 |---|---|---|
 | Website (`apps/web`, Next.js) | **Vercel** (free) | made for Next.js |
@@ -22,13 +24,13 @@ Render's free servers have no fixed IP. The database password still protects it.
 ## 2. Render (API)
 1. render.com → sign up with GitHub.
 2. **New → Blueprint** → pick the `work-buddy` repository. Render reads `render.yaml`.
-3. Fill the secret values from `apps/api/.env` (copy each value exactly; `FIREBASE_PRIVATE_KEY` as one line with the `\n` inside, like in `.env`).
+3. Fill the secret values from `apps/api/.env`. Copy only what is **inside** the `"…"` quotes: dashboards keep quotes as part of the value (the API now strips them, but keep the values clean).
    - `CORS_ORIGIN`: for now `https://example.com` — changed in step 4.
    - Do **not** add `DNS_SERVERS` (Windows-only workaround).
 4. Deploy. When it is live, open `https://<your-api>.onrender.com/health` → `{"status":"ok","database":"connected",…}`.
 
 ## 3. Vercel (website)
-1. vercel.com → sign up with GitHub → **Add New → Project** → import `work-buddy`.
+1. vercel.com → sign up with GitHub → **Add New → Project** → import `work-buddy`. Vercel finds two apps: choose **Import single project** next to **web** (not `api`, not "Services").
 2. **Root Directory: `apps/web`** (framework: Next.js, found automatically; the build command comes from `apps/web/vercel.json`).
 3. Environment variables — every `NEXT_PUBLIC_…` from `apps/web/.env.local`, except:
    - `NEXT_PUBLIC_API_URL` = the Render address, e.g. `https://workbuddy-api.onrender.com` (no `/` at the end).
@@ -43,6 +45,14 @@ Render's free servers have no fixed IP. The database password still protects it.
 - Register + verify email, log in with Google, log in as admin → `/admin` with graphs.
 - Two browsers: send a chat message → it arrives live (Socket.IO); send a request → bell notification.
 - AI Assistant answers (Gemini key on Render).
+
+## If something fails
+| You see | Cause | Fix |
+|---|---|---|
+| Render log: `Failed to parse private key` | `FIREBASE_PRIVATE_KEY` pasted with its quotes | remove the quotes (the API also cleans it since `phase-9-deploy-fix`) |
+| Vercel build: `NEXT_PUBLIC_API_URL must be a URL` | variable missing on Vercel | add it, then **Redeploy** |
+| Website: "Cannot reach the server" | `CORS_ORIGIN` on Render is not exactly the website address | set it to the address in the browser bar (`https://…`, no `/`), Save **and deploy**; the Render log line `Allowed websites (CORS): …` shows the value in use |
+| Google login: `auth/unauthorized-domain` | Vercel domain not in Firebase | Firebase → Authentication → Settings → Authorized domains |
 
 ## Later updates
 Merge to `main` → Render and Vercel deploy again by themselves.

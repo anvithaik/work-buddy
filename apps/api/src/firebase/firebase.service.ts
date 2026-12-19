@@ -3,6 +3,7 @@ import { ConfigService } from '@nestjs/config';
 import { App, cert, getApps, initializeApp } from 'firebase-admin/app';
 import { Auth, DecodedIdToken, getAuth } from 'firebase-admin/auth';
 import type { Env } from '../config/env.schema.js';
+import { normalizePrivateKey } from './private-key.js';
 
 // Wraps the Firebase Admin SDK. The backend uses it to CHECK login tokens
 // that the browser got from Firebase — it never sees user passwords.
@@ -19,8 +20,8 @@ export class FirebaseService {
         credential: cert({
           projectId: config.get('FIREBASE_PROJECT_ID', { infer: true }),
           clientEmail: config.get('FIREBASE_CLIENT_EMAIL', { infer: true }),
-          // In .env the key's line breaks are written as "\n" — turn them back into real newlines.
-          privateKey: config.get('FIREBASE_PRIVATE_KEY', { infer: true }).replace(/\\n/g, '\n'),
+          // Clean up however the key was pasted (quotes, "\n" as text, …).
+          privateKey: normalizePrivateKey(config.get('FIREBASE_PRIVATE_KEY', { infer: true })),
         }),
       });
     this.logger.log('Firebase Admin initialised ✅');
