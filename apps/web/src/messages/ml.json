@@ -26,7 +26,8 @@
     "availability": "ലഭ്യത",
     "aiAssistant": "AI സഹായി",
     "menu": "മെനു",
-    "backToSite": "വെബ്സൈറ്റിലേക്ക് മടങ്ങുക"
+    "backToSite": "വെബ്സൈറ്റിലേക്ക് മടങ്ങുക",
+    "myProfile": "എന്റെ പ്രൊഫൈൽ"
   },
   "home": {
     "badge": "കേരളത്തിന്റെ പ്രാദേശിക സേവന ശൃംഖല",
@@ -697,6 +698,14 @@
     "previous": "മുമ്പത്തെ",
     "next": "അടുത്തത്",
     "pageOf": "പേജ് {page} · ആകെ {total}"
+  },
+  "account": {
+    "title": "എന്റെ പ്രൊഫൈൽ",
+    "name": "പേര്",
+    "email": "ഇമെയിൽ",
+    "phone": "മൊബൈൽ",
+    "notProvided": "നൽകിയിട്ടില്ല",
+    "memberSince": "അംഗമായത്"
   },
   "adminStats": {
     "title": "പ്ലാറ്റ്‌ഫോം ഒറ്റനോട്ടത്തിൽ",

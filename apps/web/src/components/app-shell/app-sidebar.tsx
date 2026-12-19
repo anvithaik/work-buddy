@@ -7,6 +7,7 @@ import { useTranslations } from "next-intl";
 import {
   ArrowLeftRight,
   Bot,
+  ChevronRight,
   CalendarClock,
   ClipboardCheck,
   ClipboardList,
@@ -158,22 +159,24 @@ export function SidebarContent({ onNavigate }: { onNavigate?: () => void }) {
       </div>
 
       <div className="mt-auto flex flex-col gap-2">
-        {/* Your account: who is logged in (was a big card on the dashboard) */}
+        {/* Profile: who is logged in → click for the full profile (/account) */}
         {user && (
-          <section
-            aria-label={tDash("accountTitle")}
-            className="flex items-center gap-3 rounded-xl border border-sidebar-border bg-card p-3"
+          <Link
+            href="/account"
+            onClick={onNavigate}
+            aria-current={pathname === "/account" ? "page" : undefined}
+            className={cn(
+              "group flex items-center gap-3 rounded-xl border border-sidebar-border bg-card p-3 transition-colors hover:border-brand-indigo/40",
+              pathname === "/account" && "border-brand-indigo ring-2 ring-brand-indigo/20",
+            )}
           >
             <UserAvatar user={user} className="size-9" />
-            <div className="flex min-w-0 flex-1 flex-col text-xs text-muted-foreground">
+            <span className="flex min-w-0 flex-1 flex-col text-xs text-muted-foreground">
               <span className="truncate text-sm font-medium text-sidebar-foreground">{user.name}</span>
               <span className="truncate">{user.roles.map((r) => tDash(`roles.${r}`)).join(" · ")}</span>
-              <span className="truncate" title={user.email}>
-                {user.email}
-              </span>
-              {user.phone && <span className="truncate">{user.phone}</span>}
-            </div>
-          </section>
+            </span>
+            <ChevronRight className="size-4 shrink-0 text-muted-foreground transition-transform group-hover:translate-x-0.5" />
+          </Link>
         )}
         {user && side !== "admin" && (
           <Link

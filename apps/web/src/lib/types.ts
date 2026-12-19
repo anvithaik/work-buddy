@@ -25,10 +25,11 @@ export function homePath(user: AppUser): string {
 // Where to go right after logging in. `next` = the page that sent the user to
 // /login (e.g. Call / Save on a worker card → come back to that page).
 // The admin has none of those customer features, so the admin always lands in
-// the admin panel — on the requested /admin page, else on /admin itself.
+// the admin panel — on the requested /admin page (or their profile), else on /admin.
 export function afterLoginPath(user: AppUser, next: string | null): string {
   if (user.roles.includes("admin")) {
-    return next === "/admin" || next?.startsWith("/admin/") ? next : "/admin";
+    const adminPage = next === "/admin" || next?.startsWith("/admin/") || next === "/account";
+    return adminPage && next ? next : "/admin";
   }
   return next ?? homePath(user);
 }

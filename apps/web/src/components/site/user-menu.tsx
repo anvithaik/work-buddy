@@ -11,6 +11,7 @@ import {
   Inbox,
   LayoutDashboard,
   LogOut,
+  UserRound,
 } from "lucide-react";
 import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
@@ -123,6 +124,12 @@ export function UserMenu() {
           <Link href={homePath(user)}>
             <LayoutDashboard />
             {t("dashboard")}
+          </Link>
+        </DropdownMenuItem>
+        <DropdownMenuItem asChild>
+          <Link href="/account">
+            <UserRound />
+            {t("myProfile")}
           </Link>
         </DropdownMenuItem>
         {/* Worker side: incoming requests + availability. Customer side: my requests + saved. */}

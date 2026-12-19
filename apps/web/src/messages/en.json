@@ -26,7 +26,8 @@
     "availability": "Availability",
     "aiAssistant": "AI Assistant",
     "menu": "Menu",
-    "backToSite": "Back to website"
+    "backToSite": "Back to website",
+    "myProfile": "My profile"
   },
   "home": {
     "badge": "Kerala's local service network",
@@ -697,6 +698,14 @@
     "previous": "Previous",
     "next": "Next",
     "pageOf": "Page {page} · {total} in total"
+  },
+  "account": {
+    "title": "My profile",
+    "name": "Name",
+    "email": "Email",
+    "phone": "Mobile",
+    "notProvided": "Not provided",
+    "memberSince": "Member since"
   },
   "adminStats": {
     "title": "Platform at a glance",
