@@ -1,6 +1,6 @@
 import axios, { AxiosError } from "axios";
 import { auth } from "./firebase";
-import { env } from "./env";
+import { browserApiUrl, env } from "./env";
 
 // One Axios instance for every call to our NestJS backend.
 export const api = axios.create({
@@ -13,6 +13,7 @@ export const api = axios.create({
 // FirebaseAuthGuard knows who is calling. getIdToken() refreshes it automatically
 // when it is about to expire (tokens live for 1 hour).
 api.interceptors.request.use(async (config) => {
+  config.baseURL = browserApiUrl(); // development: same address as the page (see env.ts)
   const user = auth.currentUser;
   if (user) {
     const token = await user.getIdToken();
