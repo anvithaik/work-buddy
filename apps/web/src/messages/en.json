@@ -705,7 +705,13 @@
     "email": "Email",
     "phone": "Mobile",
     "notProvided": "Not provided",
-    "memberSince": "Member since"
+    "memberSince": "Member since",
+    "edit": "Edit profile",
+    "save": "Save",
+    "saved": "Profile saved.",
+    "saveError": "Could not save your profile. Please try again.",
+    "phoneHint": "Optional. 10-digit mobile number. Leave empty to remove it.",
+    "emailFixed": "Email ({email}) is your login and can't be changed here."
   },
   "adminStats": {
     "title": "Platform at a glance",

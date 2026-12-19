@@ -1,5 +1,5 @@
-import { Body, Controller, Get, Post } from '@nestjs/common';
-import { syncUserSchema, type SyncUserInput } from '@workbuddy/shared';
+import { Body, Controller, Get, Patch, Post } from '@nestjs/common';
+import { syncUserSchema, updateProfileSchema, type SyncUserInput, type UpdateProfileInput } from '@workbuddy/shared';
 import type { DecodedIdToken } from 'firebase-admin/auth';
 import type { UserDocument } from '../users/schemas/user.schema.js';
 import { AllowUnregistered, CurrentUser, FirebaseUser } from './auth.decorators.js';
@@ -26,5 +26,15 @@ export class AuthController {
   @Get('me')
   me(@CurrentUser() user: UserDocument) {
     return user;
+  }
+
+  // PATCH /auth/me — the user changes their own name / mobile ("My profile" page).
+  // Always the logged-in user's own account: there is no id in the URL to change.
+  @Patch('me')
+  updateMe(
+    @CurrentUser() user: UserDocument,
+    @Body({ schema: updateProfileSchema }) body: UpdateProfileInput,
+  ) {
+    return this.authService.updateProfile(user, body);
   }
 }

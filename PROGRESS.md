@@ -153,4 +153,6 @@ Your decisions: finish the UI redesign in this phase (Gemini fix push later)
   - [ ] Logged-in pages (dashboard, worker, admin, messages, assistant) — you check on the phone
 - [x] Login: the admin always lands in the admin panel (a `?next=` from a public page no longer sends the admin to Home); Home button says "Open admin panel" for the admin
 - [x] Admin graphs (your request): requests per day + new users per day (last 30 days, Indian dates, hover/tap tooltip), requests by status, approved workers per service — from `GET /admin/stats` (`daily`, `workersByCategory`), hand-made bars (no chart library) · API tests 98/98 ✅ · EN/ML keys 683 = 683 ✅
+- [x] "Your account" moved from the dashboard to the sidebar → click = `/account` "My profile" (every logged-in user): photo/initials, name, type, email, mobile, member since; "My profile" in the account menu
+- [x] Edit profile (your request): name + mobile → `PATCH /auth/me` (own account only; email/roles can't change; empty mobile removes it; worker contact phone + request phones untouched) · 5 new tests · API tests 103/103 ✅ · EN/ML keys 691 = 691 ✅
 - [ ] Step 3: deploy (hosting choice still to decide)

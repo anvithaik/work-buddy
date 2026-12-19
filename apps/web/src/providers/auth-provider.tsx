@@ -42,6 +42,7 @@ interface AuthState {
 interface AuthContextValue extends AuthState {
   refresh: () => Promise<void>;
   completeProfile: (input: SyncUserInput) => Promise<void>;
+  updateUser: (user: AppUser) => void;
   logout: () => Promise<void>;
 }
 
@@ -157,14 +158,20 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     setState({ status: "ready", firebaseUser: fbUser, user, error: null });
   }, []);
 
+  // After "My profile" is saved: show the saved account everywhere (sidebar, menu)
+  // straight away — no reload, so no loading spinner.
+  const updateUser = useCallback((user: AppUser) => {
+    setState((s) => (s.status === "ready" ? { ...s, user } : s));
+  }, []);
+
   const logout = useCallback(async () => {
     clearPendingRegistration();
     await signOut(auth);
   }, []);
 
   const value = useMemo(
-    () => ({ ...state, refresh, completeProfile, logout }),
-    [state, refresh, completeProfile, logout],
+    () => ({ ...state, refresh, completeProfile, updateUser, logout }),
+    [state, refresh, completeProfile, updateUser, logout],
   );
 
   return <AuthContext value={value}>{children}</AuthContext>;
