@@ -16,7 +16,6 @@ import {
   Users,
 } from "lucide-react";
 import { Alert, AlertDescription } from "@/components/ui/alert";
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { useAuth } from "@/providers/auth-provider";
 import { AdminStatsCard } from "@/components/admin/admin-stats";
 import { WorkerApplicationsCard } from "@/components/admin/worker-applications-card";
@@ -46,8 +45,8 @@ const quickLinks = {
   ],
 } as const;
 
-// First version of every dashboard: a welcome + Switch to Worker/Customer + account details.
-// Real dashboard features arrive in later phases.
+// Every dashboard: a welcome, shortcuts, admin numbers/graphs or Switch to Worker/Customer.
+// The account details (name, email, phone, type) are in the sidebar.
 export function DashboardHome({ kind }: { kind: DashboardKind }) {
   const t = useTranslations("dashboard");
   const tAuth = useTranslations("auth");
@@ -59,15 +58,6 @@ export function DashboardHome({ kind }: { kind: DashboardKind }) {
     worker: t("workerIntro"),
     admin: t("adminIntro"),
   }[kind];
-  const rows = [
-    { label: t("name"), value: user.name },
-    { label: t("email"), value: user.email },
-    { label: t("phone"), value: user.phone ?? t("notProvided") },
-    {
-      label: t("role"),
-      value: user.roles.map((r) => t(`roles.${r}`)).join(" · "),
-    },
-  ];
 
   return (
     <div className="mx-auto flex w-full max-w-5xl flex-col gap-6 px-4 py-8 sm:px-6">
@@ -121,30 +111,7 @@ export function DashboardHome({ kind }: { kind: DashboardKind }) {
         </>
       )}
 
-      {/* Switch card + account details side by side on wide screens */}
-      <div
-        className={
-          kind === "admin" ? "" : "grid items-start gap-6 lg:grid-cols-2"
-        }
-      >
-        {kind !== "admin" && <ModeSwitch user={user} side={kind} />}
-
-        <Card>
-          <CardHeader>
-            <CardTitle>{t("accountTitle")}</CardTitle>
-          </CardHeader>
-          <CardContent>
-            <dl className="grid gap-3 sm:grid-cols-[10rem_1fr]">
-              {rows.map((row) => (
-                <div key={row.label} className="contents">
-                  <dt className="text-sm text-muted-foreground">{row.label}</dt>
-                  <dd className="font-medium break-all">{row.value}</dd>
-                </div>
-              ))}
-            </dl>
-          </CardContent>
-        </Card>
-      </div>
+      {kind !== "admin" && <ModeSwitch user={user} side={kind} />}
     </div>
   );
 }

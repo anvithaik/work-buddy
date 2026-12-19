@@ -217,11 +217,6 @@
       "admin": "Administrator"
     },
     "accountTitle": "Your account",
-    "name": "Name",
-    "email": "Email",
-    "phone": "Mobile",
-    "role": "Account type",
-    "notProvided": "Not provided",
     "workerIntro": "Your worker profile, availability and service requests will be managed here. Customers can see your profile only after an admin approves it.",
     "adminIntro": "Manage worker applications, users, reports, categories and requests from here.",
     "switchToWorker": "Switch to Worker",

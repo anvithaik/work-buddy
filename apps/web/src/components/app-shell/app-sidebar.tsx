@@ -22,6 +22,7 @@ import {
   type LucideIcon,
 } from "lucide-react";
 import { Logo } from "@/components/site/logo";
+import { UserAvatar } from "@/components/site/user-avatar";
 import { cn } from "@/lib/utils";
 import { useAuth } from "@/providers/auth-provider";
 import type { AppUser } from "@/lib/types";
@@ -122,7 +123,7 @@ export function SidebarContent({ onNavigate }: { onNavigate?: () => void }) {
         : "/become-worker";
 
   return (
-    <div className="flex h-full flex-col gap-6 p-4">
+    <div className="flex h-full flex-col gap-6 overflow-y-auto p-4">
       <div className="px-2 pt-1">
         <Logo />
       </div>
@@ -157,6 +158,23 @@ export function SidebarContent({ onNavigate }: { onNavigate?: () => void }) {
       </div>
 
       <div className="mt-auto flex flex-col gap-2">
+        {/* Your account: who is logged in (was a big card on the dashboard) */}
+        {user && (
+          <section
+            aria-label={tDash("accountTitle")}
+            className="flex items-center gap-3 rounded-xl border border-sidebar-border bg-card p-3"
+          >
+            <UserAvatar user={user} className="size-9" />
+            <div className="flex min-w-0 flex-1 flex-col text-xs text-muted-foreground">
+              <span className="truncate text-sm font-medium text-sidebar-foreground">{user.name}</span>
+              <span className="truncate">{user.roles.map((r) => tDash(`roles.${r}`)).join(" · ")}</span>
+              <span className="truncate" title={user.email}>
+                {user.email}
+              </span>
+              {user.phone && <span className="truncate">{user.phone}</span>}
+            </div>
+          </section>
+        )}
         {user && side !== "admin" && (
           <Link
             href={switchHref}

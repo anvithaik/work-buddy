@@ -13,7 +13,6 @@ import {
   LogOut,
 } from "lucide-react";
 import { toast } from "sonner";
-import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { Button } from "@/components/ui/button";
 import {
   DropdownMenu,
@@ -25,14 +24,7 @@ import {
 } from "@/components/ui/dropdown-menu";
 import { useAuth } from "@/providers/auth-provider";
 import { homePath, type AppUser } from "@/lib/types";
-
-function initials(name: string): string {
-  return name
-    .split(/\s+/)
-    .slice(0, 2)
-    .map((part) => part[0]?.toUpperCase() ?? "")
-    .join("");
-}
+import { UserAvatar } from "./user-avatar";
 
 // "Switch to Worker" / "Switch to Customer" in the menu (admins don't have this).
 function SwitchItem({
@@ -112,14 +104,7 @@ export function UserMenu() {
           className="rounded-full"
           aria-label={t("openMenu")}
         >
-          <Avatar>
-            {user.photoUrl && (
-              <AvatarImage src={user.photoUrl} alt={user.name} />
-            )}
-            <AvatarFallback className="bg-brand-indigo/10 text-brand-indigo">
-              {initials(user.name)}
-            </AvatarFallback>
-          </Avatar>
+          <UserAvatar user={user} />
         </Button>
       </DropdownMenuTrigger>
       <DropdownMenuContent align="end" className="w-56">
