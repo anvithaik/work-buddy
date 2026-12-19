@@ -151,4 +151,6 @@ Your decisions: finish the UI redesign in this phase (Gemini fix push later)
   - [x] Home search: "All districts" left-aligned; ML "report this worker" uses തൊഴിലാളി
   - [x] Checked with Chrome screenshots: Home, Find workers, Services, Login, Register, Worker profile, 404 at 360 / 768 / 1280 px, EN + ML → no sideways scroll
   - [ ] Logged-in pages (dashboard, worker, admin, messages, assistant) — you check on the phone
+- [x] Login: the admin always lands in the admin panel (a `?next=` from a public page no longer sends the admin to Home); Home button says "Open admin panel" for the admin
+- [x] Admin graphs (your request): requests per day + new users per day (last 30 days, Indian dates, hover/tap tooltip), requests by status, approved workers per service — from `GET /admin/stats` (`daily`, `workersByCategory`), hand-made bars (no chart library) · API tests 98/98 ✅ · EN/ML keys 683 = 683 ✅
 - [ ] Step 3: deploy (hosting choice still to decide)

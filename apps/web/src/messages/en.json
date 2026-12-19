@@ -711,7 +711,18 @@
     "openReports": "Open reports",
     "suspended": "Suspended accounts",
     "requestsByStatus": "Service requests by status",
-    "loadError": "Could not load the numbers."
+    "loadError": "Could not load the numbers.",
+    "requestsPerDay": "Service requests per day",
+    "usersPerDay": "New users per day",
+    "last30": "Last 30 days",
+    "inPeriod": "in 30 days",
+    "today": "Today",
+    "date": "Date",
+    "count": "Count",
+    "requestsTooltip": "{count, plural, one {# request} other {# requests}}",
+    "usersTooltip": "{count, plural, one {# new user} other {# new users}}",
+    "workersByCategory": "Approved workers by service",
+    "noWorkersYet": "No approved workers yet."
   },
   "adminUsers": {
     "title": "Users",

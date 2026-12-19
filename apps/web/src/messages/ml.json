@@ -711,7 +711,18 @@
     "openReports": "തുറന്ന reports",
     "suspended": "Suspend ചെയ്ത accounts",
     "requestsByStatus": "Status അനുസരിച്ച് സേവന അഭ്യർത്ഥനകൾ",
-    "loadError": "കണക്കുകൾ ലോഡ് ചെയ്യാൻ കഴിഞ്ഞില്ല."
+    "loadError": "കണക്കുകൾ ലോഡ് ചെയ്യാൻ കഴിഞ്ഞില്ല.",
+    "requestsPerDay": "ഓരോ ദിവസത്തെയും സേവന അഭ്യർത്ഥനകൾ",
+    "usersPerDay": "ഓരോ ദിവസവും പുതിയ ഉപയോക്താക്കൾ",
+    "last30": "കഴിഞ്ഞ 30 ദിവസം",
+    "inPeriod": "30 ദിവസത്തിൽ",
+    "today": "ഇന്ന്",
+    "date": "തീയതി",
+    "count": "എണ്ണം",
+    "requestsTooltip": "{count} അഭ്യർത്ഥനകൾ",
+    "usersTooltip": "{count} പുതിയ ഉപയോക്താക്കൾ",
+    "workersByCategory": "സേവനം തിരിച്ച് അംഗീകൃത തൊഴിലാളികൾ",
+    "noWorkersYet": "ഇതുവരെ അംഗീകൃത തൊഴിലാളികളില്ല."
   },
   "adminUsers": {
     "title": "Users",

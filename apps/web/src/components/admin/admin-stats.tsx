@@ -1,18 +1,21 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { useTranslations } from "next-intl";
+import { useLocale, useTranslations } from "next-intl";
 import { BarChart3, Loader2 } from "lucide-react";
 import { REQUEST_STATUSES } from "@workbuddy/shared";
+import { CategoryIcon } from "@/components/category-icon";
 import { RequestStatusBadge } from "@/components/requests/request-bits";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { api } from "@/lib/api";
 import type { AdminStats } from "@/lib/review-types";
 import { cn } from "@/lib/utils";
+import { DailyBarChart, HorizontalBarChart } from "./admin-charts";
 
-// Admin dashboard: the main numbers at a glance (GET /admin/stats).
+// Admin dashboard: the main numbers + graphs at a glance (GET /admin/stats).
 export function AdminStatsCard() {
   const t = useTranslations("adminStats");
+  const locale = useLocale();
   const [stats, setStats] = useState<AdminStats | null>(null);
   const [failed, setFailed] = useState(false);
 
@@ -73,21 +76,39 @@ export function AdminStatsCard() {
                 </div>
               ))}
             </dl>
-            <div className="flex flex-col gap-2">
-              <p className="text-sm font-medium">{t("requestsByStatus")}</p>
-              <ul className="flex flex-wrap gap-2">
-                {REQUEST_STATUSES.map((s) => (
-                  <li
-                    key={s}
-                    className="flex items-center gap-2 rounded-full border py-1 pr-3 pl-1"
-                  >
-                    <RequestStatusBadge status={s} />
-                    <span className="text-sm font-semibold">
-                      {stats.requests[s]}
+            <div className="grid gap-4 lg:grid-cols-2">
+              <DailyBarChart
+                title={t("requestsPerDay")}
+                points={stats.daily.map((d) => ({ date: d.date, value: d.requests }))}
+                tooltip={(count) => t("requestsTooltip", { count })}
+              />
+              <DailyBarChart
+                title={t("usersPerDay")}
+                points={stats.daily.map((d) => ({ date: d.date, value: d.users }))}
+                tooltip={(count) => t("usersTooltip", { count })}
+              />
+              <HorizontalBarChart
+                title={t("requestsByStatus")}
+                rows={REQUEST_STATUSES.map((s) => ({
+                  key: s,
+                  label: <RequestStatusBadge status={s} />,
+                  value: stats.requests[s],
+                }))}
+              />
+              <HorizontalBarChart
+                title={t("workersByCategory")}
+                empty={t("noWorkersYet")}
+                rows={stats.workersByCategory.map((c) => ({
+                  key: c.categoryId,
+                  label: (
+                    <span className="flex items-center gap-1.5">
+                      <CategoryIcon name={c.icon} className="size-4 shrink-0 text-brand-indigo" />
+                      <span className="truncate">{locale === "ml" ? c.name.ml : c.name.en}</span>
                     </span>
-                  </li>
-                ))}
-              </ul>
+                  ),
+                  value: c.n,
+                }))}
+              />
             </div>
           </>
         )}
