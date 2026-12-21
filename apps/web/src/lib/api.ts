@@ -5,7 +5,10 @@ import { browserApiUrl, env } from "./env";
 // One Axios instance for every call to our NestJS backend.
 export const api = axios.create({
   baseURL: env.NEXT_PUBLIC_API_URL,
-  timeout: 15_000,
+  // 60 s, not less: the free Render server sleeps after 15 minutes without
+  // visitors, and the first request then waits 20–60 s while it wakes up.
+  // A shorter limit showed "Cannot reach the server" on that first visit.
+  timeout: 60_000,
 });
 
 // REQUEST interceptor: runs before every request.

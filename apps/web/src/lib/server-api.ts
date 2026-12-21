@@ -9,7 +9,8 @@ export async function serverGet<T>(
 ): Promise<T | null> {
   const res = await fetch(`${env.NEXT_PUBLIC_API_URL}${path}`, {
     next: { revalidate: revalidateSeconds },
-    signal: AbortSignal.timeout(8000),
+    // Long enough for the free Render server to wake up (20–60 s after 15 idle minutes).
+    signal: AbortSignal.timeout(55_000),
   });
   if (res.status === 404) return null;
   if (!res.ok) throw new Error(`GET ${path} → ${res.status}`);
