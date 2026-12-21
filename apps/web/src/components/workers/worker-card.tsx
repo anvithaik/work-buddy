@@ -12,7 +12,12 @@ import {
 import { thumbnail } from "@/lib/upload";
 import type { WorkerCardData } from "@/lib/worker-types";
 import { CallButton } from "./call-button";
-import { AvailabilityBadge, FavoriteButton, RatingStars } from "./worker-bits";
+import {
+  AvailabilityBadge,
+  FavoriteButton,
+  OwnProfileBadge,
+  RatingStars,
+} from "./worker-bits";
 
 // One worker in a grid (Find Workers, Favorites, Home). The whole card opens the profile.
 export function WorkerCard({ worker }: { worker: WorkerCardData }) {
@@ -37,8 +42,11 @@ export function WorkerCard({ worker }: { worker: WorkerCardData }) {
             />
           </div>
           <div className="flex min-w-0 flex-col gap-1">
-            <span className="truncate font-semibold group-hover:text-brand-indigo">
-              {worker.name}
+            <span className="flex min-w-0 items-center gap-2">
+              <span className="truncate font-semibold group-hover:text-brand-indigo">
+                {worker.name}
+              </span>
+              <OwnProfileBadge workerId={worker._id} />
             </span>
             <RatingStars avg={worker.ratingAvg} count={worker.ratingCount} />
             <AvailabilityBadge status={worker.availabilityStatus} />

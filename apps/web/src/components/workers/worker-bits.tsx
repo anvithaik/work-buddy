@@ -35,6 +35,29 @@ export function FavoriteButton({
   );
 }
 
+// "You" tag on the logged-in worker's own profile (in lists and on the profile page).
+export function OwnProfileBadge({
+  workerId,
+  onDark = false,
+}: {
+  workerId: string;
+  onDark?: boolean; // on the dark profile header: white tag
+}) {
+  const t = useTranslations("workers");
+  const { isOwn } = useFavorites();
+  if (!isOwn(workerId)) return null;
+  return (
+    <span
+      className={cn(
+        "inline-flex h-5 shrink-0 items-center rounded-full px-2 text-xs font-semibold",
+        onDark ? "bg-white text-brand-indigo" : "bg-brand-indigo text-white",
+      )}
+    >
+      {t("you")}
+    </span>
+  );
+}
+
 // ★ 4.5 (12) — or "New" when nobody has reviewed yet (reviews arrive in Phase 7).
 export function RatingStars({ avg, count }: { avg: number; count: number }) {
   const t = useTranslations("workers");

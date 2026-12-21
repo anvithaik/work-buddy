@@ -25,7 +25,12 @@ import { thumbnail } from "@/lib/upload";
 import type { PublicWorker } from "@/lib/worker-types";
 import { useAuth } from "@/providers/auth-provider";
 import { useFavorites } from "@/providers/favorites-provider";
-import { AvailabilityBadge, FavoriteButton, RatingStars } from "./worker-bits";
+import {
+  AvailabilityBadge,
+  FavoriteButton,
+  OwnProfileBadge,
+  RatingStars,
+} from "./worker-bits";
 
 // /workers/[id] — what customers see about one approved worker.
 // Call / Chat / Request buttons are in <WorkerBooking>. Logged-out visitors see a
@@ -61,7 +66,10 @@ export function WorkerProfile({ worker }: { worker: PublicWorker }) {
           />
         </div>
         <div className="flex flex-1 flex-col gap-2">
-          <h1 className="text-2xl font-semibold">{worker.name}</h1>
+          <div className="flex flex-wrap items-center gap-2">
+            <h1 className="text-2xl font-semibold">{worker.name}</h1>
+            <OwnProfileBadge workerId={worker._id} onDark />
+          </div>
           <div className="flex flex-wrap gap-1.5">
             {worker.categories.map((c) => (
               <Badge key={c._id} className="bg-brand-coral text-brand-ink">

@@ -431,6 +431,7 @@
       "offline": "Offline"
     },
     "newWorker": "New",
+    "you": "You",
     "experience": "{count, plural, =0 {New to the job} =1 {1 year experience} other {# years experience}}",
     "backToSearch": "Back to search",
     "phoneHidden": "Log in to see the worker's phone number and call them directly.",
